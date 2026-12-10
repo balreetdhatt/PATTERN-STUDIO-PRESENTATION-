@@ -28,7 +28,7 @@ These links are private until their owner shares them. The copies in this folder
 
 GitHub Pages: <to be filled after the first push>
 
-Presentation video: <link to be added>
+Presentation video: [pattern-studio-presentation.mp4](pattern-studio-presentation.mp4) (9 min 46 s, with voiceover)
 
 ## What is in each folder
 
@@ -45,7 +45,7 @@ Presentation video: <link to be added>
 | `qa/` | The test runners, the test harness and the test sentences. |
 | `tools/update-tool.py` | Copies a new build of the tool over `pattern-studio.html`. Run `python tools/update-tool.py <path-to-new-html>`. |
 
-The video is not in this folder because it is too large. The link will go in the line above.
+`pattern-studio-presentation.mp4` is the presentation video, at a smaller file size than the original so that it fits here.
 
 ## How to run the tests
 
