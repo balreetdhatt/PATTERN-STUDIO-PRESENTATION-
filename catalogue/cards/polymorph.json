@@ -1,0 +1,116 @@
+{
+  "id": "polymorph",
+  "version": "1.0",
+  "name": "Polymorph: a cloud of over 1,000 ceramic knot modules",
+  "summary": "A suspended fibrous cloud of over 1,000 interlinked ceramic components from a family of three related modules. Each module is a preformed knot with three points of connection (six with the layering of the weave); strands threaded through them work in tension while the modules work in compression, and the family gives over 1,300 connective combinations on a triangulated geometry.",
+  "project": {
+    "title": "Polymorph",
+    "designers": [
+      "Jenny Sabin Studio"
+    ],
+    "status": "installation"
+  },
+  "taxonomy": "woven-meshes",
+  "host": {
+    "surface": "volume",
+    "panelisation": "polyhedron-subdivision",
+    "panels": "a triangulated geometry that organises the interlaced network"
+  },
+  "unit": {
+    "kind": "other",
+    "generator": "knotModules() (planned)",
+    "material": "digitally printed moulds, ceramic slip casting",
+    "finite_set": 3
+  },
+  "parameters": [
+    {
+      "key": "nMod",
+      "label": "Module types",
+      "type": "count",
+      "default": 3
+    },
+    {
+      "key": "N",
+      "label": "Components",
+      "type": "count",
+      "default": 1000,
+      "note": "printed 'over 1,000'"
+    },
+    {
+      "key": "conn",
+      "label": "Connection points per module",
+      "type": "count",
+      "default": 3,
+      "note": "doubled to six by the layering of the weave"
+    },
+    {
+      "key": "combos",
+      "label": "Connective combinations",
+      "type": "count",
+      "default": 1300,
+      "note": "printed 'over 1,300'"
+    }
+  ],
+  "fields": [
+    {
+      "key": "tri",
+      "kind": "constant",
+      "note": "the triangulated geometry; incremental rotation and mirroring of components"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "tri",
+      "parameter": "conn",
+      "remap": "quantise"
+    }
+  ],
+  "fabrication": {
+    "method": "3d-print",
+    "constraints": [
+      {
+        "rule": "modules in compression, threaded strands in tension",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "schedule-by-type",
+      "json"
+    ]
+  },
+  "process": [
+    "Define a family of three related ceramic knot modules.",
+    "Place them on a triangulated geometry, rotating and mirroring them.",
+    "Thread fibrous strands through the knots; layer the weave to double the connections."
+  ],
+  "matrix": [],
+  "pattern_studio": {
+    "status": "out-of-scope",
+    "mode": "none",
+    "existing": [],
+    "missing": [
+      "a spatial lattice of knot modules"
+    ],
+    "notes": "Reference for modules that are a finite set (3) in a woven system."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, p. 217 (Woven Meshes essay, figure 13); project page p. 233 in the contents",
+    "read_from": [
+      "flux/36.jpg",
+      "flux/67.jpg"
+    ],
+    "printed_values": [
+      "nMod",
+      "N",
+      "conn",
+      "combos"
+    ],
+    "inferred": [
+      "the triangulated host as a polyhedron subdivision",
+      "slip-cast in 3D-printed moulds read as 3d-print"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

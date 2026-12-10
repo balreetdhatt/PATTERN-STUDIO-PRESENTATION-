@@ -1,0 +1,183 @@
+{
+  "id": "al-bahar-towers",
+  "version": "1.0",
+  "name": "Al Bahar Towers: a mashrabiya of umbrellas that unfold with the sun",
+  "summary": "Two 25-storey towers in Abu Dhabi wrapped in a responsive screen of 1,049 (reported) triangulated umbrella units. Each unit is a hexagonal frame carrying six PTFE-coated fibreglass petals on a linear actuator; a building management system opens and closes them as the sun moves round, so the facade is shaded where the sun strikes and open elsewhere. From the user’s own notes, not from Flux.",
+  "project": {
+    "title": "Al Bahar Towers",
+    "designers": [
+      "Aedas (Abdulmajid Karanouh)",
+      "Arup"
+    ],
+    "built": "2012",
+    "place": "Abu Dhabi, United Arab Emirates",
+    "status": "built"
+  },
+  "taxonomy": "not-in-flux",
+  "host": {
+    "surface": "cylinder",
+    "extent": {
+      "storeys": 25,
+      "units": 1049
+    },
+    "panelisation": "hex",
+    "panels": "a hexagonal grid of units on the east, south and west faces, held about 2 m off the glass"
+  },
+  "unit": {
+    "kind": "kinetic-unit",
+    "generator": "kinGenerate() with motion sun: shape umbrella, petals 6, state = how squarely the sun hits the face",
+    "dims": {
+      "unit": "about 3.6 m across (reported)"
+    },
+    "material": "PTFE fibreglass petals on an aluminium frame, one linear actuator per unit"
+  },
+  "parameters": [
+    {
+      "key": "pitch",
+      "label": "Unit pitch",
+      "type": "length",
+      "unit": "mm",
+      "default": 3600
+    },
+    {
+      "key": "petals",
+      "label": "Petals",
+      "type": "count",
+      "default": 6
+    },
+    {
+      "key": "facing",
+      "label": "Face orientation",
+      "type": "angle",
+      "unit": "deg",
+      "default": 180
+    },
+    {
+      "key": "lat",
+      "label": "Latitude",
+      "type": "angle",
+      "unit": "deg",
+      "default": 24.4
+    },
+    {
+      "key": "dayFrom",
+      "label": "Day from",
+      "type": "count",
+      "unit": "h",
+      "default": 6
+    },
+    {
+      "key": "dayTo",
+      "label": "Day to",
+      "type": "count",
+      "unit": "h",
+      "default": 19
+    },
+    {
+      "key": "sMin",
+      "label": "Least deployed",
+      "type": "ratio",
+      "default": 0
+    },
+    {
+      "key": "sMax",
+      "label": "Most deployed",
+      "type": "ratio",
+      "default": 1
+    }
+  ],
+  "fields": [
+    {
+      "key": "sun",
+      "kind": "sun",
+      "params": {
+        "lat": 24.4,
+        "facing": "per face"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "field": "sun",
+      "parameter": "sMax",
+      "domain": [
+        "sMin",
+        "sMax"
+      ],
+      "remap": "linear",
+      "note": "deployment = cos(sun off the face normal) while the sun is up and in front"
+    }
+  ],
+  "fabrication": {
+    "method": "steel-fabrication",
+    "constraints": [
+      {
+        "rule": "one actuator per unit; the controller runs the whole facade on the sun’s calculated position",
+        "enforced": false
+      },
+      {
+        "rule": "a unit’s stroke is bounded by its actuator; units on the north face have none and are omitted",
+        "enforced": false
+      },
+      {
+        "rule": "wind and maintenance override the schedule",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "actuator-table",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Set the hexagonal grid of units on the sun-facing faces.",
+    "For each hour, compute the sun’s position for the latitude and date.",
+    "For each unit, deployment follows how squarely the sun strikes its face; zero when the sun is behind or below.",
+    "Write the day’s schedule of states: the actuator table.",
+    "Build the frame, petals and actuator per unit; the controller runs the table."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "south face, June"
+    },
+    {
+      "name": "West face",
+      "changes": {
+        "facing": 270
+      },
+      "effect": "deploys in the afternoon"
+    },
+    {
+      "name": "Fixed",
+      "changes": {
+        "sMin": 1
+      },
+      "effect": "a static mashrabiya"
+    }
+  ],
+  "pattern_studio": {
+    "status": "built",
+    "mode": "kin",
+    "existing": [
+      "Kinetic units tab, hexagonal grid, umbrella units, motion = Sun over the day (by incidence on the face); Field > Sun sets latitude, month and orientation; -units.csv is the day’s actuator table",
+      "the facade on a cylindrical host in 3D (Panel size & arrangement, Host surface; radius assumed)"
+    ],
+    "missing": [],
+    "notes": "The user’s precedent for kinetic systems. Numbers are reported figures, not from Flux."
+  },
+  "provenance": {
+    "source": "User notes (30 Oct 2026); commonly reported project figures (Aedas / Arup press, 2012)",
+    "read_from": [],
+    "printed_values": [],
+    "inferred": [
+      "unit count and size",
+      "actuator type",
+      "latitude"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

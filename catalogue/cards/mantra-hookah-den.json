@@ -1,0 +1,294 @@
+{
+  "id": "mantra-hookah-den",
+  "version": "1.0",
+  "name": "Mantra Hookah Den: fixed-length chain of stacked timber units",
+  "summary": "A circular fixed-length chain of identical stacked wooden battens. Each module is free to rotate at its joints like a bicycle chain, so the chain's length is constant while the diameter of the control circle changes with height; as the circle shrinks the units fold inward in pleats. Pleat endpoints interlock and thicken the wall for stability.",
+  "project": {
+    "title": "Mantra Hookah Den",
+    "designers": [],
+    "built": "",
+    "place": "",
+    "status": "built"
+  },
+  "taxonomy": "stacked-aggregates",
+  "host": {
+    "surface": "revolved",
+    "extent": {
+      "z": "4.1 m",
+      "dia1": "4.3 m",
+      "dia2": "1.5 m"
+    },
+    "panelisation": "fixed-length-chain",
+    "panels": "a stack of horizontal layers, each a closed chain of cNum chords round a circle whose diameter follows a curve up the height"
+  },
+  "unit": {
+    "kind": "timber-batten",
+    "generator": "chainLayers(): per layer, divide the control circle into cNum chords, find the chord midpoints, solve the inner pivot so unit length d is kept, connect outer and inner pivots, remove alternate members, align planes to members, place units",
+    "dims": {
+      "d": 610,
+      "w": 76,
+      "h": 76
+    },
+    "material": "solid timber, 76 x 76 mm, stacked and fixed at pivots"
+  },
+  "parameters": [
+    {
+      "key": "d",
+      "label": "Unit length",
+      "type": "length",
+      "unit": "mm",
+      "default": 610,
+      "min": 200,
+      "max": 1200
+    },
+    {
+      "key": "w",
+      "label": "Unit width",
+      "type": "length",
+      "unit": "mm",
+      "default": 76
+    },
+    {
+      "key": "h",
+      "label": "Unit height (layer height)",
+      "type": "length",
+      "unit": "mm",
+      "default": 76
+    },
+    {
+      "key": "x",
+      "label": "Centreline shift at the top",
+      "type": "length",
+      "unit": "m",
+      "default": 1.3,
+      "min": 0,
+      "max": 3
+    },
+    {
+      "key": "z",
+      "label": "Height",
+      "type": "length",
+      "unit": "m",
+      "default": 4.1
+    },
+    {
+      "key": "dia1",
+      "label": "Diameter at the base",
+      "type": "length",
+      "unit": "m",
+      "default": 4.3
+    },
+    {
+      "key": "dia2",
+      "label": "Diameter at the top",
+      "type": "length",
+      "unit": "m",
+      "default": 1.5
+    },
+    {
+      "key": "deltaDia",
+      "label": "Pattern of change of diameter with height",
+      "type": "curve",
+      "default": "curve A",
+      "options": [
+        "curve A (ease in-out)",
+        "curve B (rise then fall)"
+      ]
+    },
+    {
+      "key": "cNum",
+      "label": "Chords per circle",
+      "type": "count",
+      "default": 12,
+      "min": 6,
+      "max": 36
+    },
+    {
+      "key": "oH",
+      "label": "Opening height",
+      "type": "percent",
+      "default": 75,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "oTheta",
+      "label": "Opening orientation",
+      "type": "angle",
+      "unit": "deg",
+      "default": 0
+    },
+    {
+      "key": "plan",
+      "label": "Plan geometry",
+      "type": "enum",
+      "options": [
+        "Circle",
+        "Square"
+      ],
+      "default": "Circle"
+    },
+    {
+      "key": "twist",
+      "label": "Twist over the height",
+      "type": "angle",
+      "unit": "deg",
+      "default": 0,
+      "min": 0,
+      "max": 180
+    }
+  ],
+  "fields": [
+    {
+      "key": "diameterCurve",
+      "kind": "curve-along-height",
+      "params": {
+        "from": "dia1",
+        "to": "dia2",
+        "shape": "deltaDia"
+      },
+      "note": "the single driver: circle diameter per layer"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "diameterCurve",
+      "parameter": "cNum",
+      "remap": "solve",
+      "note": "with d and cNum fixed, a smaller circle forces each pair of units to fold inward; the fold angle is solved, not set"
+    }
+  ],
+  "fabrication": {
+    "method": "hand-assembly",
+    "constraints": [
+      {
+        "rule": "chain length x is constant (page 52: unit d, chords c1 to c3, joint angles theta1 to theta3, chain lengths x1 to x3, chain diameter); as the joint angle closes the perceived length, or the enclosed area of a loop, decreases",
+        "key": "chainLength",
+        "why": "fixed-length chain; the geometry folds instead of stretching",
+        "enforced": false
+      },
+      {
+        "rule": "inner pivot b = sqrt(d^2 + a^2) with a = d * 0.5; units must not pass through the neighbour pleat",
+        "key": "pivotClash",
+        "enforced": false
+      },
+      {
+        "rule": "pleat endpoints must interlock for stability; alternate members removed per layer",
+        "key": "interlock",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "placement-list-csv",
+      "schedule-by-type",
+      "grasshopper-definition"
+    ]
+  },
+  "process": [
+    "Establish the centreline curve by height (z) and shift (x).",
+    "Divide the centreline by unit height (h).",
+    "Define the diameter domain start (dia1) and end (dia2) and the pattern of change within the domain (deltaDia).",
+    "Divide the circles by the number of chords (cNum).",
+    "Find the midpoint (m) of each chord (c) and determine the hinge direction (v1 or v2).",
+    "Solve for b to locate the inner pivot between units, given unit length d: a = d * 0.5, b = sqrt(d^2 + a^2).",
+    "Rotate around the outer pivots to define the opening.",
+    "Define the opening height (oH) and the opening orientation (oTheta).",
+    "Connect outer and inner pivot points.",
+    "Remove members in an alternating pattern.",
+    "Align planes with members.",
+    "Place units on planes."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "4.3 m base narrowing to 1.5 m, 12 chords, 75 percent opening"
+    },
+    {
+      "name": "Unit dimensions",
+      "changes": {
+        "d": 762,
+        "w": 152,
+        "h": 152
+      },
+      "effect": "coarser, fewer layers, deeper pleats"
+    },
+    {
+      "name": "Centerline",
+      "changes": {
+        "x": 2.5,
+        "z": 5.1
+      },
+      "effect": "taller and leaning further"
+    },
+    {
+      "name": "Fold count",
+      "changes": {
+        "cNum": 12
+      },
+      "effect": "page 53 prints cNum = 12, the same as the control, while the drawing shows about twice the pleats: a misprint in the book; the drawing suggests cNum about 24"
+    },
+    {
+      "name": "Plan geometry",
+      "changes": {
+        "d": 305,
+        "dia1": 5.1,
+        "dia2": 2.0,
+        "cNum": 24,
+        "plan": "Square"
+      },
+      "effect": "square plan, short units, 24 chords"
+    },
+    {
+      "name": "Twist",
+      "changes": {
+        "x": 0,
+        "dia1": 5.1,
+        "deltaDia": "curve B",
+        "cNum": 10,
+        "oH": 50,
+        "twist": 90
+      },
+      "effect": "layers rotate 90 degrees over the height; diameter rises then falls"
+    }
+  ],
+  "pattern_studio": {
+    "status": "planned",
+    "mode": "chain",
+    "existing": [],
+    "missing": [
+      "chain solver",
+      "revolved host"
+    ],
+    "notes": "The one card where the field changes the host, not the unit. Keep it in the catalogue as the example of a 'solve' mapping; build it late."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 22 (essay), 52-53 (Generative Logic: Fixed Length Chains; Generative Process and Matrix: Mantra Hookah Den)",
+    "read_from": [
+      "flux/7.jpg",
+      "flux/18.jpg",
+      "flux/19.jpg"
+    ],
+    "printed_values": [
+      "d",
+      "w",
+      "h",
+      "x",
+      "z",
+      "dia1",
+      "dia2",
+      "deltaDia",
+      "cNum",
+      "oH",
+      "oTheta",
+      "plan",
+      "twist"
+    ],
+    "inferred": [
+      "designers, place and date not on the photographed pages"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Studio models</title>
+<style>
+  :root { --bg: #f6f4ef; --ink: #1e2430; --muted: #5b6270; --line: #d9d4c8; --accent: #b8762a; --card: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #171a20; --ink: #e9e6df; --muted: #9aa0ab; --line: #2b303a; --card: #1f232b; } }
+  :root[data-theme="dark"] { --bg: #171a20; --ink: #e9e6df; --muted: #9aa0ab; --line: #2b303a; --card: #1f232b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Instrument Sans", "Segoe UI", system-ui, sans-serif; padding: 32px 16px 64px; }
+  main { max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0 0 4px; }
+  .lede { color: var(--muted); margin: 0 0 28px; max-width: 70ch; }
+  h2 { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 36px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  figure img { display: block; width: 100%; aspect-ratio: 14 / 9; object-fit: cover; background: #8b92a0; }
+  figcaption { padding: 10px 12px 12px; }
+  figcaption b { display: block; font-weight: 600; }
+  figcaption span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  figcaption em { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; font-style: normal; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 40px; max-width: 80ch; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pattern Studio: the 3D models so far</h1>
+  <p class="lede">Every model the Grasshopper generators have made in Rhino 8 on 1 November 2026, and (added 3 November) what the browser tool now builds of the same modules: the four worked precedents, then the test runs that proved each component. The caption names the building each one stands for; the tests use made-up geometry and say so.</p>
+
+  <h2>Worked examples</h2>
+  <div class="grid">
+    <figure><img src="keio-roof-garden.png" alt="Keio roof garden model"><figcaption><b>Keio University roof garden</b><span>Michel Desvigne, Tokyo, 2005 (after Philip Belesky's Groundhog)</span><em>pavers_on_surface: 444 granite slabs in five hole types read from the photograph; trees in the biggest holes</em></figcaption></figure>
+    <figure><img src="roche-pocket-park.png" alt="Roche pocket park model"><figcaption><b>Roche pocket park</b><span>Bryum, Basel, 2021</span><em>pavers_on_surface: 1,537 pavers, the paving thinned toward ten trees, two paths kept solid</em></figcaption></figure>
+    <figure><img src="gantenbein-wall.png" alt="Gantenbein wall model"><figcaption><b>Gantenbein Winery</b><span>Gramazio Kohler with Bearth &amp; Deplazes, Fläsch, 2006</span><em>left: the browser's panel from its CSV; right: a 12 m generator wall turned by attractors, with its robot list and KUKA program</em></figcaption></figure>
+    <figure><img src="dieste-church.png" alt="Dieste church model"><figcaption><b>Church of Christ the Worker</b><span>Eladio Dieste, Atlántida, 1960</span><em>bricks_on_surface + vault_between_walls: two serpentine walls, 2,740 bricks each, and a catenary vault of 23 ribs</em></figcaption></figure>
+  </div>
+
+  <h2>The assembly, 3 November: walls, vault and skin from one definition</h2>
+  <div class="grid">
+    <figure><img src="nave-assembly.png" alt="the nave assembly"><figcaption><b>Nave assembly</b><span>assembly.ghx: two brick walls on a bowed plan, a catenary vault, umbrella units on the vault</span><em>1,485 + 1,050 bricks, 21 ribs at 600 mm, 296 units; 0 brick overlaps, every rib foot on its wall, 0 unit vertices in a rib; the units stand 125 mm off the shell, mechanisms up</em></figcaption></figure>
+    <figure><img src="nave-assembly-inside.png" alt="inside the nave"><figcaption><b>Inside the nave</b><span>the ribs under the shell, the walls’ inner faces</span><em>the rib depth held to 101 mm so the 132 mm foot sits inside the 115 wall where the catenary leans at the springing</em></figcaption></figure>
+  </div>
+
+  <h2>The browser tool, 3 November (passes 25 to 31)</h2>
+  <div class="grid">
+    <figure><img src="browser-brick-courses.png" alt="brick courses in the browser"><figcaption><b>Brick courses in the browser</b><span>the Gantenbein winery card loaded by the tour</span><em>the same wall the Rhino generator lays brick for brick; since pass 26 a plan can be any typed polyline, a square kink a quoin, the rest squints</em></figcaption></figure>
+    <figure><img src="browser-kinetic-mechanism.png" alt="kinetic units with their mechanism in the browser"><figcaption><b>Kinetic units with the mechanism, in the browser</b><span>the Al Bahar towers card; pass 27</span><em>hub, struts, spider and actuator drawn from the same rules as units_on_surface.py; the actuator table carries the travel. Drawn, not penetration-checked: Rhino does that</em></figcaption></figure>
+    <figure><img src="browser-pavers.png" alt="pavers in the browser"><figcaption><b>Pavers in the browser</b><span>the Little Island card</span><em>one of the five tabs the tour now visits; the tab-by-tab deck (review/deck-tabs.html) and the new demo (review/demo-captioned.mp4) show every tab beside these Rhino pictures</em></figcaption></figure>
+    <figure><img src="browser-keio-holes.png" alt="Keio holes and trees in the browser"><figcaption><b>Keio’s holes in the browser</b><span>pass 29 and 31: a hole per paver type with soil in it, trees in the biggest, tufts of grass in the others</span><em>the Roche cull beside it: cells left out toward the dark of the field, the path across the middle kept, the culled cells planted</em></figcaption></figure>
+    <figure><img src="browser-little-island-pots.png" alt="Little Island pots in the browser"><figcaption><b>Little Island as pots, in the browser</b><span>pass 31: every cell the flared top of a pile, its height from the field</span><em>the card’s regular grid inside the zone and Voronoi cells outside, 124 pots from 700 to 2100 mm (standing in for 5 to 19 m); the piles and the petal moulds stay Rhino work</em></figcaption></figure>
+    <figure><img src="browser-roof-between-walls.png" alt="a roof between the wall and its mirror in the browser"><figcaption><b>A roof between walls, in the browser</b><span>pass 30: the Gantenbein wall, its mirror, catenary ribs and a shell</span><em>ribs at 600 mm cut flat at the springing and bearing on both wall tops; the schedule is -vault.csv. No nest, no bricks on the vault: vault_between_walls.py does those</em></figcaption></figure>
+  </div>
+
+  <h2>Kinetic units, connected (Al Bahar set-up)</h2>
+  <div class="grid">
+    <figure><img src="test-shots/units-umbrella-connected.png" alt="umbrella units on a honeycomb"><figcaption><b>Al Bahar Towers</b><span>Aedas with Arup, Abu Dhabi, 2012 (the user's precedent)</span><em>units_on_surface: a honeycomb of hexagonal cells sharing their bars, six petals per cell on the frame, one actuator and hub per unit, deployed by the sun on each cell's own normal</em></figcaption></figure>
+    <figure><img src="test-shots/units-umbrella-closeup.png" alt="umbrella unit close up"><figcaption><b>Al Bahar unit, close</b><span>the mechanism drawn</span><em>spider, collar, actuator body, rod, hub and six struts; the petals hinge on the frame's inner edge; 0 penetrating pairs at any state</em></figcaption></figure>
+    <figure><img src="test-shots/units-iris-connected.png" alt="iris units"><figcaption><b>Iris units</b><span>stands for Windscreen (Höweler + Yoon), Flux p. 297</span><em>a ring inscribed in each hexagonal cell carries six blades on pins; the ring's turn is the actuator</em></figcaption></figure>
+    <figure><img src="test-shots/units-iris-closeup.png" alt="iris unit close up"><figcaption><b>Iris unit, close</b><span>blades on pins</span><em>aperture R(1 − 2 sin(a/2)), shut at 60°</em></figcaption></figure>
+    <figure><img src="test-shots/units-louvre-connected.png" alt="louvre units"><figcaption><b>Louvre units</b><span>stands for Cirriform (Future Cities Lab), Flux pp. 296–297</span><em>square cells; each flap hangs from the top bar and a rod from a bracket on the bottom bar pushes it; a walker in front opens them</em></figcaption></figure>
+    <figure><img src="test-shots/units-louvre-closeup.png" alt="louvre unit close up"><figcaption><b>Louvre unit, close</b><span>flap, bracket, rod</span><em>the rod's length at every state is the stroke the cylinder makes</em></figcaption></figure>
+  </div>
+
+  <h2>Brick tests (bricks_on_surface)</h2>
+  <div class="grid">
+    <figure><img src="test-shots/bricks-arc-wall.png" alt="arc wall"><figcaption><b>Wall on an arc</b><span>stands for Chi She Gallery (Archi-Union), Flux: a robot-laid curved brick wall</span><em>12 courses, the joint measured at the inside face of the bend, closers at the ends, bricks turned toward an attractor</em></figcaption></figure>
+    <figure><img src="test-shots/bricks-round-tower-wave-corbel-twist.png" alt="round tower"><figcaption><b>Round tower, wave corbel and twist</b><span>a test form; cf. Flux's stacked aggregates (290 Mulberry Street's corbelled brick)</span><em>24 courses, 300 mm wave corbel, 40° twist about the centroid, 326 bricks held by the bearing rule</em></figcaption></figure>
+    <figure><img src="test-shots/bricks-kinked-wall-squints.png" alt="kinked wall"><figcaption><b>Kinked wall, 90° and 135°</b><span>the web tool's corner rule: a squint (mitred brick) at every kink</span><em>after the fix: 0 overlapping bricks; before it the squints were mirrored on a left-facing wall</em></figcaption></figure>
+    <figure><img src="test-shots/bricks-square-tower-corbel.png" alt="square tower"><figcaption><b>Square tower, corbelled</b><span>a test form; the face is the outside whichever way the curve was drawn</span><em>10 courses, 150 mm corbel, four mitred corners on closed runs</em></figcaption></figure>
+    <figure><img src="test-shots/bricks-on-leaning-surface.png" alt="bricks on a leaning surface"><figcaption><b>Bricks on a leaning, bulging surface</b><span>toward Dieste's leaning walls</span><em>21 level courses from horizontal sections, each stepping out and in as the surface does</em></figcaption></figure>
+  </div>
+
+  <h2>Paver, rib, tile and vault tests</h2>
+  <div class="grid">
+    <figure><img src="test-shots/pavers-on-sloping-surface.png" alt="pavers on a slope"><figcaption><b>Pavers on a sloping surface</b><span>the Keio rule on a terraced roof</span><em>grid spun 20°, radial pattern, each paver at its own height, edge pieces cut to the boundary</em></figcaption></figure>
+    <figure><img src="test-shots/ribs-through-sphere.png" alt="ribs through a sphere"><figcaption><b>Serial sections through a sphere</b><span>stands for Aqua Tower / Zero/Fold Screen / One Main, Flux</span><em>ribs_on_surface: 11 ribs at 150 mm, closed against a back plane, nested flat with their schedule</em></figcaption></figure>
+    <figure><img src="test-shots/tiles-on-bowed-face.png" alt="tiles on a bowed face"><figcaption><b>Optical tiles on a bowed face</b><span>Ombrae-style tiles (Ombrae Studios / KPS), reconstructed from published dimensions</span><em>tiles_on_surface: 1,581 discs, each hinge solved against the design sun on its own normal; tone from the Keio photograph</em></figcaption></figure>
+    <figure><img src="test-shots/holes-on-bowed-face.png" alt="holes on a bowed face"><figcaption><b>Perforations on a bowed face</b><span>stands for P_Wall (Matsys) and Zahner's ImageWall</span><em>1,025 holes sized by the picture, held under the pitch minus the web</em></figcaption></figure>
+    <figure><img src="test-shots/holes-plate-cut.png" alt="cut plate"><figcaption><b>The plate cut</b><span>a 250 mm test grid</span><em>the surface thickened and the holes taken out by boolean: 193 faces</em></figcaption></figure>
+    <figure><img src="test-shots/tiles-on-pins-closeup.png" alt="tiles on pins"><figcaption><b>Tiles on their hinge pins</b><span>Ombrae-style tiles, close</span><em>each disc hangs tangent on a pin carried by two posts, its low edge 6.6 mm clear of the plate; 0 penetrations</em></figcaption></figure>
+    <figure><img src="test-shots/vault-bearing-on-wall.png" alt="vault bearing on the wall"><figcaption><b>Vault ribs bearing on the wall</b><span>toward Dieste</span><em>the ribs cut flat at the springing line so their undersides sit on the wall top: 0 penetrations into the top courses</em></figcaption></figure>
+    <figure><img src="test-shots/vault-catenary-ribs.png" alt="catenary vault"><figcaption><b>Catenary vault between two walls</b><span>toward Dieste's vaults</span><em>vault_between_walls: 16 ribs at 600 mm between a straight and a bowed wall, the surface lofted through them</em></figcaption></figure>
+  </div>
+
+  <footer>Viewport captures from Rhino 8, shaded, no materials. The worked examples are 1400 × 900; the test shots 1000 × 600 or 1400 × 900. Flux is Berman and Kudless, <i>Flux: Architecture in a Parametric Landscape</i> (2014); where a test "stands for" a project the geometry is invented and only the rule is the precedent's.</footer>
+</main>
+</body>
+</html>

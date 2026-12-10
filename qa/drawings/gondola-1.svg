@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 100">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a9a9a"/>
+      <stop offset="0.42" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4c4c4"/>
+      <stop offset="0.5" stop-color="#8e8e8e"/>
+      <stop offset="1" stop-color="#8e8e8e"/>
+    </linearGradient>
+    <linearGradient id="forest" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1e1e1e"/>
+      <stop offset="1" stop-color="#2c2c2c"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="100" fill="url(#sky)"/>
+  <polygon points="0,58 10,52 20,55 30,48 40,52 52,46 64,50 76,44 90,48 108,42 108,100 0,100" fill="url(#ridge)"/>
+  <polygon points="110,102 110,25.4 107,28.1 104,25.9 101,29.2 98,27.3 95,30.8 92,29.1 89,32.7 86,31.2 83,35.0 80,33.6 77,37.4 74,36.1 71,40.1 68,38.8 65,42.9 62,41.7 59,45.9 56,44.8 53,49.0 50,48.0 47,52.3 44,51.4 41,55.7 38,54.8 35,59.2 32,58.4 29,62.9 26,62.1 23,66.6 20,65.9 17,70.5 14,69.9 11,74.5 8,73.9 5,78.5 2,78.0 -1,82.0 -2,102" fill="url(#forest)"/>
+  <ellipse cx="100" cy="40" rx="6" ry="3.5" fill="#363636"/>
+  <ellipse cx="90" cy="46" rx="5" ry="3" fill="#363636"/>
+  <ellipse cx="78" cy="52" rx="6" ry="3.2" fill="#363636"/>
+  <ellipse cx="66" cy="58" rx="5" ry="3" fill="#363636"/>
+  <ellipse cx="56" cy="66" rx="6" ry="3.4" fill="#363636"/>
+  <ellipse cx="44" cy="72" rx="5" ry="3" fill="#363636"/>
+  <ellipse cx="30" cy="82" rx="6" ry="3.2" fill="#363636"/>
+  <ellipse cx="96" cy="60" rx="7" ry="4" fill="#363636"/>
+  <ellipse cx="84" cy="70" rx="6" ry="3.5" fill="#363636"/>
+  <ellipse cx="70" cy="80" rx="7" ry="4" fill="#363636"/>
+  <ellipse cx="104" cy="78" rx="5" ry="4" fill="#363636"/>
+  <ellipse cx="50" cy="88" rx="7" ry="3.5" fill="#363636"/>
+  <ellipse cx="14" cy="92" rx="6" ry="3" fill="#363636"/>
+  <line x1="-1" y1="1" x2="61" y2="46" stroke="#000000" stroke-width="1.4"/>
+  <line x1="-1" y1="5" x2="61" y2="50" stroke="#000000" stroke-width="1.4"/>
+  <rect x="35" y="27" width="2" height="7.5" fill="#000000"/>
+  <rect x="31.5" y="34" width="9" height="7" rx="1.5" fill="#000000"/>
+  <rect x="33" y="35.5" width="6" height="2" fill="#707070"/>
+</svg>

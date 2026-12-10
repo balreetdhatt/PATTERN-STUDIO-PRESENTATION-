@@ -1,0 +1,193 @@
+{
+  "id": "montreal-biosphere",
+  "version": "1.0",
+  "name": "Montreal Biosphere: a geodesic sphere from a subdivided polyhedron",
+  "summary": "Fuller's 1967 Expo dome: a sphere of radius r, an inscribed polyhedron p, a subdivision pattern s projected to the sphere, then an offset lattice of depth d connected to the first to make the double-layer space frame. The first curved host in the catalogue.",
+  "project": {
+    "title": "Montreal Biosphere (United States Pavilion, Expo 67)",
+    "designers": [
+      "Buckminster Fuller",
+      "Shoji Sadao"
+    ],
+    "built": "1967",
+    "place": "Montreal, Canada",
+    "status": "built"
+  },
+  "taxonomy": "cellular-clusters",
+  "host": {
+    "surface": "sphere",
+    "extent": {
+      "r": "38.00 m"
+    },
+    "panelisation": "polyhedron-subdivision",
+    "panels": "the faces of the subdivided polyhedron projected to the sphere; a second, offset layer at lattice depth d"
+  },
+  "unit": {
+    "kind": "strut",
+    "generator": "geodesic(): sphere(r) -> inscribed polyhedron p -> subdivide by s -> project -> offset by d -> connect",
+    "dims": {
+      "r": 38000
+    },
+    "material": "steel lattice; the pavilion was once clad in acrylic"
+  },
+  "parameters": [
+    {
+      "key": "r",
+      "label": "Sphere radius",
+      "type": "length",
+      "unit": "m",
+      "default": 38.0
+    },
+    {
+      "key": "p",
+      "label": "Inscribed polyhedron",
+      "type": "enum",
+      "options": [
+        "Icosahedron",
+        "Dodecahedron",
+        "Truncated Icosidodecahedron",
+        "Truncated Icosahedron",
+        "Rhombic Triacontahedron"
+      ],
+      "default": "Icosahedron"
+    },
+    {
+      "key": "s",
+      "label": "Subdivision",
+      "type": "enum",
+      "options": [
+        "Split Tri (L1)",
+        "Split Tri (L2)",
+        "Split Tri (L3)",
+        "Catmull-Clark (L1)",
+        "Catmull-Clark (L2)",
+        "Linear Strips (6)"
+      ],
+      "default": "Split Tri (L3)"
+    },
+    {
+      "key": "d",
+      "label": "Lattice depth",
+      "type": "length",
+      "unit": "m",
+      "default": 1.0,
+      "note": "not printed on the matrix; the process names it"
+    }
+  ],
+  "fields": [
+    {
+      "key": "normals",
+      "kind": "constant",
+      "note": "the face normal at each face centre sets the offset direction"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "normals",
+      "parameter": "d",
+      "remap": "linear",
+      "note": "move face centres in or out along the normals by d"
+    }
+  ],
+  "fabrication": {
+    "method": "steel-lattice",
+    "constraints": [
+      {
+        "rule": "strut lengths fall into a small family of lengths by symmetry",
+        "why": "repetition of the polyhedron faces",
+        "enforced": false
+      },
+      {
+        "rule": "face planarity for cladding panels",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "grasshopper-definition",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Create a sphere with radius (r).",
+    "Create an inscribed polyhedron (p). In this example, an icosahedron is used.",
+    "Subdivide the polyhedron's faces. Various subdivision patterns can be used.",
+    "Project the subdivided edges to the sphere.",
+    "Find the center of each face at the normal vector at that point. Move the face centers in or out along the normals by the lattice depth (d). Connect neighboring faces to create the offset lattice layer.",
+    "To create the lattice webbing, connect the inner face vertices with the offset face vertices."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "icosahedron, split triangles level 3"
+    },
+    {
+      "name": "Dodecahedron base",
+      "changes": {
+        "p": "Dodecahedron",
+        "s": "Split Tri (L2)"
+      },
+      "effect": "pentagonal symmetry"
+    },
+    {
+      "name": "Quad subdivision",
+      "changes": {
+        "s": "Catmull-Clark (L2)"
+      },
+      "effect": "a quad lattice"
+    },
+    {
+      "name": "Truncated icosidodecahedron base",
+      "changes": {
+        "p": "Truncated Icosidodecahedron",
+        "s": "Split Tri (L1)"
+      },
+      "effect": "mixed polygons"
+    },
+    {
+      "name": "Truncated icosahedron base with holes",
+      "changes": {
+        "p": "Truncated Icosahedron",
+        "s": "Catmull-Clark (L1)"
+      },
+      "effect": "a football with the pentagons opened"
+    },
+    {
+      "name": "Rhombic triacontahedron",
+      "changes": {
+        "p": "Rhombic Triacontahedron",
+        "s": "Linear Strips (6)"
+      },
+      "effect": "rhombic faces striped"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "cut",
+    "existing": [
+      "a sphere host in 3D (Panel size & arrangement, Host surface: Sphere) with a triangular cut lattice bent onto it, 1 m deep"
+    ],
+    "missing": [
+      "the icosahedron subdivided and projected to the sphere (the lattice here is flat and bent)",
+      "the offset second layer and the webbing between"
+    ],
+    "notes": "Step 7 material: the first curved host, best done in Rhino and Grasshopper (Lunchbox / Weaverbird), with the polyhedra table on page 158 as the menu."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 130 (essay), 158 (Generative Logic: Polyhedra), 159 (Generative Process and Matrix: Montreal Biosphere)",
+    "read_from": [],
+    "printed_values": [
+      "r",
+      "p",
+      "s"
+    ],
+    "inferred": [
+      "d default",
+      "co-designer",
+      "cladding"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "id": "rodovre-skyvillage",
+  "version": "1.0",
+  "name": "Rødovre Skyvillage: a voxel matrix eroded inside a bent boundary frame",
+  "summary": "A tower as a matrix of 3 x 3 x 4 m voxels. A boundary frame of control points bends the mass; voxels whose centroids fall outside it are removed; a percentage of the remaining surface voxels is eroded; some become balconies. The voxel is a housing unit or office; the smooth boundary meets site and programme, the voxels keep the construction modular.",
+  "project": {
+    "title": "Rødovre Skyvillage",
+    "designers": [
+      "MVRDV"
+    ],
+    "built": "2008 (competition)",
+    "place": "Rødovre, Denmark",
+    "status": "unbuilt"
+  },
+  "taxonomy": "pixelated-fields",
+  "host": {
+    "surface": "volume",
+    "extent": {
+      "iX": 15,
+      "iY": 15,
+      "iZ": 25
+    },
+    "panelisation": "voxels",
+    "panels": "a boundary frame of corner points a1-a4, b1-b4, c1-c4 whose heights and plan offsets are percentages"
+  },
+  "unit": {
+    "kind": "voxel",
+    "generator": "voxelMatrix(): matrix mX mY mZ -> frame from aXY, bXY, cXY, bZ, cZ -> keep centroids inside -> erode e% -> balconies b%",
+    "dims": {
+      "mX": 3000,
+      "mY": 3000,
+      "mZ": 4000
+    },
+    "material": "prefabricated units"
+  },
+  "parameters": [
+    {
+      "key": "mX",
+      "label": "Voxel X",
+      "type": "length",
+      "unit": "mm",
+      "default": 3000
+    },
+    {
+      "key": "mY",
+      "label": "Voxel Y",
+      "type": "length",
+      "unit": "mm",
+      "default": 3000
+    },
+    {
+      "key": "mZ",
+      "label": "Voxel Z",
+      "type": "length",
+      "unit": "mm",
+      "default": 4000
+    },
+    {
+      "key": "iX",
+      "label": "Matrix count X",
+      "type": "count",
+      "default": 15
+    },
+    {
+      "key": "iY",
+      "label": "Matrix count Y",
+      "type": "count",
+      "default": 15
+    },
+    {
+      "key": "iZ",
+      "label": "Matrix count Z",
+      "type": "count",
+      "default": 25
+    },
+    {
+      "key": "aXY",
+      "label": "Base corner offsets a1-a4",
+      "type": "percent",
+      "default": "33, 50, 45, 25",
+      "note": "printed per corner"
+    },
+    {
+      "key": "bXY",
+      "label": "Middle corner offsets b1-b4",
+      "type": "percent",
+      "default": "100, 100, 100, 100"
+    },
+    {
+      "key": "bZ",
+      "label": "Middle corner heights b1-b4",
+      "type": "percent",
+      "default": "70, 50, 40, 50"
+    },
+    {
+      "key": "cXY",
+      "label": "Top corner offsets c1-c4",
+      "type": "percent",
+      "default": "25, 40, 37.5, 50"
+    },
+    {
+      "key": "cZ",
+      "label": "Top corner heights c1-c4",
+      "type": "percent",
+      "default": "100, 100, 90, 75"
+    },
+    {
+      "key": "e",
+      "label": "Erosion",
+      "type": "percent",
+      "default": 10,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "b",
+      "label": "Balconies",
+      "type": "percent",
+      "default": 0,
+      "min": 0,
+      "max": 100
+    }
+  ],
+  "fields": [
+    {
+      "key": "frame",
+      "kind": "heightfield",
+      "note": "the boundary frame lofted from the three rings of corners"
+    },
+    {
+      "key": "erosion",
+      "kind": "erosion",
+      "params": {
+        "e": "percent of surface voxels",
+        "pattern": "random, by height, or by distance to a curve"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "field": "frame",
+      "parameter": "iZ",
+      "remap": "threshold",
+      "note": "keep a voxel only if its centroid is inside the frame"
+    },
+    {
+      "field": "erosion",
+      "parameter": "e",
+      "remap": "threshold"
+    }
+  ],
+  "fabrication": {
+    "method": "precast-mould",
+    "constraints": [
+      {
+        "rule": "all units one module; only presence, erosion and balcony state vary",
+        "enforced": false
+      },
+      {
+        "rule": "eroded voxels must leave a continuous stack for structure and cores",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "voxel-list",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Create a matrix of voxels with the dimensions mX, mY and mZ. Fill the site volume with the voxels.",
+    "Create a boundary frame by manipulating its vertices to approximate the mass of the desired structure.",
+    "Test if each voxel centroid is within the boundary frame.",
+    "If the centroid is within the boundary volume keep it; if not, remove the voxel from the matrix.",
+    "Remove a certain percentage (e%) of the voxels to further erode the surface of the structure."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "15 x 15 x 25 matrix, 10% erosion"
+    },
+    {
+      "name": "Larger module",
+      "changes": {
+        "mX": 9000,
+        "mY": 5000,
+        "iX": 5,
+        "iY": 9
+      },
+      "effect": "coarse blocks"
+    },
+    {
+      "name": "Balcony module",
+      "changes": {
+        "b": 25
+      },
+      "effect": "a quarter of the surface voxels become balconies"
+    },
+    {
+      "name": "Boundary change",
+      "changes": {
+        "aXY": "20, 20, 20, 25",
+        "bZ": "71.7, 50, 40, 75",
+        "cZ": "100, 65.8, 87.1, 100"
+      },
+      "effect": "a different lean"
+    },
+    {
+      "name": "Higher erosion",
+      "changes": {
+        "e": 50
+      },
+      "effect": "half the surface gone"
+    },
+    {
+      "name": "Trimmed flush",
+      "changes": {
+        "e": 0,
+        "cZ": "87.1, 100, 65.8, 100"
+      },
+      "effect": "the frame itself, no voxels showing"
+    },
+    {
+      "name": "Full boundary",
+      "changes": {
+        "aXY": "100, 100, 100, 100",
+        "bZ": "50, 50, 50, 50",
+        "cZ": "100, 100, 100, 100",
+        "e": 25
+      },
+      "effect": "the full prism, eroded"
+    },
+    {
+      "name": "Erode by height",
+      "changes": {
+        "e": "0 to 100 (bottom to top)"
+      },
+      "effect": "dissolves upward"
+    },
+    {
+      "name": "Erode by curve",
+      "changes": {
+        "e": "0 to 100 (distance to curve)"
+      },
+      "effect": "dissolves away from a curve"
+    }
+  ],
+  "pattern_studio": {
+    "status": "out-of-scope",
+    "mode": "none",
+    "existing": [],
+    "missing": [
+      "volume host",
+      "voxel mode"
+    ],
+    "notes": "A massing system, not a facade; kept as the reference for erosion-by-field, which the brick and serial modes could borrow (drop units where the field is below a threshold)."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 100 (essay), 124-125 (Generative Logic: Pixels, Voxels, and Sampling; Generative Process and Matrix: Rødovre Skyvillage)",
+    "read_from": [],
+    "printed_values": [
+      "mX",
+      "mY",
+      "mZ",
+      "iX",
+      "iY",
+      "iZ",
+      "e",
+      "b"
+    ],
+    "inferred": [
+      "per-corner percentages transcribed from a small photo; a few may be misread",
+      "date, status"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

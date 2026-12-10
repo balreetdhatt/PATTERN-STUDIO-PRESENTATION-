@@ -1,0 +1,169 @@
+{
+  "id": "one-main",
+  "version": "1.0",
+  "name": "One Main: 1,200 plywood sheets milled into continuous ceiling and floor surfaces",
+  "summary": "An office interior whose floor and ceiling are continuous milled surfaces. The 10,000 sq ft project was nested onto 1,200 sheets of 1.5-inch 4 by 12 ft spruce plywood and cut on a single three-axis CNC with over a million linear feet of cut; waste was about 10 percent and was pulped and recycled. Automated algorithms wrote the milling files from the design with no plans or sections.",
+  "project": {
+    "title": "One Main",
+    "designers": [
+      "dECOi (Mark Goulthorpe)"
+    ],
+    "built": "2009",
+    "place": "Boston, United States",
+    "status": "built"
+  },
+  "taxonomy": "serial-iterations",
+  "host": {
+    "surface": "double-curved",
+    "extent": {
+      "area": "10,000 sq ft",
+      "sheets": 1200
+    },
+    "panelisation": "strips",
+    "panels": "horizontal ribs the sheet width apart, milled to the surface"
+  },
+  "unit": {
+    "kind": "rib",
+    "generator": "serialGenerate() horizontal, op contour, fine pitch",
+    "dims": {
+      "t": 38,
+      "sheet": "1220 x 3660"
+    },
+    "material": "sustainably forested Finnish spruce plywood, non-toxic water-based glue"
+  },
+  "parameters": [
+    {
+      "key": "t",
+      "label": "Sheet thickness",
+      "type": "length",
+      "unit": "mm",
+      "default": 38
+    },
+    {
+      "key": "pitch",
+      "label": "Pitch",
+      "type": "length",
+      "unit": "mm",
+      "default": 38
+    },
+    {
+      "key": "sheetW",
+      "label": "Sheet width",
+      "type": "length",
+      "unit": "mm",
+      "default": 1220
+    },
+    {
+      "key": "sheetH",
+      "label": "Sheet length",
+      "type": "length",
+      "unit": "mm",
+      "default": 3660
+    },
+    {
+      "key": "sheets",
+      "label": "Sheets used",
+      "type": "count",
+      "default": 1200
+    },
+    {
+      "key": "cutLength",
+      "label": "Linear feet of cut",
+      "type": "count",
+      "default": 1000000
+    },
+    {
+      "key": "waste",
+      "label": "Waste",
+      "type": "percent",
+      "default": 10
+    }
+  ],
+  "fields": [
+    {
+      "key": "surface",
+      "kind": "heightfield",
+      "note": "the designed surface sampled by the sheet pitch"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "surface",
+      "parameter": "pitch",
+      "remap": "linear",
+      "note": "each rib is a section of the surface at its station"
+    }
+  ],
+  "fabrication": {
+    "method": "cnc-router-nested",
+    "constraints": [
+      {
+        "rule": "three-axis milling only: every rib a planar section",
+        "enforced": false
+      },
+      {
+        "rule": "rib length bounded by the 12 ft sheet: splice longer runs",
+        "key": "splice",
+        "enforced": true
+      },
+      {
+        "rule": "waste tracked per sheet",
+        "key": "waste",
+        "enforced": true
+      }
+    ],
+    "outputs": [
+      "nest-per-sheet",
+      "rib-schedule",
+      "stl"
+    ]
+  },
+  "process": [
+    "Model the continuous surfaces.",
+    "Section them at the sheet pitch into ribs.",
+    "Nest the ribs on 4 x 12 ft sheets; write the milling files automatically.",
+    "Mill on one three-axis CNC.",
+    "Assemble the stack; pulp and recycle the offcuts."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "1,200 sheets, about 10% waste"
+    },
+    {
+      "name": "Coarser",
+      "changes": {
+        "pitch": 76
+      },
+      "effect": "half the sheets, a stepped surface"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "serial",
+    "existing": [
+      "serial horizontal contour, nest, splice count, waste estimate"
+    ],
+    "missing": [
+      "double-curved host"
+    ],
+    "notes": "The waste and sheet counts in the tool follow this project’s accounting."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 192-193 (One Main, dECOi, figures 5.15a-g)",
+    "read_from": [],
+    "printed_values": [
+      "sheets",
+      "cutLength",
+      "waste"
+    ],
+    "inferred": [
+      "thickness as 1.5 in, sheet as 4 x 12 ft converted",
+      "pitch"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

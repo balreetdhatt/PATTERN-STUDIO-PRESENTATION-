@@ -1,0 +1,327 @@
+{
+  "id": "church-of-christ-the-worker",
+  "version": "1.0",
+  "name": "Church of Christ the Worker: curvature from brick courses on sine-wave walls",
+  "summary": "Eladio Dieste's undulating brick walls and roof. Curvature stiffens both; it is achieved by small shifts in the orientation of each brick along courses that follow sine curves. The book's generative version: lofted sine-wave walls, a roof lofted from intersection curves, walls sectioned into courses, courses divided by brick length, a brick aligned to the tangent at each division.",
+  "project": {
+    "title": "Church of Christ the Worker (Iglesia de Cristo Obrero)",
+    "designers": [
+      "Eladio Dieste"
+    ],
+    "built": "1958-1960",
+    "place": "Atlántida, Uruguay",
+    "status": "built"
+  },
+  "taxonomy": "stacked-aggregates",
+  "host": {
+    "surface": "ruled-sine-wall",
+    "extent": {
+      "x": "30 m",
+      "y": "15 m",
+      "z": "7.5 m"
+    },
+    "panelisation": "courses",
+    "panels": "two side walls lofted between a straight base line and a sine curve at the eaves; a roof lofted from curves found by intersecting the wave curves with planes across the central axis"
+  },
+  "unit": {
+    "kind": "brick",
+    "generator": "bricksOnCurves(): section the ruled wall into courses, divide each course curve by brick length, align a plane to the curve tangent, construct a brick on each plane",
+    "dims": {
+      "bl": 300,
+      "bw": 150,
+      "bh": 75
+    },
+    "material": "clay brick, reinforced brick shell (cerámica armada)"
+  },
+  "parameters": [
+    {
+      "key": "x",
+      "label": "Base width",
+      "type": "length",
+      "unit": "m",
+      "default": 30
+    },
+    {
+      "key": "y",
+      "label": "Base length",
+      "type": "length",
+      "unit": "m",
+      "default": 15
+    },
+    {
+      "key": "z",
+      "label": "Wall height",
+      "type": "length",
+      "unit": "m",
+      "default": 7.5
+    },
+    {
+      "key": "c",
+      "label": "Centre axis curvature",
+      "type": "angle",
+      "unit": "deg",
+      "default": 0,
+      "min": 0,
+      "max": 190,
+      "note": "0 is a straight centreline; 30 to 190 in the Curved Centerline variant"
+    },
+    {
+      "key": "bl",
+      "label": "Brick length",
+      "type": "length",
+      "unit": "mm",
+      "default": 300
+    },
+    {
+      "key": "bw",
+      "label": "Brick width",
+      "type": "length",
+      "unit": "mm",
+      "default": 150
+    },
+    {
+      "key": "bh",
+      "label": "Brick height",
+      "type": "length",
+      "unit": "mm",
+      "default": 75
+    },
+    {
+      "key": "wc1",
+      "label": "Wave count, base curve",
+      "type": "count",
+      "default": 0,
+      "min": 0,
+      "max": 12
+    },
+    {
+      "key": "a1",
+      "label": "Amplitude, base curve",
+      "type": "length",
+      "unit": "m",
+      "default": 0
+    },
+    {
+      "key": "p",
+      "label": "Phase (start point), base curve",
+      "type": "angle",
+      "unit": "rad",
+      "default": 0
+    },
+    {
+      "key": "wc2",
+      "label": "Wave count, eaves curve",
+      "type": "count",
+      "default": 5.5
+    },
+    {
+      "key": "a2",
+      "label": "Amplitude, eaves curve",
+      "type": "length",
+      "unit": "m",
+      "default": 1.5
+    },
+    {
+      "key": "p2",
+      "label": "Phase, eaves curve",
+      "type": "angle",
+      "unit": "rad",
+      "default": 0
+    },
+    {
+      "key": "wc3",
+      "label": "Wave count, roof (central axis) curve",
+      "type": "count",
+      "default": 5.5
+    },
+    {
+      "key": "a3",
+      "label": "Amplitude, roof curve",
+      "type": "length",
+      "unit": "m",
+      "default": 1.5
+    },
+    {
+      "key": "p3",
+      "label": "Phase, roof curve",
+      "type": "angle",
+      "unit": "rad",
+      "default": 1.5708,
+      "note": "pi/2 in the control model"
+    }
+  ],
+  "fields": [
+    {
+      "key": "sine",
+      "kind": "curve-along-height",
+      "params": {
+        "form": "sine",
+        "mirrored": "about the centre axis c"
+      },
+      "note": "the field is the geometry: a sine wave of count, amplitude and phase at the base, the eaves and the roof axis"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "sine",
+      "parameter": "a2",
+      "remap": "linear",
+      "note": "the eaves amplitude sets how far each course curve departs from the base; brick orientation follows the tangent"
+    }
+  ],
+  "fabrication": {
+    "method": "manual-masonry",
+    "constraints": [
+      {
+        "rule": "curvature resolution: smoothness is inversely proportional to segment (brick) length; d = 1 - cos(180/n) for n segments round a circle",
+        "key": "curvatureResolution",
+        "value": "d = 0.293 (n=4), 0.191 (5), 0.134 (6), 0.076 (8), 0.035 (12), 0.012 (20)",
+        "why": "the brick is a straight segment; a tighter curve needs a shorter brick or accepts a facet",
+        "enforced": false
+      },
+      {
+        "rule": "each course bears on the one below along the ruled surface",
+        "key": "bearing",
+        "enforced": false
+      },
+      {
+        "rule": "time, labour and accuracy: the method did not spread until robotic assembly in the 2000s",
+        "key": "labour",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "course-layout",
+      "placement-list-csv",
+      "grasshopper-definition"
+    ]
+  },
+  "process": [
+    "Establish base length (y) and width (x) about a centre axis (c).",
+    "Create a sine wave curve with the desired wave count (wc), amplitude (a), wavelength (wl) and start point (p).",
+    "Mirror the sine wave curve about the centre axis.",
+    "Move the sine wave curves up to the wall height (z).",
+    "Loft the sine wave curves with the wall base lines to create ruled surfaces.",
+    "Create a third sine wave curve along the central axis.",
+    "Intersect the sine wave curves with planes perpendicular to the central axis; create roof curves from the intersection points.",
+    "Loft the roof surface from the roof curves.",
+    "Section the walls into brick courses by brick height (bh).",
+    "Divide the curves by brick length (bl).",
+    "Align planes with the curve tangents.",
+    "Construct bricks at each plane."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "straight base, 5.5 waves of 1.5 m at the eaves and roof"
+    },
+    {
+      "name": "Single wave",
+      "changes": {
+        "wc2": 1.0,
+        "wc3": 1.0
+      },
+      "effect": "one broad undulation"
+    },
+    {
+      "name": "Straight extrusion",
+      "changes": {
+        "wc1": 5.5,
+        "a1": 1.5
+      },
+      "effect": "base waves like the eaves at 1.5 m: a corrugated extrusion"
+    },
+    {
+      "name": "Inverse waves",
+      "changes": {
+        "wc1": 5.5,
+        "a1": 5.0,
+        "p": 3.1416
+      },
+      "effect": "base waves out of phase with the eaves: a twisting wall"
+    },
+    {
+      "name": "Straight eaves",
+      "changes": {
+        "wc1": 5.5,
+        "a1": 1.5,
+        "p": 3.1416,
+        "wc2": 0.0
+      },
+      "effect": "waves at the base, flat eaves"
+    },
+    {
+      "name": "Misaligned waves",
+      "changes": {
+        "wc1": 5.0,
+        "a1": 3,
+        "wc2": 2.0,
+        "wc3": 1.0,
+        "a3": 3
+      },
+      "effect": "different counts on each curve: an irregular roof"
+    },
+    {
+      "name": "Curved centerline",
+      "changes": {
+        "c": "30 to 190 deg"
+      },
+      "effect": "the whole church bends in plan"
+    },
+    {
+      "name": "Larger bricks",
+      "changes": {
+        "bl": 915,
+        "bw": 457,
+        "bh": 457
+      },
+      "effect": "coarser curvature resolution, visible facets"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "brick",
+    "existing": [
+      "Brick courses on a ruled wave host (Panel size & arrangement, Host surface): a straight base and 5.5 waves of 1.5 m at the eaves; each course divided by its own arc length, every brick turned with the curve; the placement list carries each brick’s depth and turn for Rhino",
+      "the second wall, mirrored across the nave 15 m face to face, in 3D"
+    ],
+    "missing": [
+      "the roof lofted between the walls",
+      "the curvature resolution check",
+      "the curved centreline (c)"
+    ],
+    "notes": "First curved-host card. Belongs to the Rhino/Grasshopper step: the loft, intersection and sectioning are Rhino operations, the brick placement is the same generator as Casa la Roca."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 48-49 (Generative Logic: Curvature Resolution; Generative Process and Matrix: Church of Christ the Worker)",
+    "read_from": [
+      "flux/14.jpg",
+      "flux/15.jpg"
+    ],
+    "printed_values": [
+      "x",
+      "y",
+      "z",
+      "c",
+      "bl",
+      "bw",
+      "bh",
+      "wc1",
+      "a1",
+      "p",
+      "wc2",
+      "a2",
+      "p2",
+      "wc3",
+      "a3",
+      "p3"
+    ],
+    "inferred": [
+      "dates and place of the built church"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

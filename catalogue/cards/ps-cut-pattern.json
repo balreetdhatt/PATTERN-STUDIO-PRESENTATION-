@@ -1,0 +1,81 @@
+{
+  "id": "ps-cut-pattern",
+  "version": "1.0",
+  "name": "Pattern Studio: cut pattern panel",
+  "summary": "A flat sheet with a tiled or traced opening pattern cut through it. The unit is one opening; a gradient, a picture (halftone) or the tiling rule varies its size. This is the Pattern tab as it exists today.",
+  "project": { "title": "Pattern Studio, Pattern tab", "designers": ["Claude"], "built": "2026", "place": "ARCH 540, UBC", "status": "tool-mode" },
+  "taxonomy": "pattern-studio-native",
+  "host": {
+    "surface": "plane",
+    "extent": { "width": 900, "height": 2400, "thickness": 6 },
+    "panelisation": "uv-grid",
+    "panels": "one panel repeated, or an arrangement of cols x rows panels with a gap; set-wide designs span the array (S.cutSpan)"
+  },
+  "unit": {
+    "kind": "cut-opening",
+    "generator": "generate() -> PATTERNS[S.pattern] tiler or traceHalftone()",
+    "dims": { "cell": 72, "bar": 7 },
+    "material": "sheet metal, plywood, ACM or stone from MATERIALS"
+  },
+  "parameters": [
+    { "key": "pattern", "label": "Tiling or motif", "type": "enum", "options": ["circle", "hex", "nstar", "hankin", "traced", "lattice", "other PATTERNS ids"], "default": "circle" },
+    { "key": "cell", "label": "Cell size", "type": "length", "unit": "mm", "default": 72, "min": 20, "max": 600, "note": "pitch of the tiling" },
+    { "key": "bar", "label": "Bar (web) width", "type": "length", "unit": "mm", "default": 7, "min": 1, "max": 60, "note": "material left between openings; clamped to MATERIALS[m].minBar" },
+    { "key": "rot", "label": "Pattern rotation", "type": "angle", "unit": "deg", "default": 0, "min": 0, "max": 360 },
+    { "key": "solid", "label": "Solid fraction", "type": "ratio", "default": 0.38, "min": 0, "max": 1 },
+    { "key": "gradK", "label": "Gradient strength", "type": "ratio", "default": 1, "min": 0, "max": 2 },
+    { "key": "thickness", "label": "Sheet thickness", "type": "length", "unit": "mm", "default": 6, "min": 1, "max": 25, "note": "snapped to the material's gauge list" },
+    { "key": "reliefStyle", "label": "Relief", "type": "enum", "options": ["through", "emboss", "deboss", "stepped"], "default": "through" },
+    { "key": "dots", "label": "Openings across (halftone)", "type": "count", "default": 24, "min": 8, "max": 240, "note": "dotsAuto(P) gives about one opening per 40 mm" }
+  ],
+  "fields": [
+    { "key": "gradient", "kind": "linear-gradient", "params": { "dir": "up|down|left|right|radial", "k": "gradK" }, "note": "S.grad" },
+    { "key": "picture", "kind": "image", "params": { "source": "SRC.rgba", "fit": "cover" }, "note": "halftone cut: the picture's tone sets opening size on a staggered grid" },
+    { "key": "random", "kind": "random", "params": { "seed": 7 } }
+  ],
+  "mappings": [
+    { "field": "gradient", "parameter": "solid", "domain": [0, 1], "remap": "linear", "note": "opening size scales with the gradient" },
+    { "field": "picture", "parameter": "cell", "domain": ["bar", "cell"], "remap": "invert", "note": "dark = large opening or small, by S.perf.invert-like setting in traceHalftone" }
+  ],
+  "fabrication": {
+    "method": "laser-cut",
+    "constraints": [
+      { "rule": "web between openings at least the material minimum bar", "key": "minBar", "value": "MATERIALS[m].minBar", "unit": "mm", "why": "thinner bars warp under the torch and snap in handling", "enforced": true },
+      { "rule": "opening at least as wide as the sheet is thick", "key": "holeVsThickness", "value": 1, "unit": "ratio", "why": "a laser cannot clear a slot narrower than the kerf plus the plate", "enforced": true },
+      { "rule": "sheet thickness from the material's gauge list", "key": "snapGauge", "enforced": true },
+      { "rule": "through-cut designs over 2500 openings render in 3D as an alpha-mapped plate", "key": "perfTexThreshold", "value": 2500, "unit": "openings", "why": "extruding thousands of holes costs a minute and shows nothing the drawing does not", "enforced": true }
+    ],
+    "outputs": ["cut-file-svg", "cut-file-dxf", "stl", "heightmap-png", "json"]
+  },
+  "process": [
+    "Set the panel size, arrangement and material (panelSetup).",
+    "Choose a tiling or motif, or read one from an image (srcAnalyze -> carrySource) or from words (heuristic).",
+    "Set cell and bar; the material's minimum bar clamps the web.",
+    "Apply a gradient or a picture field to vary opening size across the panel or the set.",
+    "generate() builds the opening list; buildGeometryFrom() extrudes it.",
+    "Export SVG/DXF per panel, STL, heightmap and the design JSON with provenance."
+  ],
+  "matrix": [
+    { "name": "Control model", "changes": {}, "effect": "circle tiling, hex lattice, 72 mm cell, 7 mm bar, 900 x 2400 panel" },
+    { "name": "Finer cell", "changes": { "cell": 36 }, "effect": "four times the openings; web rule starts to bind" },
+    { "name": "Gradient up", "changes": { "gradK": 1.5 }, "effect": "openings close toward the top" },
+    { "name": "Photograph as halftone", "changes": { "pattern": "traced", "dots": 60 }, "effect": "picture carried as opening size, staggered rows" },
+    { "name": "Stone, embossed", "changes": { "reliefStyle": "emboss", "thickness": 20 }, "effect": "same openings as a relief instead of a cut" }
+  ],
+  "pattern_studio": {
+    "status": "built",
+    "mode": "cut",
+    "existing": ["generate", "traceHalftone", "dotsAuto", "buildGeometryFrom", "exportSVG", "exportBundle", "snapGauge"],
+    "missing": ["sun, view and attractor fields", "nesting of panels on stock sheets"],
+    "notes": "This card is the baseline every other card is measured against."
+  },
+  "provenance": {
+    "source": "pattern-studio.html, state S and CLAUDE.md, 30 Oct 2026",
+    "read_from": [],
+    "printed_values": ["cell", "bar", "rot", "solid", "thickness", "reliefStyle"],
+    "inferred": ["min/max ranges are the slider ranges, not fabrication limits"],
+    "confidence": "printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

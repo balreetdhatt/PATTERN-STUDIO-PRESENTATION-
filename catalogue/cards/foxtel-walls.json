@@ -1,0 +1,137 @@
+{
+  "id": "foxtel-walls",
+  "version": "1.0",
+  "name": "Foxtel Walls: two interwoven series of contoured sections in alternating colours",
+  "summary": "Feature walls of vertical bamboo plywood sections, two distinct series woven together, each CNC cut from a different pattern and colour. As the flowing edge of one section advances the adjacent one recedes, so the apexes read as overlapping planes; chromatic continuities and a tertiary moiré emerge from the superimposition.",
+  "project": {
+    "title": "Foxtel Walls",
+    "designers": [
+      "Matsys"
+    ],
+    "built": "2014",
+    "place": "Sydney, Gold Coast and Melbourne, Australia",
+    "status": "built"
+  },
+  "taxonomy": "serial-iterations",
+  "host": {
+    "surface": "plane",
+    "extent": {},
+    "panelisation": "strips",
+    "panels": "two interleaved series of vertical ribs"
+  },
+  "unit": {
+    "kind": "rib",
+    "generator": "serialGenerate() vertical, op contour, zeroWaste on (the even ribs are the second series)",
+    "dims": {
+      "t": 18
+    },
+    "material": "bamboo plywood in two colours"
+  },
+  "parameters": [
+    {
+      "key": "t",
+      "label": "Sheet thickness",
+      "type": "length",
+      "unit": "mm",
+      "default": 18
+    },
+    {
+      "key": "pitch",
+      "label": "Pitch",
+      "type": "length",
+      "unit": "mm",
+      "default": 40
+    },
+    {
+      "key": "dMin",
+      "label": "Shallowest",
+      "type": "length",
+      "unit": "mm",
+      "default": 40
+    },
+    {
+      "key": "dMax",
+      "label": "Deepest",
+      "type": "length",
+      "unit": "mm",
+      "default": 180
+    },
+    {
+      "key": "colours",
+      "label": "Colours",
+      "type": "count",
+      "default": 2
+    }
+  ],
+  "fields": [
+    {
+      "key": "picture",
+      "kind": "image"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "picture",
+      "parameter": "dMax",
+      "domain": [
+        "dMin",
+        "dMax"
+      ],
+      "remap": "linear"
+    }
+  ],
+  "fabrication": {
+    "method": "cnc-router-nested",
+    "constraints": [
+      {
+        "rule": "two patterns, two stocks: the complement rib is cut from the other colour",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "nest-per-sheet",
+      "rib-schedule"
+    ]
+  },
+  "process": [
+    "Draw two series of contours.",
+    "Cut each series from its own coloured plywood.",
+    "Weave the two series alternately on the rods."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "two colours alternating"
+    },
+    {
+      "name": "One colour",
+      "changes": {
+        "colours": 1
+      },
+      "effect": "Zero/Fold"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "serial",
+    "existing": [
+      "serial zeroWaste: the complement ribs are the second series"
+    ],
+    "missing": [
+      "a second material for the even ribs"
+    ],
+    "notes": "Add an alternate-colour option to the serial mode."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 189-190 (Foxtel Screens and Foxtel Walls, figures 5.12-5.14)",
+    "read_from": [],
+    "printed_values": [],
+    "inferred": [
+      "all dimensions"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

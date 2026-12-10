@@ -1,0 +1,135 @@
+{
+  "id": "roka-akor-bar-wall",
+  "version": "1.0",
+  "name": "Roka Akor Bar Wall: nested vertical ribs, one rib’s back the next rib’s front",
+  "summary": "A continuous series of contoured vertical wood ribs whose forms reveal the incremental transformations of a changing topography. Adjacent ribs are nested on bamboo plywood as a single continuous series of sinuous contours: the back side of one rib becomes the front of the next.",
+  "project": {
+    "title": "Roka Akor Bar Wall",
+    "designers": [
+      "Matsys"
+    ],
+    "built": "2013",
+    "place": "San Francisco, United States",
+    "status": "built"
+  },
+  "taxonomy": "serial-iterations",
+  "host": {
+    "surface": "plane",
+    "extent": {},
+    "panelisation": "strips",
+    "panels": "vertical ribs"
+  },
+  "unit": {
+    "kind": "rib",
+    "generator": "serialGenerate() vertical, op contour, zeroWaste on",
+    "dims": {},
+    "material": "amber bamboo plywood"
+  },
+  "parameters": [
+    {
+      "key": "t",
+      "label": "Sheet thickness",
+      "type": "length",
+      "unit": "mm",
+      "default": 18
+    },
+    {
+      "key": "pitch",
+      "label": "Pitch",
+      "type": "length",
+      "unit": "mm",
+      "default": 40
+    },
+    {
+      "key": "dMin",
+      "label": "Shallowest",
+      "type": "length",
+      "unit": "mm",
+      "default": 30
+    },
+    {
+      "key": "dMax",
+      "label": "Deepest",
+      "type": "length",
+      "unit": "mm",
+      "default": 150
+    },
+    {
+      "key": "smooth",
+      "label": "Edge smoothing",
+      "type": "ratio",
+      "default": 0.3
+    }
+  ],
+  "fields": [
+    {
+      "key": "picture",
+      "kind": "image",
+      "note": "rolling hills, waves and wind, after Japanese screen paintings"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "picture",
+      "parameter": "dMax",
+      "domain": [
+        "dMin",
+        "dMax"
+      ],
+      "remap": "linear"
+    }
+  ],
+  "fabrication": {
+    "method": "cnc-router-nested",
+    "constraints": [
+      {
+        "rule": "one continuous cut line across the sheet: rib n back = rib n+1 front",
+        "key": "zeroWaste",
+        "enforced": true
+      }
+    ],
+    "outputs": [
+      "nest-per-sheet",
+      "rib-schedule"
+    ]
+  },
+  "process": [
+    "Draw the topography as a series of contours.",
+    "Nest adjacent ribs on one sheet so one line cuts both.",
+    "Cut, then rotate each rib out of the plane and stack."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "gentle ripples"
+    },
+    {
+      "name": "Deeper",
+      "changes": {
+        "dMax": 300
+      },
+      "effect": "stronger shadow lines under the bar lighting"
+    }
+  ],
+  "pattern_studio": {
+    "status": "built",
+    "mode": "serial",
+    "existing": [
+      "serial zeroWaste"
+    ],
+    "missing": [],
+    "notes": ""
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, p. 190 (Roka Akor Bar Wall, figure 5.13)",
+    "read_from": [],
+    "printed_values": [],
+    "inferred": [
+      "all dimensions"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,2 @@
+/* Pattern Studio pass 212, buildings in the 1 km square E 489 km, N 5449 km (EPSG:26910). Contains information licensed under the Open Government Licence - Vancouver. */
+window.BLDG212_ADD&&BLDG212_ADD({"k":"489_5449","x0":489000.0,"y0":5449000.0,"n":1,"nb":1,"meas":1,"foot":"AQwAnCMAAG8mAAAVAPT/AgAEAD8A3f/+//z/GADy/9P/sP/o/w4A/v/9/8H/IwACAAQA7P8LAA==","h":"PgA=","t":"SgA=","f":"Aw==","z":"KAA=","b":"AAA="});

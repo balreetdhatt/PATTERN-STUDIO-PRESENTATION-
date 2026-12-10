@@ -1,0 +1,275 @@
+{
+  "id": "ravensbourne-college",
+  "version": "1.0",
+  "name": "Ravensbourne College: aperiodic tiles in three colours, clusters cleared as windows (Modular Tessellation)",
+  "summary": "A facade tiled with four unique tiles in three colours, all built from an equilateral triangle of edge x and mirrored isosceles triangles of acute angle θ. The arrangement is aperiodic and forms rotationally symmetric clusters; removed from the pattern, the clusters become small, medium and large openings.",
+  "project": {
+    "title": "Ravensbourne College",
+    "designers": [
+      "Foreign Office Architects"
+    ],
+    "built": "2010",
+    "place": "London, United Kingdom",
+    "status": "built"
+  },
+  "taxonomy": "modular-assemblages",
+  "host": {
+    "surface": "plane",
+    "panelisation": "none",
+    "panels": "the tiling is the panelisation: every tile is a piece, and whole clusters are left out as windows"
+  },
+  "unit": {
+    "kind": "other",
+    "generator": "thetaTiles() (planned): T1 from edge x; T2 and T3 by adding mirrored isosceles triangles of angle theta; mirror to complete the set; tile aperiodically; colour or inscribe each tile by the infill pattern; clear S, M and L clusters",
+    "dims": {
+      "x": 325,
+      "theta": 40
+    },
+    "material": "not printed on pp. 90-91",
+    "finite_set": 4
+  },
+  "parameters": [
+    {
+      "key": "x",
+      "label": "Edge length of the equilateral triangle (tile 1)",
+      "type": "length",
+      "unit": "mm",
+      "default": 325
+    },
+    {
+      "key": "theta",
+      "label": "Acute angle θ of the mirrored isosceles triangles",
+      "type": "angle",
+      "unit": "deg",
+      "default": 40,
+      "note": "20 in Acute Angle, 45 in Two Tiles"
+    },
+    {
+      "key": "tiles",
+      "label": "Tile set",
+      "type": "enum",
+      "options": [
+        "set A",
+        "set B",
+        "set C",
+        "set D"
+      ],
+      "default": "set A",
+      "note": "as drawn: A four tiles (triangle, two pentagons, a sliver), B four tiles at theta = 20, C three tiles, D two (triangle and pentagon)"
+    },
+    {
+      "key": "infill",
+      "label": "Color/Infill",
+      "type": "enum",
+      "options": [
+        "pattern A",
+        "pattern B",
+        "pattern C",
+        "pattern D",
+        "pattern E",
+        "pattern F",
+        "pattern G",
+        "pattern H"
+      ],
+      "default": "pattern A",
+      "note": "three colours C1 (dark), C2 (mid), C3 (light); D, F and H inscribe arcs, lines and triangles in each tile"
+    },
+    {
+      "key": "tiling",
+      "label": "Tiling pattern",
+      "type": "enum",
+      "options": [
+        "Aperiodic",
+        "Periodic"
+      ],
+      "default": "Aperiodic"
+    },
+    {
+      "key": "apertures",
+      "label": "Apertures",
+      "type": "text",
+      "default": "S, M, L",
+      "options": [
+        "S",
+        "M",
+        "L"
+      ],
+      "note": "clusters removed as small, medium and large openings"
+    }
+  ],
+  "fields": [
+    {
+      "key": "clusters",
+      "kind": "point-distribution",
+      "note": "centres of the rotationally symmetric clusters cleared as openings; how they are placed is not printed"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "clusters",
+      "parameter": "apertures",
+      "domain": [
+        "S",
+        "L"
+      ],
+      "remap": "quantise",
+      "note": "each chosen cluster is cleared at one of three sizes"
+    }
+  ],
+  "fabrication": {
+    "method": "hand-assembly",
+    "constraints": [
+      {
+        "rule": "four tile types only, all from one edge x and one angle theta; mirrors complete the set",
+        "key": "tileTypes",
+        "value": 4,
+        "enforced": false
+      },
+      {
+        "rule": "three colours",
+        "key": "colours",
+        "value": 3,
+        "enforced": false
+      },
+      {
+        "rule": "openings are whole clusters taken out of the tiling, at three sizes",
+        "key": "apertures",
+        "value": "S, M, L",
+        "enforced": false
+      },
+      {
+        "rule": "a rosette of isosceles triangles with apex theta closes only when 360/theta is whole (40 -> 9, 20 -> 18, 45 -> 8)",
+        "key": "theta",
+        "value": "360/theta whole",
+        "why": "inferred from the geometry and the eight-sided openings at theta = 45; not printed",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "tile-csv",
+      "schedule-by-type",
+      "cut-file-svg",
+      "cut-file-dxf"
+    ]
+  },
+  "process": [
+    "Generate tile 1 by defining edge length (X) of an equilateral triangle.",
+    "Generate tile 2 by adding mirrored isosceles triangles defined by variable acute angle (θ).",
+    "Generate tile 3 by adding mirrored isosceles triangles defined by variable acute angle (θ).",
+    "Mirror tiles to complete the catalog all tile options.",
+    "Define color/infill scheme. (Drawn: colours C1, C2, C3 on tiles T1, T2a, T2b and a fourth printed T2b.)",
+    "Tile the plane such that the tessellations create small, medium, and large apertures."
+  ],
+  "matrix": [
+    {
+      "name": "Control Model",
+      "changes": {
+        "x": 325,
+        "theta": 40,
+        "tiles": "set A",
+        "infill": "pattern A",
+        "tiling": "Aperiodic",
+        "apertures": "S, M, L"
+      },
+      "effect": "four tiles in three greys, aperiodic, with small, medium and large round openings"
+    },
+    {
+      "name": "Color Scheme",
+      "changes": {
+        "infill": "pattern B"
+      },
+      "effect": "the same tiling recoloured, dark C1 tiles picked out"
+    },
+    {
+      "name": "Acute Angle",
+      "changes": {
+        "theta": 20,
+        "tiles": "set B",
+        "infill": "pattern C"
+      },
+      "effect": "slimmer tiles in pinwheel clusters"
+    },
+    {
+      "name": "Arc Infill",
+      "changes": {
+        "infill": "pattern D"
+      },
+      "effect": "arcs inscribed in each tile hide its edges: a field of circles"
+    },
+    {
+      "name": "Periodic",
+      "changes": {
+        "tiles": "set C",
+        "infill": "pattern E",
+        "tiling": "Periodic"
+      },
+      "effect": "three tiles in a repeating pattern of hexagonal clusters"
+    },
+    {
+      "name": "Line Infill",
+      "changes": {
+        "infill": "pattern F"
+      },
+      "effect": "straight lines inscribed in each tile"
+    },
+    {
+      "name": "Two Tiles",
+      "changes": {
+        "theta": 45,
+        "tiles": "set D",
+        "infill": "pattern G"
+      },
+      "effect": "triangle and pentagon only; the openings become octagons"
+    },
+    {
+      "name": "Triangle Infill",
+      "changes": {
+        "infill": "pattern H"
+      },
+      "effect": "every tile split into triangles: a triangulated net"
+    }
+  ],
+  "pattern_studio": {
+    "status": "planned",
+    "mode": "cut",
+    "existing": [
+      "cut mode: Penrose-like and Cairo tilings as cut patterns",
+      "Pavers: a finite set of types, each with its own colour"
+    ],
+    "missing": [
+      "the tile set itself: T1 from edge x, T2 and T3 from mirrored isosceles triangles of angle theta, and their mirrors",
+      "an aperiodic placement of that set that grows rotationally symmetric clusters, and a periodic option",
+      "openings made by clearing whole clusters at three sizes (S, M, L)",
+      "colour by tile (C1 to C3) and inscribed infills per tile: arcs, lines, triangles (patterns D, F, H)",
+      "a schedule by tile type and colour"
+    ],
+    "notes": "The cut mode's Penrose-like tiling is a different tile set, so it is not loaded as a stand-in. The Generative Logic page is a tiling catalogue (regular, irregular and semi-regular periodic, and aperiodic: triangle to Girih); its Cairo pentagon is already in the cut mode."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 90-91 (chapter 2 Modular Assemblages, Generative Analysis: Generative Logic: Modular Tessellation; Generative Process and Matrix: Ravensbourne College); project page p. 69 in the contents",
+    "read_from": [
+      "flux/34.jpg",
+      "flux/47.jpg",
+      "flux/48.jpg"
+    ],
+    "printed_values": [
+      "x",
+      "theta",
+      "tiles",
+      "infill",
+      "tiling",
+      "apertures"
+    ],
+    "inferred": [
+      "designers, date and place: general knowledge, not on the photographed pages",
+      "fabrication method and material: not printed",
+      "what each tile set holds: counted from the drawings",
+      "step 5 labels the fourth tile T2b again; T3b (step 4) is assumed",
+      "the clusters field and its mapping: where the openings go is not printed",
+      "the 360/theta rule and the matrix effects: read from the geometry and the drawings"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

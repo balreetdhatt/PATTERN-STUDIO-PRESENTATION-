@@ -1,0 +1,82 @@
+{
+  "id": "ps-ombrae-tiles",
+  "version": "1.0",
+  "name": "Pattern Studio: Ombrae tiles (reflected-light picture)",
+  "summary": "A flat sheet carrying a grid of hinged discs, each tilted out of the face at a fixed angle and turned about its hinge so that under one design sun it reflects the tone a picture asks for. The unit is a disc; the picture drives its hinge angle. Independent reconstruction of the Ombrae / OpticalTile principle (Ombrae Studios + KPS).",
+  "project": { "title": "Pattern Studio, Ombrae tiles tab", "designers": ["Claude"], "built": "2026", "place": "ARCH 540, UBC", "status": "tool-mode" },
+  "taxonomy": "pattern-studio-native",
+  "host": {
+    "surface": "plane",
+    "extent": { "width": 900, "height": 2400, "thickness": 2 },
+    "panelisation": "staggered-courses",
+    "panels": "one panel, or the picture spans the whole cols x rows array (S.omb.span) and each panel gets its own tile list (G.panels[k])"
+  },
+  "unit": {
+    "kind": "disc-tile",
+    "generator": "ombGenerate() -> {tiles, cols, rows}; each tile {x, y, th, t}",
+    "dims": { "tileD": 25.4, "pitch": 31.75, "tilt": 30, "rise": 3, "thick": 2 },
+    "material": "mill aluminium, stainless or brass; a dark finish hides the picture (matLum < .3 switches to aluminium)"
+  },
+  "parameters": [
+    { "key": "tileD", "label": "Tile diameter", "type": "length", "unit": "mm", "default": 25.4, "min": 5, "max": 60 },
+    { "key": "pitch", "label": "Grid pitch", "type": "length", "unit": "mm", "default": 31.75, "min": 6, "max": 120 },
+    { "key": "rowPitch", "label": "Row pitch factor", "type": "ratio", "default": 0.8, "min": 0.5, "max": 1.2 },
+    { "key": "stagger", "label": "Row stagger", "type": "ratio", "default": 0.5, "min": 0, "max": 1 },
+    { "key": "tilt", "label": "Tilt out of face", "type": "angle", "unit": "deg", "default": 30, "min": 5, "max": 60, "note": "fixed for the whole panel; the hinge angle is what varies" },
+    { "key": "th", "label": "Hinge angle per tile", "type": "angle", "unit": "deg", "min": 0, "max": 360, "note": "solved per tile: th = phi + asin(2t - 1)" },
+    { "key": "designAz", "label": "Design sun azimuth", "type": "angle", "unit": "deg", "default": 35, "min": -180, "max": 180 },
+    { "key": "designEl", "label": "Design sun elevation", "type": "angle", "unit": "deg", "default": 38, "min": 0, "max": 90 },
+    { "key": "levels", "label": "Tone levels (0 = continuous)", "type": "count", "default": 0, "min": 0, "max": 16 },
+    { "key": "seg", "label": "3D facets per disc", "type": "count", "default": 18, "min": 6, "max": 48 }
+  ],
+  "fields": [
+    { "key": "picture", "kind": "image", "params": { "raster": "OMB.lum", "sources": ["upload", "carried photo", "lettering", "built-in", "described (sample -> SVG)"] }, "note": "one luminance raster, built by ombField, framed by zoom/focus" },
+    { "key": "sun", "kind": "sun", "params": { "az": "designAz", "el": "designEl" }, "note": "the tones are solved for this one light; range A = sin(tilt) * hypot(Lx, Ly)" }
+  ],
+  "mappings": [
+    { "field": "picture", "parameter": "th", "domain": [0, 1], "remap": "solve", "note": "tone t -> hinge angle via the cone inversion; dither when levels > 0" },
+    { "field": "sun", "parameter": "th", "remap": "solve", "note": "phi, the sun's plan angle, is the zero of the hinge sweep" }
+  ],
+  "fabrication": {
+    "method": "cnc-router",
+    "constraints": [
+      { "rule": "tile count at most 24000 per design", "key": "tileCap", "value": 24000, "unit": "tiles", "why": "the browser build and the CSV stay usable", "enforced": true },
+      { "rule": "design sun off the panel face: dial (tone range) must exceed 0.18", "key": "dial", "value": 0.18, "why": "under that range the panel cannot hold a picture", "enforced": false },
+      { "rule": "light finish: material luminance at least 0.3", "key": "matLum", "value": 0.3, "why": "tiles carry the picture by reflection", "enforced": true },
+      { "rule": "tile diameter less than the pitch", "key": "tileVsPitch", "enforced": true }
+    ],
+    "outputs": ["tile-csv", "cut-file-svg", "cut-file-dxf", "stl", "json", "grasshopper-definition"]
+  },
+  "process": [
+    "Choose the picture (built-in, upload, lettering or description) and frame it.",
+    "Set tile diameter, pitch, tilt and the design sun.",
+    "ombField rasterises the picture to OMB.lum at the tile grid.",
+    "For each tile solve the hinge angle from its target tone under the design light.",
+    "Render the 2D tone preview, the cut file (circle + hinge line per tile) and the 3D discs.",
+    "Export the -tiles.csv (x, y, hinge angle, tilt, tone) that a CNC setup or the GhPython component rebuilds from."
+  ],
+  "matrix": [
+    { "name": "Control model", "changes": {}, "effect": "25.4 mm tiles at 31.75 mm pitch, 30 deg tilt, sun 35/38" },
+    { "name": "Fine tiles", "changes": { "tileD": 12.7, "pitch": 16 }, "effect": "four times the tiles; the gondola preset" },
+    { "name": "Sun at the face", "changes": { "designAz": 0, "designEl": 10 }, "effect": "dial collapses, no picture" },
+    { "name": "Sun overhead", "changes": { "designEl": 80 }, "effect": "largest tonal range" },
+    { "name": "Posterised", "changes": { "levels": 4 }, "effect": "four hinge angles only, dithered" },
+    { "name": "Spanning set", "changes": {}, "effect": "span on: one picture across six panels, tile list per panel" }
+  ],
+  "pattern_studio": {
+    "status": "built",
+    "mode": "tiles",
+    "existing": ["ombGenerate", "ombField", "renderOmbrae2D", "renderOmbraeOrtho", "ombStats", "grasshopper/ombrae_from_image.py", "grasshopper/ombrae_from_csv.py"],
+    "missing": ["sun over a day (animation of the washout)", "curved host"],
+    "notes": "Attribution to Ombrae Studios + KPS must stay in the tab, README and CLAUDE.md."
+  },
+  "provenance": {
+    "source": "pattern-studio.html S.omb and CLAUDE.md 'Ombrae tiles tab', 30 Oct 2026",
+    "read_from": [],
+    "printed_values": ["tileD", "pitch", "rowPitch", "stagger", "tilt", "designAz", "designEl", "seg"],
+    "inferred": ["dimensions reconstructed from KPS published figures, not their process"],
+    "confidence": "printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

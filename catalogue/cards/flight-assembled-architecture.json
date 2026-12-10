@@ -1,0 +1,202 @@
+{
+  "id": "flight-assembled-architecture",
+  "version": "1.0",
+  "name": "Flight Assembled Architecture: foam modules stacked by quadrocopters",
+  "summary": "1,500 prefabricated polystyrene foam modules stacked into a 6 m tower, 3.5 m in diameter, by four quadrocopters over eighteen hours during a four-day live exhibition. A 1:100 model of a 600 m 'vertical village' for 30,000 people. The aerial robots are not confined to a work envelope the way an arm or a CNC machine is.",
+  "project": {
+    "title": "Flight Assembled Architecture",
+    "designers": [
+      "Gramazio & Kohler",
+      "Raffaello D'Andrea"
+    ],
+    "built": "2011-2012",
+    "place": "FRAC Centre, Orléans, France (the village was sited in the rural Meuse outside Paris)",
+    "status": "installation"
+  },
+  "taxonomy": "stacked-aggregates",
+  "host": {
+    "surface": "revolved",
+    "extent": {
+      "height": "6 m",
+      "diameter": "3.5 m",
+      "modules": 1500,
+      "scale": "1:100 of a 600 m tower"
+    },
+    "panelisation": "staggered-courses",
+    "panels": "no panels: the whole is one continuous stack built in place by flying agents"
+  },
+  "unit": {
+    "kind": "foam-module",
+    "generator": "stackedCourses() on a revolved host; per module a position and a rotation in the course, plus the drone flight path",
+    "dims": {
+      "note": "polystyrene blocks, brick-proportioned; dimensions not printed (about 120 x 60 x 30 mm at 1:100)"
+    },
+    "material": "prefabricated polystyrene foam with an adhesive"
+  },
+  "parameters": [
+    {
+      "key": "modules",
+      "label": "Module count",
+      "type": "count",
+      "default": 1500
+    },
+    {
+      "key": "height",
+      "label": "Tower height",
+      "type": "length",
+      "unit": "m",
+      "default": 6
+    },
+    {
+      "key": "diameter",
+      "label": "Tower diameter",
+      "type": "length",
+      "unit": "m",
+      "default": 3.5
+    },
+    {
+      "key": "theta",
+      "label": "Rotation of each module in its course",
+      "type": "angle",
+      "unit": "deg",
+      "default": 0,
+      "min": -45,
+      "max": 45
+    },
+    {
+      "key": "openness",
+      "label": "Open fraction of each course",
+      "type": "ratio",
+      "default": 0.3,
+      "min": 0,
+      "max": 0.6
+    },
+    {
+      "key": "agents",
+      "label": "Flying robots",
+      "type": "count",
+      "default": 4
+    }
+  ],
+  "fields": [
+    {
+      "key": "profile",
+      "kind": "curve-along-height",
+      "params": {
+        "note": "the tower waists and swells; courses step in and out"
+      }
+    },
+    {
+      "key": "programme",
+      "kind": "programme",
+      "params": {
+        "note": "openings and voids for the imagined village"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "field": "profile",
+      "parameter": "diameter",
+      "remap": "curve"
+    },
+    {
+      "field": "programme",
+      "parameter": "openness",
+      "remap": "linear"
+    }
+  ],
+  "fabrication": {
+    "method": "drone-placement",
+    "constraints": [
+      {
+        "rule": "payload: one foam module per flight",
+        "key": "payload",
+        "enforced": false
+      },
+      {
+        "rule": "bearing: each module placed on two below, limited overhang during the build",
+        "key": "overhang",
+        "enforced": false
+      },
+      {
+        "rule": "localisation tolerance of the flying robots sets the joint",
+        "key": "tolerance",
+        "enforced": false
+      },
+      {
+        "rule": "no fixed work envelope: the build volume is larger than the machines",
+        "key": "reach",
+        "value": "unbounded",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "placement-list-csv"
+    ]
+  },
+  "process": [
+    "Design the 600 m vertical village and scale it 1:100.",
+    "Section the tower into courses and divide each course into modules with their rotations.",
+    "Translate the design data into the behaviour of communicating mobile agents.",
+    "Four quadrocopters lift, transport and place the modules in a choreographed sequence over eighteen hours.",
+    "Exhibit the live build over four days."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "the exhibited tower"
+    },
+    {
+      "name": "Taller",
+      "changes": {
+        "height": 12
+      },
+      "effect": "twice the modules and the build time"
+    },
+    {
+      "name": "Closed",
+      "changes": {
+        "openness": 0
+      },
+      "effect": "a solid stack; the placement list is a plain brick schedule"
+    },
+    {
+      "name": "More agents",
+      "changes": {
+        "agents": 8
+      },
+      "effect": "the same list in half the time, if the airspace allows"
+    }
+  ],
+  "pattern_studio": {
+    "status": "out-of-scope",
+    "mode": "brick",
+    "existing": [],
+    "missing": [
+      "the placement list is the same output as Gantenbein; the robot is different"
+    ],
+    "notes": "Keep as the limit case for the 'fabrication method' axis: the same stacked-aggregate card with a different placement machine and no reach constraint."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, p. 40, figures 1.12a-1.12b",
+    "read_from": [
+      "flux/13.jpg"
+    ],
+    "printed_values": [
+      "modules",
+      "height",
+      "diameter",
+      "agents"
+    ],
+    "inferred": [
+      "module dimensions",
+      "rotation and openness ranges",
+      "theta and openness are invented driving parameters; the matrix is invented"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

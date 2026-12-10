@@ -1,0 +1,245 @@
+{
+  "id": "basento-viaduct",
+  "version": "1.0",
+  "name": "Basento Viaduct: a minimal surface found by simulation between deck and piers",
+  "summary": "Sergio Musmeci’s viaduct was designed with physical models of tensioned fabric to avoid bending in the concrete. The generative version: an abstract surface between road deck and ground piers, converted to meshes and subdivided; support points fixed, every other vertex given gravity and every edge a minimising length force; run until the average movement drops below a threshold.",
+  "project": {
+    "title": "Basento Viaduct (Ponte sul Basento)",
+    "designers": [
+      "Sergio Musmeci"
+    ],
+    "built": "1967-1976",
+    "place": "Potenza, Italy",
+    "status": "built"
+  },
+  "taxonomy": "emergent-surfaces",
+  "host": {
+    "surface": "double-curved",
+    "extent": {
+      "h": "16 m",
+      "w": "17.5 m",
+      "s1": "s4/2",
+      "s2": "3.46 m",
+      "s3": "10.38 m",
+      "s4": "17.30 m",
+      "s5": "10.38 m"
+    },
+    "panelisation": "uv-grid",
+    "panels": "planes between support points, meshed and subdivided into a simulation grid"
+  },
+  "unit": {
+    "kind": "membrane-panel",
+    "generator": "relaxMesh(): anchors fixed, gravity gS per vertex, length springs Ls per edge, iterate to equilibrium",
+    "dims": {},
+    "material": "reinforced concrete shell, 30 cm"
+  },
+  "parameters": [
+    {
+      "key": "h",
+      "label": "Height",
+      "type": "length",
+      "unit": "m",
+      "default": 16
+    },
+    {
+      "key": "w",
+      "label": "Width",
+      "type": "length",
+      "unit": "m",
+      "default": 17.5
+    },
+    {
+      "key": "s1",
+      "label": "Span 1",
+      "type": "length",
+      "unit": "m",
+      "default": "s4/2"
+    },
+    {
+      "key": "s2",
+      "label": "Span 2",
+      "type": "length",
+      "unit": "m",
+      "default": 3.46
+    },
+    {
+      "key": "s3",
+      "label": "Span 3",
+      "type": "length",
+      "unit": "m",
+      "default": 10.38
+    },
+    {
+      "key": "s4",
+      "label": "Span 4",
+      "type": "length",
+      "unit": "m",
+      "default": 17.3
+    },
+    {
+      "key": "s5",
+      "label": "Span 5",
+      "type": "length",
+      "unit": "m",
+      "default": 10.38
+    },
+    {
+      "key": "gS",
+      "label": "Gravity strength",
+      "type": "count",
+      "default": 100
+    },
+    {
+      "key": "gD",
+      "label": "Gravity direction",
+      "type": "text",
+      "default": "0, 0, -1"
+    },
+    {
+      "key": "LT",
+      "label": "Length target",
+      "type": "count",
+      "default": 1
+    },
+    {
+      "key": "LS",
+      "label": "Edge stiffness",
+      "type": "count",
+      "default": 1500
+    },
+    {
+      "key": "pat",
+      "label": "Support pattern",
+      "type": "text",
+      "default": "2 low, 4 high"
+    }
+  ],
+  "fields": [
+    {
+      "key": "gravity",
+      "kind": "constant",
+      "params": {
+        "gS": 100,
+        "gD": "0,0,-1"
+      }
+    },
+    {
+      "key": "springs",
+      "kind": "constant",
+      "params": {
+        "LS": 1500
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "field": "gravity",
+      "parameter": "gS",
+      "remap": "linear",
+      "note": "more gravity, deeper sag"
+    },
+    {
+      "field": "springs",
+      "parameter": "LS",
+      "remap": "linear",
+      "note": "stiffer edges, flatter surface"
+    }
+  ],
+  "fabrication": {
+    "method": "cast-in-place",
+    "constraints": [
+      {
+        "rule": "the relaxed surface carries load in pure membrane action: no bending",
+        "enforced": false
+      },
+      {
+        "rule": "stop when the average vertex movement per step falls below a threshold",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "grasshopper-definition"
+    ]
+  },
+  "process": [
+    "Create an abstract surface that represents the primary dimensions between support points at the road deck and the ground piers.",
+    "Convert these surface planes into simple meshes and then subdivide each mesh into a higher density simulation grid.",
+    "Apply physical simulation properties to the various mesh components: the original support points are converted into fixed anchors that are not allowed to move during the simulation. All other points are given a magnitude and direction for a gravity force. A minimizing length force is applied to all of the mesh edges.",
+    "The simulation is run iteratively such that at each stage, the mesh edges and vertices move according to the applied forces until an equilibrium is found. After the average movement of the vertices is less than a certain threshold value, the simulation is stopped."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "gS 100, LS 1500, 2 low and 4 high supports"
+    },
+    {
+      "name": "Increased gravity",
+      "changes": {
+        "gS": 200
+      },
+      "effect": "deeper sag"
+    },
+    {
+      "name": "Increased edge stiffness",
+      "changes": {
+        "LS": 10000
+      },
+      "effect": "taut, flatter"
+    },
+    {
+      "name": "Additional ground supports",
+      "changes": {
+        "pat": "2 low, 2 high"
+      },
+      "effect": "more piers, shorter spans"
+    },
+    {
+      "name": "Alternating supports",
+      "changes": {
+        "pat": "1 low, 1 high"
+      },
+      "effect": "a zigzag of supports"
+    },
+    {
+      "name": "Arched roadway",
+      "changes": {
+        "h": "16 to 20"
+      },
+      "effect": "the deck itself rises"
+    }
+  ],
+  "pattern_studio": {
+    "status": "out-of-scope",
+    "mode": "none",
+    "existing": [],
+    "missing": [
+      "mesh relaxation (Kangaroo)"
+    ],
+    "notes": "Page 286 is the reference on minimal surfaces: Gaussian and mean curvature, the gyroid equation sin(x)cos(y)+sin(y)cos(z)+sin(z)cos(x)=0, relaxation by edge springs. Kangaroo in Grasshopper, not the browser."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 286-287 (Generative Logic: Minimal Surfaces; Generative Process and Matrix: The Basento Viaduct)",
+    "read_from": [],
+    "printed_values": [
+      "h",
+      "w",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "gS",
+      "gD",
+      "LT",
+      "LS",
+      "pat"
+    ],
+    "inferred": [
+      "dates, place, shell thickness"
+    ],
+    "confidence": "printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

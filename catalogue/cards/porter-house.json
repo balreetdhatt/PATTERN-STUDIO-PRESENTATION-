@@ -1,0 +1,139 @@
+{
+  "id": "porter-house",
+  "version": "1.0",
+  "name": "Porter House: zinc panels in three widths, heights and types, shifted band by band",
+  "summary": "A six-storey extension clad in zinc panels of three module widths and heights and three types (glazed, translucent back-lit, solid). The panels run in horizontal bands, stretched, compressed and shifted at random within each band, so the facade reads as stacked bar codes that change from day to night; sizes were calibrated so the panels cut efficiently from standard zinc sheets.",
+  "project": {
+    "title": "Porter House",
+    "designers": [
+      "SHoP Architects"
+    ],
+    "built": "2003",
+    "place": "New York, USA",
+    "status": "built"
+  },
+  "taxonomy": "modular-assemblages",
+  "host": {
+    "surface": "plane",
+    "extent": {
+      "storeys": 6
+    },
+    "panelisation": "strips",
+    "panels": "horizontal bands; within each band panels of three widths in a shifting order"
+  },
+  "unit": {
+    "kind": "other",
+    "generator": "nestedPanels() (Pavers: Nested modules)",
+    "material": "zinc panels; glazed and back-lit translucent infill",
+    "finite_set": 3
+  },
+  "parameters": [
+    {
+      "key": "nW",
+      "label": "Module widths",
+      "type": "count",
+      "default": 3,
+      "note": "three widths; not valued"
+    },
+    {
+      "key": "nH",
+      "label": "Module heights",
+      "type": "count",
+      "default": 3,
+      "note": "three heights; not valued"
+    },
+    {
+      "key": "types",
+      "label": "Panel types",
+      "type": "text",
+      "default": "glazed, translucent (back-lit), solid",
+      "options": [
+        "glazed",
+        "translucent (back-lit)",
+        "solid"
+      ]
+    },
+    {
+      "key": "shift",
+      "label": "Stochastic lateral shift within a band",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "fields": [
+    {
+      "key": "shuffle",
+      "kind": "random",
+      "note": "stretching, compressing and stochastic lateral shifting of the elements within each band"
+    },
+    {
+      "key": "night",
+      "kind": "programme",
+      "note": "the back-lit panels change the appearance from day to night"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "shuffle",
+      "parameter": "shift",
+      "remap": "threshold"
+    },
+    {
+      "field": "night",
+      "parameter": "types",
+      "remap": "quantise"
+    }
+  ],
+  "fabrication": {
+    "method": "cnc-router-nested",
+    "constraints": [
+      {
+        "rule": "panel sizes and counts calibrated so they lay out on, and cut from, standard zinc sheets",
+        "why": "p. 58",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "schedule-by-type",
+      "nesting",
+      "placement-list-csv"
+    ]
+  },
+  "process": [
+    "Fix three module widths and heights from the zinc sheet size (inferred).",
+    "Lay panels in horizontal bands floor by floor (inferred).",
+    "Stretch, compress and shift the panels within each band at random.",
+    "Give each panel one of three types: glazed, translucent back-lit, solid."
+  ],
+  "matrix": [],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "paver",
+    "existing": [
+      "Pavers, Nested modules standing as a wall: modules of two widths in a shuffled order, each split into sub-panels from a height set, a type per sub-panel, schedule and placement list"
+    ],
+    "missing": [
+      "a third module width",
+      "nesting the panels on zinc sheets"
+    ],
+    "notes": "Loads as Nested modules with two widths; the third width and the sheet nesting are not in the tool."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, p. 58 (Modular Assemblages essay, figure 3)",
+    "read_from": [
+      "flux/39.jpg"
+    ],
+    "printed_values": [
+      "types"
+    ],
+    "inferred": [
+      "date and place: general knowledge",
+      "every dimension (the page gives counts of three, no sizes)",
+      "the recipe sizes: 600 and 1200 mm modules, a 3000 mm band of 500 to 3000 mm sub-panels",
+      "process steps 1 and 2"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

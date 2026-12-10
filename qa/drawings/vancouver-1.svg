@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 81">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfcfcf"/>
+      <stop offset="1" stop-color="#f4f4f4"/>
+    </linearGradient>
+    <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8c8c8c"/>
+      <stop offset="0.55" stop-color="#3c3c3c"/>
+      <stop offset="1" stop-color="#343434"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fafafa"/>
+      <stop offset="1" stop-color="#dedede"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="81" fill="url(#sky)"/>
+  <polygon points="0,24 12,19 24,22 34,16 46,20 58,15 70,19 82,14 94,18 108,16 108,38 0,38" fill="url(#mtn)"/>
+  <rect x="0" y="38" width="108" height="34" fill="url(#water)"/>
+  <rect x="16" y="48.5" width="9" height="2.5" fill="#5a5a5a"/>
+  <rect x="14" y="51" width="13" height="3" rx="1" fill="#202020"/>
+  <rect x="60" y="28" width="2" height="44" fill="#080808"/>
+  <rect x="69" y="28" width="2" height="44" fill="#080808"/>
+  <rect x="60" y="28" width="11" height="2.5" fill="#080808"/>
+  <line x1="61" y1="29" x2="52" y2="9" stroke="#080808" stroke-width="1.6"/>
+  <line x1="70" y1="29" x2="76" y2="26.5" stroke="#080808" stroke-width="1.6"/>
+  <rect x="77" y="28" width="2" height="44" fill="#080808"/>
+  <rect x="86" y="28" width="2" height="44" fill="#080808"/>
+  <rect x="77" y="28" width="11" height="2.5" fill="#080808"/>
+  <line x1="78" y1="29" x2="69" y2="9" stroke="#080808" stroke-width="1.6"/>
+  <line x1="87" y1="29" x2="93" y2="26.5" stroke="#080808" stroke-width="1.6"/>
+  <rect x="94" y="28" width="2" height="44" fill="#080808"/>
+  <rect x="103" y="28" width="2" height="44" fill="#080808"/>
+  <rect x="94" y="28" width="11" height="2.5" fill="#080808"/>
+  <line x1="95" y1="29" x2="86" y2="9" stroke="#080808" stroke-width="1.6"/>
+  <line x1="104" y1="29" x2="110" y2="26.5" stroke="#080808" stroke-width="1.6"/>
+  <rect x="0" y="72" width="108" height="9" fill="#242424"/>
+  <rect x="0" y="72" width="108" height="1.5" fill="#707070"/>
+</svg>

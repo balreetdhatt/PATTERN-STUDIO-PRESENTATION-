@@ -1,0 +1,237 @@
+{
+  "id": "flyt-permeable-paving",
+  "version": "1.0",
+  "name": "Flyt: interlocking permeable paving, one foot and three tops",
+  "summary": "Three hexagonal concrete stones that share one interlocking foot and differ only in the size of the raised top, so the joint between tops, filled with gravel or grass, widens from stone to stone. Mixed on one lattice they grade a surface from closed to open with no cut stones, for up to 28 percent permeability per square metre.",
+  "project": {
+    "title": "Flyt paving collection",
+    "designers": [
+      "Snøhetta"
+    ],
+    "place": "Norway",
+    "status": "built"
+  },
+  "taxonomy": "not-in-flux",
+  "host": {
+    "surface": "ground-plane",
+    "panelisation": "hex",
+    "panels": "one hexagonal lattice; every stone a legal neighbour of every other, so grades change stone by stone"
+  },
+  "unit": {
+    "kind": "paver",
+    "generator": "a two-level stone: a constant foot (the lattice cell, with wave-shaped lugs on alternate sides) and a hexagonal top of diameter d; the open share of a cell is 1 - (d/p)^2",
+    "dims": {
+      "dA": "280 mm",
+      "dB": "250 mm",
+      "dD": "240 mm"
+    },
+    "material": "precast concrete; gravel or grass in the joints",
+    "finite_set": 3
+  },
+  "parameters": [
+    {
+      "key": "p",
+      "label": "Lattice spacing (foot to foot)",
+      "type": "length",
+      "unit": "mm",
+      "default": 283,
+      "min": 200,
+      "max": 600,
+      "note": "inferred: the spacing at which the three printed tops give about 2, 22 and 28 percent open"
+    },
+    {
+      "key": "dA",
+      "label": "Top of stone A",
+      "type": "length",
+      "unit": "mm",
+      "default": 280
+    },
+    {
+      "key": "dB",
+      "label": "Top of stone B",
+      "type": "length",
+      "unit": "mm",
+      "default": 250
+    },
+    {
+      "key": "dD",
+      "label": "Top of stone D",
+      "type": "length",
+      "unit": "mm",
+      "default": 240
+    },
+    {
+      "key": "open",
+      "label": "Open share of the most open stone",
+      "type": "percent",
+      "default": 28,
+      "min": 0,
+      "max": 28
+    },
+    {
+      "key": "fill",
+      "label": "What fills the joints",
+      "type": "enum",
+      "options": [
+        "gravel",
+        "grass"
+      ],
+      "default": "gravel"
+    },
+    {
+      "key": "grade",
+      "label": "Which stone goes where",
+      "type": "enum",
+      "options": [
+        "A",
+        "B",
+        "D"
+      ],
+      "default": "A"
+    }
+  ],
+  "fields": [
+    {
+      "key": "use",
+      "kind": "programme",
+      "note": "how the ground is used: routes closed, places to stay half open, planted and soakaway margins open"
+    },
+    {
+      "key": "blend",
+      "kind": "linear-gradient",
+      "note": "the transition between two uses, read in the plan image as a steady widening of the joints"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "use",
+      "parameter": "grade",
+      "remap": "quantise",
+      "note": "the use of a place picks the stone: A, B or D"
+    },
+    {
+      "field": "blend",
+      "parameter": "open",
+      "domain": [
+        0,
+        28
+      ],
+      "remap": "quantise",
+      "note": "across a transition the open share steps through the three stones"
+    },
+    {
+      "field": "use",
+      "parameter": "fill",
+      "remap": "quantise",
+      "note": "grass where the joints are wide and planted, gravel where they are narrow and walked on"
+    }
+  ],
+  "fabrication": {
+    "method": "precast-mould",
+    "constraints": [
+      {
+        "rule": "all three stones share one foot and one lattice, so any stone can stand beside any other",
+        "key": "p",
+        "why": "the transition needs no cut stone and no edge piece",
+        "enforced": true
+      },
+      {
+        "rule": "the tops never touch; the interlock is in the foot",
+        "why": "lugs carry sideways load so the top can stand clear of its neighbours",
+        "enforced": true
+      },
+      {
+        "rule": "permeability up to 28 percent per square metre",
+        "key": "open",
+        "value": 28,
+        "unit": "percent",
+        "why": "as published",
+        "enforced": true
+      },
+      {
+        "rule": "an opening wider than 13 mm is not an accessible walking surface, so routes take the closed stone",
+        "value": 13,
+        "unit": "mm",
+        "why": "not from the source: the usual limit for openings, applied by the tool",
+        "enforced": true
+      }
+    ],
+    "outputs": [
+      "schedule-by-type",
+      "placement-list-csv"
+    ]
+  },
+  "process": [
+    "Set one lattice over the ground and stand one foot in every cell.",
+    "Read the use of each place: route, place to stay, planted or soakaway margin.",
+    "Give each cell the stone whose top suits that use: closed on routes, open where water should enter the ground.",
+    "Step through the stones across each transition so the joints widen steadily.",
+    "Fill the joints with gravel where they are narrow and walked on, grass where they are wide."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "three stones on one hexagonal lattice, grading from closed to 28 percent open"
+    },
+    {
+      "name": "Gravel throughout",
+      "changes": {
+        "fill": "gravel"
+      },
+      "effect": "a hard-wearing surface that drains fastest"
+    },
+    {
+      "name": "Grass in the joints",
+      "changes": {
+        "fill": "grass"
+      },
+      "effect": "a softer, cooler surface that drains more slowly"
+    },
+    {
+      "name": "Wider lattice",
+      "changes": {
+        "p": 400
+      },
+      "effect": "fewer, larger stones; the same open shares need larger steps in the top"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "paver",
+    "existing": [
+      "permCells()",
+      "permTop()",
+      "permApply()",
+      "paverWater()",
+      "paverCascade()"
+    ],
+    "missing": [
+      "the wave lug cut into the foot in 3D and in the mould drawing",
+      "lugs on alternate sides only"
+    ],
+    "notes": "The tool takes the rule (one lattice, one foot, a family of tops; the field picks the grade) and does not rebuild the collection: its Permeable family offers square, hexagonal and brick lattices and tops that shrink, round, turn or slot, with its own defaults. Loading this card loads the tool's own family on the same rule."
+  },
+  "provenance": {
+    "source": "Snøhetta, Flyt paving collection: the project text and three images supplied by the user on 10 Nov 2026. Not from Flux.",
+    "read_from": [
+      "flyt-2026-11-10/flyt-three-stones.png",
+      "flyt-2026-11-10/flyt-laid-close.webp",
+      "flyt-2026-11-10/flyt-plan-gradient.webp"
+    ],
+    "printed_values": [
+      "dA",
+      "dB",
+      "dD",
+      "open"
+    ],
+    "inferred": [
+      "p",
+      "grade",
+      "fill"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-11-10",
+    "author": "Claude Code (Fable)"
+  }
+}

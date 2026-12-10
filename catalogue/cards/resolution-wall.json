@@ -1,0 +1,153 @@
+{
+  "id": "resolution-wall",
+  "version": "1.0",
+  "name": "Resolution Wall: aerated concrete cubes in four nested sizes",
+  "summary": "A wall stacked from aerated concrete cubes with edges of 5, 10, 20 and 40 cm, each a fraction of the largest (1:2, 1:4, 1:8) so smaller cubes always divide a larger one without remainder. Resolution varies over the wall: small cubes where detail or function asks for it, large cubes elsewhere.",
+  "project": {
+    "title": "Resolution Wall",
+    "designers": [
+      "Gramazio & Kohler",
+      "ETH Zurich"
+    ],
+    "built": "2007",
+    "place": "Zurich, Switzerland",
+    "status": "study"
+  },
+  "taxonomy": "modular-assemblages",
+  "host": {
+    "surface": "plane",
+    "panelisation": "uv-grid",
+    "panels": "a grid of the largest cube (40 cm), each cell kept whole or split in halves again and again down to 5 cm (a quadtree in elevation, inferred)"
+  },
+  "unit": {
+    "kind": "block",
+    "generator": "resolutionCubes() (planned): split 400 mm cells into 200, 100, 50 mm cubes where the field asks for finer grain",
+    "dims": {
+      "e1": 50,
+      "e2": 100,
+      "e3": 200,
+      "e4": 400
+    },
+    "material": "aerated concrete",
+    "finite_set": 4
+  },
+  "parameters": [
+    {
+      "key": "e1",
+      "label": "Cube edge 1",
+      "type": "length",
+      "unit": "mm",
+      "default": 50,
+      "note": "printed 5 cm"
+    },
+    {
+      "key": "e2",
+      "label": "Cube edge 2",
+      "type": "length",
+      "unit": "mm",
+      "default": 100,
+      "note": "printed 10 cm"
+    },
+    {
+      "key": "e3",
+      "label": "Cube edge 3",
+      "type": "length",
+      "unit": "mm",
+      "default": 200,
+      "note": "printed 20 cm"
+    },
+    {
+      "key": "e4",
+      "label": "Cube edge 4 (largest)",
+      "type": "length",
+      "unit": "mm",
+      "default": 400,
+      "note": "printed 40 cm"
+    },
+    {
+      "key": "ratios",
+      "label": "Scaling ratios to the largest cube",
+      "type": "text",
+      "default": "1:2, 1:4, 1:8"
+    }
+  ],
+  "fields": [
+    {
+      "key": "resolution",
+      "kind": "programme",
+      "note": "'differentiating areas of scalar resolution in relation to function': where the wall needs detail; the driver is not printed"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "resolution",
+      "parameter": "e1",
+      "domain": [
+        "e4",
+        "e1"
+      ],
+      "remap": "quantise",
+      "note": "finer grain where the field is high"
+    }
+  ],
+  "fabrication": {
+    "method": "robot-arm-placement",
+    "constraints": [
+      {
+        "rule": "smaller units divide evenly into the larger ones without remainder",
+        "key": "ratios",
+        "value": "1:2, 1:4, 1:8",
+        "why": "p. 58",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "placement-list-csv",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Set the largest cube (40 cm) as the grid of the wall (inferred).",
+    "Read the resolution field over the wall (inferred).",
+    "Split cells into 20, 10 and 5 cm cubes where the field asks for finer grain (inferred).",
+    "Stack the cubes with the robot, smallest last in each cell (inferred)."
+  ],
+  "matrix": [],
+  "pattern_studio": {
+    "status": "planned",
+    "mode": "paver",
+    "existing": [
+      "Pavers: finite sets of unit types by picture or field, with schedule and placement list",
+      "Nested modules: modules split into sub-panels from a set of heights"
+    ],
+    "missing": [
+      "a quadtree split (each cell halved in both directions) by a field",
+      "cubes in depth (the wall is stacked, not tiled)"
+    ],
+    "notes": "Nested modules only split vertically; a quadtree layout in Pavers would build it."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, p. 58 (Modular Assemblages essay, figure 5); Resolution Wall is not in the contents list",
+    "read_from": [
+      "flux/39.jpg",
+      "flux/42.jpg"
+    ],
+    "printed_values": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "ratios"
+    ],
+    "inferred": [
+      "designers beyond Gramazio & Kohler, date, place, status: general knowledge",
+      "the quadtree reading of how sizes are laid out",
+      "the resolution field and its mapping",
+      "robot placement (the essay discusses robotic stacking on p. 59)",
+      "every process step"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "id": "casa-la-roca",
+  "version": "1.0",
+  "name": "Casa la Roca: unit property variation (translation and rotation of a block)",
+  "summary": "Hollow masonry blocks whose position and rotation vary across a domain to grade a wall from closed to open. Four methods on one house: translation of units on the second-floor front facade for bedroom privacy, rotation at the living room to modulate view, rotation of groups of units for a twisting chimney, and translation plus rotation for a folded brick curtain round an outdoor room.",
+  "project": {
+    "title": "Casa la Roca",
+    "designers": [
+      "Office dA"
+    ],
+    "built": "",
+    "place": "",
+    "status": "built"
+  },
+  "taxonomy": "stacked-aggregates",
+  "host": {
+    "surface": "plane",
+    "extent": {
+      "x": 3660,
+      "y": 2400,
+      "unit": "mm"
+    },
+    "panelisation": "courses",
+    "panels": "one wall surface sectioned into courses by block height and divided along each course by block length; a scope rectangle limits where the operation applies"
+  },
+  "unit": {
+    "kind": "block",
+    "generator": "blockWall(): courses of a cubic hollow block placed on a plane per unit, the plane remapped in spacing or orientation across a domain",
+    "dims": {
+      "bL": 152,
+      "bW": 152,
+      "bH": 152
+    },
+    "material": "hollow blocks (page 19); clay or concrete not stated"
+  },
+  "parameters": [
+    {
+      "key": "bL",
+      "label": "Block length",
+      "type": "length",
+      "unit": "mm",
+      "default": 152,
+      "min": 100,
+      "max": 400
+    },
+    {
+      "key": "bW",
+      "label": "Block width",
+      "type": "length",
+      "unit": "mm",
+      "default": 152,
+      "min": 50,
+      "max": 400
+    },
+    {
+      "key": "bH",
+      "label": "Block height",
+      "type": "length",
+      "unit": "mm",
+      "default": 152,
+      "min": 50,
+      "max": 400
+    },
+    {
+      "key": "x",
+      "label": "Wall length",
+      "type": "length",
+      "unit": "mm",
+      "default": 3660,
+      "min": 500,
+      "max": 30000
+    },
+    {
+      "key": "y",
+      "label": "Wall height",
+      "type": "length",
+      "unit": "mm",
+      "default": 2400,
+      "min": 500,
+      "max": 12000
+    },
+    {
+      "key": "d1",
+      "label": "Domain start",
+      "type": "angle",
+      "unit": "deg or mm",
+      "default": 0,
+      "note": "rotation model: degrees; translation model: mm, often written as a multiple of bL"
+    },
+    {
+      "key": "d2",
+      "label": "Domain end",
+      "type": "angle",
+      "unit": "deg or mm",
+      "default": 90
+    },
+    {
+      "key": "pattern",
+      "label": "Pattern of change across the domain",
+      "type": "enum",
+      "options": [
+        "Linear",
+        "45 deg Linear",
+        "Radial",
+        "Image Map"
+      ],
+      "default": "45 deg Linear"
+    },
+    {
+      "key": "op",
+      "label": "Operation",
+      "type": "enum",
+      "options": [
+        "Translation",
+        "Rotation",
+        "Form"
+      ],
+      "default": "Rotation",
+      "note": "page 50: gradients by incremental translation, rotation or profile variation of the unit"
+    }
+  ],
+  "fields": [
+    {
+      "key": "gradient",
+      "kind": "linear-gradient",
+      "params": {
+        "direction": "45 deg across the wall or along it"
+      }
+    },
+    {
+      "key": "radial",
+      "kind": "radial",
+      "params": {
+        "centre": "wall centre"
+      }
+    },
+    {
+      "key": "imageMap",
+      "kind": "image",
+      "params": {
+        "source": "a greyscale cloud image on page 51"
+      }
+    },
+    {
+      "key": "programme",
+      "kind": "programme",
+      "params": {
+        "bedroom": "privacy -> closed",
+        "living": "view -> open"
+      },
+      "note": "the reason a zone is open or closed"
+    },
+    {
+      "key": "form",
+      "kind": "linear-gradient",
+      "params": {
+        "operation": "Form"
+      },
+      "note": "page 50: incremental profile variation of the unit itself is the third operation"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "gradient",
+      "parameter": "d2",
+      "domain": [
+        "d1",
+        "d2"
+      ],
+      "remap": "linear",
+      "note": "remap plane orientation (rotation) or plane spacing (translation) from domain start to domain end"
+    },
+    {
+      "field": "radial",
+      "parameter": "d2",
+      "domain": [
+        "d1",
+        "d2"
+      ],
+      "remap": "linear"
+    },
+    {
+      "field": "imageMap",
+      "parameter": "d2",
+      "domain": [
+        "d1",
+        "d2"
+      ],
+      "remap": "linear",
+      "note": "pixel tone picks the value inside the domain; this is Pattern Studio's own mechanism"
+    },
+    {
+      "field": "form",
+      "parameter": "bL",
+      "domain": [
+        "d1",
+        "d2"
+      ],
+      "remap": "linear",
+      "note": "Unit length variation: bL grades 152 to 304 along the wall"
+    }
+  ],
+  "fabrication": {
+    "method": "manual-masonry",
+    "constraints": [
+      {
+        "rule": "each block bears on the course below; translation bounded so bearing remains",
+        "key": "overhang",
+        "value": "d2 <= bL * 0.75",
+        "why": "the printed translation variants stop at 0.75 bL",
+        "enforced": false
+      },
+      {
+        "rule": "rotation bounded to +-45 deg about the course line in the printed variants",
+        "key": "thetaMax",
+        "value": 45,
+        "unit": "deg",
+        "enforced": false
+      },
+      {
+        "rule": "hollow block: rotation opens the cell to view and weather",
+        "key": "weather",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "course-layout",
+      "placement-list-csv",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Of the four areas where modular variation is deployed, pick the one to model (page 50 covers areas 1 and 2).",
+    "Establish the base wall surface.",
+    "Section the wall into brick courses by height (bH).",
+    "Divide the course curves by brick length (bL).",
+    "Refine the scope for the operation (a rectangle x by y inside the wall).",
+    "Translation: define domain start d1 and end d2 for brick spacing and remap horizontal locations; place bricks on the planes.",
+    "Rotation: define domain start d1 and end d2 for brick rotation and remap the plane orientations; place bricks on the planes."
+  ],
+  "matrix": [
+    {
+      "name": "Rotation control model",
+      "changes": {
+        "op": "Rotation",
+        "d1": 0,
+        "d2": 90,
+        "pattern": "45 deg Linear"
+      },
+      "effect": "blocks turn from flat to edge-on along a diagonal"
+    },
+    {
+      "name": "Rotation domain change",
+      "changes": {
+        "d1": -45,
+        "d2": 45
+      },
+      "effect": "symmetric turn either side of flat"
+    },
+    {
+      "name": "Radial variation",
+      "changes": {
+        "pattern": "Radial"
+      },
+      "effect": "rotation grows from the centre outward"
+    },
+    {
+      "name": "Image map variation",
+      "changes": {
+        "pattern": "Image Map"
+      },
+      "effect": "a greyscale picture sets the rotation per block"
+    },
+    {
+      "name": "Translation control model",
+      "changes": {
+        "op": "Translation",
+        "d1": 0,
+        "d2": "bL * 0.5",
+        "pattern": "Linear"
+      },
+      "effect": "blocks slide out of the face up to half a length"
+    },
+    {
+      "name": "Translation domain change",
+      "changes": {
+        "d2": "bL * 0.75"
+      },
+      "effect": "deeper relief, bearing nearly lost"
+    },
+    {
+      "name": "Unit dimension",
+      "changes": {
+        "bL": 356,
+        "bW": 102,
+        "d2": "bL * 0.5"
+      },
+      "effect": "long thin units, stronger horizontal grain"
+    },
+    {
+      "name": "Unit length variation",
+      "changes": {
+        "bL": "152 to 304",
+        "d1": "bL",
+        "d2": "bL * 2"
+      },
+      "effect": "the unit itself grades in length along the wall"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "brick",
+    "existing": [
+      "brickGenerate with op rotate/shift/both and d1/d2 domain",
+      "Field: gradient, radial, image (Image Map), noise",
+      "brickCSV"
+    ],
+    "missing": [
+      "Form (unit length) variation",
+      "rotation of groups (chimney)"
+    ],
+    "notes": "This is the cleanest template in the book for the schema: two operations, one domain, four patterns of change. The 'Image Map' pattern is Pattern Studio's own field."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 19 (essay), 50-51 (Generative Logic: Unit Property Variation; Generative Process and Matrix: Casa la Roca)",
+    "read_from": [
+      "flux/4.jpg",
+      "flux/16.jpg",
+      "flux/17.jpg"
+    ],
+    "printed_values": [
+      "bL",
+      "bW",
+      "bH",
+      "x",
+      "y",
+      "d1",
+      "d2",
+      "pattern"
+    ],
+    "inferred": [
+      "overhang rule",
+      "material"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

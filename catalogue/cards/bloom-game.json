@@ -1,0 +1,290 @@
+{
+  "id": "bloom-game",
+  "version": "1.0",
+  "name": "Bloom Game: one three-slot component grown by collision detection (Modular Growth)",
+  "summary": "One modular component with three slots (A, B, C) at set distances and angles from its centre. Each new component joins an open slot by one of 15 connection types and is kept only if it intersects none of the others; seeds pick the connections, so changing a seed, an arm length or a slot angle changes the whole growth.",
+  "project": {
+    "title": "Bloom Game",
+    "designers": [
+      "Alisa Andrasek",
+      "Jose Sanchez"
+    ],
+    "built": "2012",
+    "place": "London, United Kingdom",
+    "status": "installation"
+  },
+  "taxonomy": "modular-assemblages",
+  "host": {
+    "surface": "volume",
+    "panelisation": "none",
+    "panels": "no host and no grid: components join slot to slot in open space"
+  },
+  "unit": {
+    "kind": "other",
+    "generator": "bloomGrow() (planned, Grasshopper): start from one component; i times, pick an open slot and one of its connection types (seeded, weighted), place the new component and keep it if it collides with nothing",
+    "dims": {
+      "dA": 35.89,
+      "dB": 108.4,
+      "dC": 25.4,
+      "AB": 15,
+      "AC": 155
+    },
+    "material": "not printed on pp. 92-93",
+    "finite_set": 1
+  },
+  "parameters": [
+    {
+      "key": "dA",
+      "label": "Slot A distance from the component centre",
+      "type": "length",
+      "unit": "mm",
+      "default": 35.89
+    },
+    {
+      "key": "dB",
+      "label": "Slot B distance from the component centre",
+      "type": "length",
+      "unit": "mm",
+      "default": 108.4
+    },
+    {
+      "key": "dC",
+      "label": "Slot C distance from the component centre",
+      "type": "length",
+      "unit": "mm",
+      "default": 25.4
+    },
+    {
+      "key": "dS",
+      "label": "Slot depth",
+      "type": "length",
+      "unit": "mm",
+      "note": "drawn as dS at slot B on the component diagram; no value printed; 'slot depth' is a reading"
+    },
+    {
+      "key": "AB",
+      "label": "Angle between slots A and B (AB°)",
+      "type": "angle",
+      "unit": "deg",
+      "default": 15
+    },
+    {
+      "key": "AC",
+      "label": "Angle between slots A and C (AC°)",
+      "type": "angle",
+      "unit": "deg",
+      "default": 155
+    },
+    {
+      "key": "tSeed1",
+      "label": "Seed tSeed1",
+      "type": "count",
+      "default": 292,
+      "note": "random seed; what each seed drives is not printed"
+    },
+    {
+      "key": "tSeed2",
+      "label": "Seed tSeed2",
+      "type": "count",
+      "default": 528
+    },
+    {
+      "key": "sSeed1",
+      "label": "Seed sSeed1",
+      "type": "count",
+      "default": 605
+    },
+    {
+      "key": "sSeed2",
+      "label": "Seed sSeed2",
+      "type": "count",
+      "default": 355,
+      "note": "the value changed (to 805) in the variant titled Change in Target Seed"
+    },
+    {
+      "key": "mSeed",
+      "label": "Seed mSeed",
+      "type": "count",
+      "default": 458
+    },
+    {
+      "key": "i",
+      "label": "Iterations",
+      "type": "count",
+      "default": 50,
+      "note": "read as the number of components the growth tries to add"
+    },
+    {
+      "key": "conn",
+      "label": "Connection types",
+      "type": "enum",
+      "options": [
+        "A-A",
+        "A-A'",
+        "A-B",
+        "A-B'",
+        "A-C",
+        "A-C'",
+        "B-A'",
+        "B-B",
+        "B-B'",
+        "B-C",
+        "B-C'",
+        "C-A'",
+        "C-B'",
+        "C-C",
+        "C-C'"
+      ],
+      "note": "slot on the existing component, then slot on the new one; a prime flips the new component about the slot's central axis. C = n!/((n-k)!k!) with n = 6 and k = 2 gives 15"
+    }
+  ],
+  "fields": [
+    {
+      "key": "seeds",
+      "kind": "random",
+      "params": {
+        "tSeed1": 292,
+        "tSeed2": 528,
+        "sSeed1": 605,
+        "sSeed2": 355,
+        "mSeed": 458
+      },
+      "note": "seeded choices of open slot and connection type; the roles of t, s and m are not printed"
+    },
+    {
+      "key": "weights",
+      "kind": "constant",
+      "note": "step 4: connection types weighted toward behaviours seen in earlier runs; no values printed"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "seeds",
+      "parameter": "conn",
+      "remap": "quantise",
+      "note": "each step draws a connection type for an open slot; a draw that collides is refused"
+    },
+    {
+      "field": "weights",
+      "parameter": "conn",
+      "remap": "quantise",
+      "note": "C-C -> A-A repeated gives a twisting run; B-C' <- B-C repeated gives an arch (step 4 drawings)"
+    }
+  ],
+  "fabrication": {
+    "method": "hand-assembly",
+    "constraints": [
+      {
+        "rule": "a new component is added only if it intersects no existing component (collision detection)",
+        "key": "collision",
+        "enforced": false
+      },
+      {
+        "rule": "three slots give 15 connection types: C = n!/((n-k)!k!), n = 6 slots between two components, k = 2",
+        "key": "connTypes",
+        "value": 15,
+        "enforced": false
+      },
+      {
+        "rule": "one component type only; the form comes from which slots join and how",
+        "key": "unitTypes",
+        "value": 1,
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "placement-list-csv",
+      "grasshopper-definition",
+      "json"
+    ]
+  },
+  "process": [
+    "Create a component with a number of slot connections at various distances and angles from the component's center.",
+    "Determine the number of possible connection types. For example, A-A means that slot A on the existing component is joined to slot A on the new component. A-A' flips the second component around the slot's central axis. For this particular component with 3 slots, there are 15 possible connection types. The number of combinations can be found by using the equation C = n!/(n-k)!k! where n is the number of possible slots between two components (6) and k is the number of slots that connect (2): (6·5·4·3·2·1)/((4·3·2·1)·(2·1)) = 15.",
+    "For an available slot, select from the available connection types for that slot. Check to see if the new component intersects with any of the existing components. If not, add it to the list of existing components.",
+    "Observe patterns of connections and their formal behaviors. Use these patterns when selecting from possible connections to weight the selection process towards desired behaviors."
+  ],
+  "matrix": [
+    {
+      "name": "Control Model",
+      "changes": {
+        "dA": 35.89,
+        "dB": 108.4,
+        "dC": 25.4,
+        "AB": 15,
+        "AC": 155,
+        "tSeed1": 292,
+        "tSeed2": 528,
+        "sSeed1": 605,
+        "sSeed2": 355,
+        "mSeed": 458,
+        "i": 50
+      },
+      "effect": "fifty components in a loose knot of branching arms"
+    },
+    {
+      "name": "Change in Target Seed",
+      "changes": {
+        "sSeed2": 805
+      },
+      "effect": "same component, different growth: a long arm stretched along one diagonal. The value printed bold is sSeed2, not a tSeed"
+    },
+    {
+      "name": "Change in Component Length",
+      "changes": {
+        "dB": 54.2
+      },
+      "effect": "slot B moved in to half the distance: the growth curls back into a loop"
+    },
+    {
+      "name": "Change in Component Angle",
+      "changes": {
+        "AB": 30
+      },
+      "effect": "AB doubled: a denser cluster with long reaching arms"
+    }
+  ],
+  "pattern_studio": {
+    "status": "out-of-scope",
+    "mode": "none",
+    "existing": [],
+    "missing": [
+      "a 3D aggregation engine: one slotted component, its 15 connection types, a collision test per placement, seeded and weighted choices, i steps",
+      "a placement list per component (position, orientation, parent slot, connection type)"
+    ],
+    "notes": "No host and no grid, so no panel mode fits; it is Grasshopper work. The 2D systems on p. 92 (Truchet tiles, Wang tiles, Wave Function Collapse, the Cairo tile Truchet used for Confluence Park's pavers) are what a panel mode could take, as connection rules for Pavers. The page's own growth example changes only one arm angle, 135 to 85 degrees."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 92-93 (chapter 2 Modular Assemblages, Generative Analysis: Generative Logic: Modular Growth; Generative Process and Matrix: Bloom Game); project page p. 72 in the contents",
+    "read_from": [
+      "flux/34.jpg",
+      "flux/50.jpg",
+      "flux/51.jpg"
+    ],
+    "printed_values": [
+      "dA",
+      "dB",
+      "dC",
+      "AB",
+      "AC",
+      "tSeed1",
+      "tSeed2",
+      "sSeed1",
+      "sSeed2",
+      "mSeed",
+      "i",
+      "conn"
+    ],
+    "inferred": [
+      "what the seeds t, s and m each drive, and i as the number of growth steps",
+      "dS as slot depth (drawn, no value)",
+      "the weights field: step 4 describes weighting but prints no values",
+      "designers, date, place and the fabrication method (assembly by hand): not on the photographed pages",
+      "matrix effects: read from the drawings",
+      "Change in Target Seed changes sSeed2 (printed bold), not a tSeed"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "id": "mud-frontiers",
+  "version": "1.0",
+  "name": "Mud Frontiers: 3D-printed earth walls from layered, undulating toolpaths",
+  "summary": "A cylindrical earth wall printed in layers EH high. Each layer circle is divided into UH regions and into C paths across the wall thickness T; a pattern P between the paths (0-1, 1-0) makes the exterior undulate with amplitude A, and the layers can be rotated by R per layer or made to undulate vertically every UV layers. The toolpath, not the solid, is the design.",
+  "project": {
+    "title": "Casa Covida and Mud Frontiers",
+    "designers": [
+      "Emerging Objects (Rael San Fratello)"
+    ],
+    "built": "2019-2020",
+    "place": "San Luis Valley, Colorado, USA",
+    "status": "built"
+  },
+  "taxonomy": "serial-iterations",
+  "host": {
+    "surface": "cylinder",
+    "extent": {
+      "R1": "3048 mm",
+      "H": "3658 mm"
+    },
+    "panelisation": "courses",
+    "panels": "horizontal layers EH apart; each layer divided round the circle into UH regions"
+  },
+  "unit": {
+    "kind": "band",
+    "generator": "mudLayer() (planned): circles C1..C3 across the wall thickness, divided into UH regions; the path P alternates between circle points by its pattern, scaled by S along graph G, turned by R per layer",
+    "dims": {
+      "EH": 38,
+      "EW": 38,
+      "T": 305
+    },
+    "material": "earth (adobe) printed by a robot"
+  },
+  "parameters": [
+    {
+      "key": "R1",
+      "label": "Nominal exterior radius",
+      "type": "length",
+      "unit": "mm",
+      "default": 3048
+    },
+    {
+      "key": "T",
+      "label": "Wall thickness",
+      "type": "length",
+      "unit": "mm",
+      "default": 305
+    },
+    {
+      "key": "EH",
+      "label": "Extrusion height (layer)",
+      "type": "length",
+      "unit": "mm",
+      "default": 38
+    },
+    {
+      "key": "EW",
+      "label": "Extrusion width",
+      "type": "length",
+      "unit": "mm",
+      "default": 38
+    },
+    {
+      "key": "H",
+      "label": "Total height",
+      "type": "length",
+      "unit": "mm",
+      "default": 3658
+    },
+    {
+      "key": "S",
+      "label": "Scaling factor top to bottom",
+      "type": "percent",
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "key": "G",
+      "label": "Graph curve for the scale",
+      "type": "curve",
+      "default": "Curve A"
+    },
+    {
+      "key": "C",
+      "label": "Number of paths (base circles)",
+      "type": "count",
+      "default": 3,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "key": "P1",
+      "label": "Pattern of path 1",
+      "type": "text",
+      "default": "0-1"
+    },
+    {
+      "key": "P2",
+      "label": "Pattern of path 2",
+      "type": "text",
+      "default": "0-1"
+    },
+    {
+      "key": "P3",
+      "label": "Pattern of path 3",
+      "type": "text",
+      "default": "1-0"
+    },
+    {
+      "key": "A1",
+      "label": "Amplitude of path 1",
+      "type": "text",
+      "default": "T/2"
+    },
+    {
+      "key": "A2",
+      "label": "Amplitude of path 2",
+      "type": "text",
+      "default": "T/2"
+    },
+    {
+      "key": "A3",
+      "label": "Amplitude of path 3",
+      "type": "text",
+      "default": "T/2"
+    },
+    {
+      "key": "UH",
+      "label": "Regions round each layer (horizontal undulations)",
+      "type": "count",
+      "default": 42
+    },
+    {
+      "key": "UV",
+      "label": "Layers per vertical undulation",
+      "type": "count",
+      "default": 0,
+      "note": "0 = no vertical undulation"
+    },
+    {
+      "key": "R",
+      "label": "Rotation of each layer in plan",
+      "type": "angle",
+      "unit": "deg",
+      "default": 0
+    },
+    {
+      "key": "SF",
+      "label": "Flow scaling factor",
+      "type": "ratio",
+      "min": 0,
+      "max": 1,
+      "note": "from the Generative Logic page: E = h x dn x L x SF / ((pi/4) df^2), SF 0.00 to 1.00"
+    }
+  ],
+  "fields": [
+    {
+      "key": "graph",
+      "kind": "curve-along-height",
+      "params": {
+        "curve": "G"
+      },
+      "note": "step 2: a graph curve interpolates the scale factor between the bottom and top circles"
+    },
+    {
+      "key": "twist",
+      "kind": "constant",
+      "params": {
+        "per_layer": "R"
+      },
+      "note": "step 7: each layer turned by R in plan"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "graph",
+      "parameter": "S",
+      "domain": [
+        100,
+        60
+      ],
+      "remap": "curve",
+      "note": "radius from R1 at the base to S x R1 at the top along G"
+    },
+    {
+      "field": "twist",
+      "parameter": "R",
+      "remap": "linear",
+      "note": "accumulated per layer: twisting patterns along the facade"
+    }
+  ],
+  "fabrication": {
+    "method": "3d-print",
+    "constraints": [
+      {
+        "rule": "extrusion E per segment = h x dn x L x SF / ((pi/4) df^2)",
+        "why": "Generative Logic: Additive Manufacturing Methods (p. 208)",
+        "enforced": false
+      },
+      {
+        "rule": "paths stay inside the wall thickness T; amplitudes are fractions of T",
+        "enforced": false
+      },
+      {
+        "rule": "the inner paths may need adjusting for the extrusion width EW where they cross",
+        "why": "step 6",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "json",
+      "stl"
+    ]
+  },
+  "process": [
+    "Create a circle with Radius (R1) that represents the nominal exterior of the structure. Subtract the nominal wall Thickness (T) to get the inner Radius (R2).",
+    "Move the outer circle up by the structure's desired total Height (H) and then apply a Scaling factor (S). Use a Graph (G) curve to interpolate the scale factor between the bottom and the top circles.",
+    "Produce a set of new circles between the top and bottom at the appropriate Extrusion Height (EH).",
+    "Divide each layer's initial circle (C1) into an even number of regions (UH). Depending on the number of Paths (C), add more base circles (C2, C3) between the wall thickness (T).",
+    "Develop a pattern (P1) between two or more series of points. For example, the undulating exterior path here alternates between the C1 and C2 circle points in the pattern 0-1. The amplitude of this wave is A1.",
+    "The inner wall is made of two paths (P2, P3) that cross each other. Additional adjustments may be needed based on the Extrusion Width (EW).",
+    "Each layer can be rotated in plan by an angle (theta) to produce twisting patterns along the facade. The toolpath can undulate vertically by applying a scaling factor over a certain number of layers (UV)."
+  ],
+  "matrix": [
+    {
+      "name": "Control Model",
+      "changes": {},
+      "effect": "three paths, 42 undulations round the wall, the inner two crossing"
+    },
+    {
+      "name": "Rotated Layers",
+      "changes": {
+        "R": 2.14
+      },
+      "effect": "each layer turned 2.14 degrees: the flutes spiral"
+    },
+    {
+      "name": "Wide Single Undulation",
+      "changes": {
+        "C": 1,
+        "P1": "1-0-0-1",
+        "A1": "T"
+      },
+      "effect": "one path swinging the full thickness: deep, wide flutes"
+    },
+    {
+      "name": "Dense Single Undulation",
+      "changes": {
+        "C": 1,
+        "P1": "1-0-0-1",
+        "A1": "T",
+        "UH": 112,
+        "R": 3.21
+      },
+      "effect": "112 regions and a 3.21 degree twist: a fine woven texture"
+    },
+    {
+      "name": "Standard 3-Layer Infill",
+      "changes": {
+        "P1": "N/A",
+        "P3": "N/A",
+        "A1": 0,
+        "A2": "T",
+        "A3": 0
+      },
+      "effect": "two plain skins with a zigzag infill: a smooth wall"
+    },
+    {
+      "name": "Alternating Loops",
+      "changes": {
+        "P1": "N/A",
+        "P2": "0-1-2-3-3-2-1-0 (every 4th layer)",
+        "P3": "N/A",
+        "A1": 0,
+        "A2": "2*T",
+        "A3": 0,
+        "R": 1.07
+      },
+      "effect": "loops that stand out of the wall every fourth layer"
+    },
+    {
+      "name": "Vertical Undulation",
+      "changes": {
+        "C": 2,
+        "P2": "1-0",
+        "UV": 10
+      },
+      "effect": "the wall billows up and down every 10 layers"
+    },
+    {
+      "name": "Rotated Vertical Undulation",
+      "changes": {
+        "C": 2,
+        "P1": "0-1-1-0",
+        "P2": "1-0-0-1",
+        "A1": "T",
+        "A2": "T",
+        "UV": 10,
+        "R": 2.14
+      },
+      "effect": "twisted rope-like ribs"
+    }
+  ],
+  "pattern_studio": {
+    "status": "planned",
+    "mode": "serial",
+    "existing": [
+      "Serial sections, horizontal: a stack of contours, each a layer, with depth from a field",
+      "the cylinder host"
+    ],
+    "missing": [
+      "a toolpath per layer (paths crossing inside the wall) rather than a solid contour",
+      "a periodic undulation round the circumference (UH) and a rotation per layer (R)",
+      "G-code or extrusion values per segment"
+    ],
+    "notes": "The layers of Serial sections on a cylinder are the right frame; the undulation and twist need a periodic field and a per-rib rotation."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 208 (Generative Logic: Additive Manufacturing Methods; Generative Process: Mud Frontiers) and 209 (Generative Matrix); project page p. 202 (Casa Covida and Mud Frontiers) in the contents",
+    "read_from": [
+      "flux/36.jpg",
+      "flux/58.jpg",
+      "flux/59.jpg",
+      "flux/60.jpg"
+    ],
+    "printed_values": [
+      "R1",
+      "T",
+      "EH",
+      "EW",
+      "H",
+      "S",
+      "G",
+      "C",
+      "P1",
+      "P2",
+      "P3",
+      "A1",
+      "A2",
+      "A3",
+      "UH",
+      "UV",
+      "R",
+      "SF"
+    ],
+    "inferred": [
+      "designers, dates and place: general knowledge (the page names Emerging Objects)",
+      "the scale mapping domain (100% at the base to S at the top)",
+      "the matrix effects (read from the drawings)",
+      "flux/60.jpg is a second photograph of p. 209"
+    ],
+    "confidence": "printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

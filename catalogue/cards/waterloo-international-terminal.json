@@ -1,0 +1,241 @@
+{
+  "id": "waterloo-international-terminal",
+  "version": "1.0",
+  "name": "Waterloo International Terminal: a serial roof of unique three-pin trusses along a curving site",
+  "summary": "A train-shed roof of 25 bays along two curving base site curves. In every bay the truss endpoints and a primary arc are set from the bay span s, the apex (p3) is placed by a fraction of the span (p3s) and a height (p3z), and secondary arcs and a trussing web follow, so every truss is different and has to be calculated on its own.",
+  "project": {
+    "title": "Waterloo International Terminal",
+    "designers": [
+      "Nicholas Grimshaw & Partners",
+      "Anthony Hunt Associates (engineer)"
+    ],
+    "built": "1993",
+    "place": "London, UK",
+    "status": "built"
+  },
+  "taxonomy": "serial-iterations",
+  "host": {
+    "surface": "single-curved-loft",
+    "extent": {
+      "bays": 25,
+      "note": "span varies bay to bay with the two base site curves"
+    },
+    "panelisation": "strips",
+    "panels": "the plan between two base site curves is cut into bays s0 to s25; each bay gets its own truss and roof panels"
+  },
+  "unit": {
+    "kind": "rib",
+    "generator": "wloTruss() (planned): endpoints p1 (height p1z) and p2 (height p2z) on the bay span, apex p3 at p3s along and p3z up, primary arcs through centres c1 and c2, secondary arcs a3/a4 with chord heights h1 and h4 through c3 and c4, then the trussing web",
+    "dims": {
+      "p1z": "0.0 m",
+      "p2z": "3.0 m"
+    },
+    "material": "steel trusses, glazed roof panels (not printed on p. 205)"
+  },
+  "parameters": [
+    {
+      "key": "s",
+      "label": "Bay span (p1 to p2)",
+      "type": "length",
+      "unit": "m",
+      "note": "drawn, not valued: set per bay by the base site curves"
+    },
+    {
+      "key": "p1z",
+      "label": "Height of truss endpoint p1",
+      "type": "length",
+      "unit": "m",
+      "default": 0.0
+    },
+    {
+      "key": "p2z",
+      "label": "Height of truss endpoint p2",
+      "type": "length",
+      "unit": "m",
+      "default": 3.0
+    },
+    {
+      "key": "p3s",
+      "label": "Apex position along the span",
+      "type": "percent",
+      "unit": "%",
+      "default": 25,
+      "min": 0,
+      "max": 100,
+      "note": "read as a percentage of s from p1; the drawing dimensions p3s horizontally"
+    },
+    {
+      "key": "p3z",
+      "label": "Apex height",
+      "type": "percent",
+      "unit": "%",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "note": "read as a percentage of s; the book prints a percentage for a height"
+    },
+    {
+      "key": "h1",
+      "label": "Rise of primary arc a1 over its chord ch1",
+      "type": "percent",
+      "unit": "%",
+      "default": 6
+    },
+    {
+      "key": "h4",
+      "label": "Rise of secondary arc a4 over its chord ch4",
+      "type": "percent",
+      "unit": "%",
+      "default": 11
+    },
+    {
+      "key": "b",
+      "label": "Bay count",
+      "type": "count",
+      "default": 25,
+      "note": "printed 'b = 25t' in the Control Model and 'b = 25' in the Apex to Span variant; read as 25"
+    },
+    {
+      "key": "baseCrvs",
+      "label": "Base site curves",
+      "type": "enum",
+      "default": "Set A",
+      "options": [
+        "Set A",
+        "Set B"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "key": "site",
+      "kind": "site-border",
+      "note": "the two base site curves (Set A or Set B) that bound the platforms; they fix each bay span s"
+    },
+    {
+      "key": "bays",
+      "kind": "constant",
+      "params": {
+        "count": "b"
+      },
+      "note": "the curves divided into b bays (step 5)"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "site",
+      "parameter": "s",
+      "remap": "solve",
+      "note": "each bay span is measured between the base site curves, so every truss is solved again"
+    },
+    {
+      "field": "bays",
+      "parameter": "b",
+      "remap": "quantise"
+    }
+  ],
+  "fabrication": {
+    "method": "steel-fabrication",
+    "constraints": [
+      {
+        "rule": "every truss is unique and calculated individually from its own span",
+        "why": "the site curves change the span bay by bay (p. 205)",
+        "enforced": false
+      },
+      {
+        "rule": "arcs are tangent-continuous at their joins (polyarc), so each member is a set of circular arcs",
+        "why": "inferred from the drawing of centres c1 to c4 and from the Curvature logic page",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "rib-schedule",
+      "json",
+      "grasshopper-definition"
+    ]
+  },
+  "process": [
+    "Establish the truss endpoints and primary arcs. (Drawn: p1 at p1z, p2 at p2z over span s; apex p3 at p3s along and p3z up; arcs a1 and a2 from centres c1, c2 with radii r1, r2; chord ch1 and rise h1.)",
+    "Establish the secondary arcs. (Drawn: a3 from c3, a4 from the far centre c4 on chord ch4 with rise h4.)",
+    "Rotate the top arcs and add the trussing web.",
+    "Add the roof panels, truss diagonals, and tension cables.",
+    "For each bay span, calculate the truss and roof elements. (Drawn: bays s0 to s25 along the curved plan.)"
+  ],
+  "matrix": [
+    {
+      "name": "Control Model",
+      "changes": {},
+      "effect": "p1z 0.0 m, p2z 3.0 m, p3s 25%, p3z 30%, h1 6%, h4 11%, 25 bays on Set A: an asymmetric shed with the apex near one side"
+    },
+    {
+      "name": "Change to Apex to Span Ratio",
+      "changes": {
+        "p1z": 5.0,
+        "p3s": 67,
+        "h1": 10,
+        "h4": 6
+      },
+      "effect": "p1 raised 5 m and the apex moved two thirds across: the high side flips and the roof flattens"
+    },
+    {
+      "name": "Change to Apex Height and Bay Count",
+      "changes": {
+        "p3z": 50,
+        "h1": 15,
+        "b": 35
+      },
+      "effect": "a taller, rounder vault in 35 narrower bays"
+    },
+    {
+      "name": "Change to Base Site Curves",
+      "changes": {
+        "b": 35,
+        "baseCrvs": "Set B"
+      },
+      "effect": "a second pair of site curves: the shed swings the other way and tapers more"
+    }
+  ],
+  "pattern_studio": {
+    "status": "planned",
+    "mode": "serial",
+    "existing": [
+      "Serial sections: a stack of ribs at a pitch, each rib a profile, with a rib schedule and nesting",
+      "host surfaces (cylinder, ruled wave) for a curved run"
+    ],
+    "missing": [
+      "ribs built from arcs through three points per bay (endpoints, apex) instead of a depth read from a picture",
+      "a plan between two site curves, so the span changes from rib to rib",
+      "the trussing web, diagonals and cables"
+    ],
+    "notes": "The tool stacks ribs whose depth comes from a picture; Waterloo needs every rib solved from its own span. A Rhino/Grasshopper job (step 7) before it is a tool mode."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 204 (Generative Logic: Curvature) and 205 (Generative Process and Matrix: Waterloo International Terminal); project page p. 172 in the contents",
+    "read_from": [
+      "flux/36.jpg",
+      "flux/52.jpg",
+      "flux/53.jpg",
+      "flux/54.jpg"
+    ],
+    "printed_values": [
+      "p1z",
+      "p2z",
+      "p3s",
+      "p3z",
+      "h1",
+      "h4",
+      "b",
+      "baseCrvs"
+    ],
+    "inferred": [
+      "designers, date and place: general knowledge, not on the photographed pages",
+      "what p3s, p3z, h1 and h4 are percentages of (span or chord): read from the drawing",
+      "b: printed '25t' in the Control Model, read as 25",
+      "material and the tangent-arc constraint",
+      "the matrix effects (read from the drawings)"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

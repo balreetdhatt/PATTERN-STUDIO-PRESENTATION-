@@ -1,0 +1,80 @@
+{
+  "id": "ps-perforated-image",
+  "version": "1.0",
+  "name": "Pattern Studio: perforated image panel",
+  "summary": "A flat sheet whose round or slotted holes change diameter with the tone of a picture. The unit is a hole on a staggered grid; the picture drives its diameter between a minimum and a maximum bounded by the web rule. Independent reconstruction of the Zahner ImageWall / Imark Ocular principle.",
+  "project": { "title": "Pattern Studio, Perforated image tab", "designers": ["Claude"], "built": "2026", "place": "ARCH 540, UBC", "status": "tool-mode" },
+  "taxonomy": "pattern-studio-native",
+  "host": {
+    "surface": "plane",
+    "extent": { "width": 900, "height": 2400, "thickness": 3 },
+    "panelisation": "staggered-courses",
+    "panels": "one panel or a spanning set (same mechanism as the tiles)"
+  },
+  "unit": {
+    "kind": "hole",
+    "generator": "perfGenerate() -> {holes, open, W, H, perf}",
+    "dims": { "pitch": 12, "minD": 1.2, "maxD": 9.5 },
+    "material": "sheet metal 1.6 to 3 mm; setPanelMode caps the sheet at 3 mm"
+  },
+  "parameters": [
+    { "key": "pitch", "label": "Hole pitch", "type": "length", "unit": "mm", "default": 12, "min": 3, "max": 60 },
+    { "key": "minD", "label": "Smallest hole", "type": "length", "unit": "mm", "default": 1.2, "min": 0.5, "max": 20 },
+    { "key": "maxD", "label": "Largest hole", "type": "length", "unit": "mm", "default": 9.5, "min": 1, "max": 60, "note": "clamped to pitch - minWeb and rowPitch*pitch - minWeb" },
+    { "key": "minWeb", "label": "Minimum web", "type": "length", "unit": "mm", "default": 2.5, "min": 0.5, "max": 20 },
+    { "key": "rowPitch", "label": "Row pitch factor", "type": "ratio", "default": 0.866, "min": 0.5, "max": 1.2 },
+    { "key": "stagger", "label": "Row stagger", "type": "ratio", "default": 0.5, "min": 0, "max": 1 },
+    { "key": "shape", "label": "Hole shape", "type": "enum", "options": ["round", "square", "slot", "hex"], "default": "round" },
+    { "key": "aspect", "label": "Slot aspect", "type": "ratio", "default": 2.2, "min": 1, "max": 6, "note": "slot length bounded by min(d*aspect, rp - web)/2" },
+    { "key": "cutoff", "label": "Drop holes below", "type": "length", "unit": "mm", "default": 3, "min": 0, "max": 10 },
+    { "key": "levels", "label": "Diameter levels (0 = continuous)", "type": "count", "default": 0, "min": 0, "max": 16 },
+    { "key": "back", "label": "Backing", "type": "enum", "options": ["none", "colour", "backlit"], "default": "none" }
+  ],
+  "fields": [
+    { "key": "picture", "kind": "image", "params": { "raster": "OMB.lum", "contrast": 1.2, "gamma": 1, "invert": false }, "note": "shares the tile panel's tone field" }
+  ],
+  "mappings": [
+    { "field": "picture", "parameter": "maxD", "domain": ["minD", "maxD"], "remap": "linear", "note": "per hole: d = minD + t * (maxD - minD), inverted when invert is on; quantised when levels > 0" }
+  ],
+  "fabrication": {
+    "method": "laser-cut",
+    "constraints": [
+      { "rule": "hole no narrower than the sheet is thick", "key": "holeVsThickness", "value": 1, "unit": "ratio", "why": "punch and laser both fail below it", "enforced": true },
+      { "rule": "web between holes no thinner than the sheet", "key": "minWeb", "value": "minWeb", "unit": "mm", "why": "the sheet tears and oil-cans", "enforced": true },
+      { "rule": "slot length bounded by the row spacing", "key": "slotBound", "why": "otherwise slots overlap and open area passes 100 percent", "enforced": true },
+      { "rule": "over 7000 holes the 3D view builds the blank sheet; over 2500 it uses an alpha-mapped plate", "key": "perfTexThreshold", "value": 2500, "enforced": true }
+    ],
+    "outputs": ["cut-file-svg", "cut-file-dxf", "stl", "json"]
+  },
+  "process": [
+    "Choose and frame the picture (shared with the tile tab).",
+    "Set pitch, smallest and largest hole, web and shape; perfDesc() reports the two fabrication rules.",
+    "perfGenerate() samples the tone field at each grid point and sets the hole diameter.",
+    "Holes under the cutoff are dropped; the open area is reported.",
+    "Render 2D, the cut file and the 3D plate (alpha map above 2500 holes).",
+    "Export per-panel SVG/DXF and the design JSON."
+  ],
+  "matrix": [
+    { "name": "Control model", "changes": {}, "effect": "12 mm pitch, 1.2 to 9.5 mm round holes, 2.5 mm web" },
+    { "name": "Coarse", "changes": { "pitch": 24, "maxD": 19 }, "effect": "quarter the holes, picture reads from further away" },
+    { "name": "Slots", "changes": { "shape": "slot", "aspect": 2.2 }, "effect": "directional grain, slot bound rule active" },
+    { "name": "Backlit", "changes": { "back": "backlit" }, "effect": "the Waves brief: picture read as light at night" },
+    { "name": "Posterised", "changes": { "levels": 5 }, "effect": "five drill sizes only, for a punch press" }
+  ],
+  "pattern_studio": {
+    "status": "built",
+    "mode": "perf",
+    "existing": ["perfGenerate", "perfDesc", "perfAlphaCanvas", "exportBundle"],
+    "missing": ["punch-press tool list output (count per diameter)", "curved host"],
+    "notes": "A perforated image IS a cut panel whose openings are computed rather than tiled; that is why it shares every exporter."
+  },
+  "provenance": {
+    "source": "pattern-studio.html S.perf and CLAUDE.md 'Perforated image tab', 30 Oct 2026",
+    "read_from": [],
+    "printed_values": ["pitch", "minD", "maxD", "minWeb", "rowPitch", "stagger", "shape", "aspect", "cutoff", "levels", "back"],
+    "inferred": [],
+    "confidence": "printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

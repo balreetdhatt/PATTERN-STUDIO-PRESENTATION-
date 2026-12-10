@@ -1,0 +1,211 @@
+{
+  "id": "beijing-national-stadium",
+  "version": "1.0",
+  "name": "Beijing National Stadium (Bird's Nest): three superimposed structural layers read as a woven mesh",
+  "summary": "An elliptical arena in a steel meshwork whose porosity, heterogeneity, asymmetrical curvature and folded rim moderate its scale. Twenty-four canted double columns around the perimeter each split into a V of two trussed beams that cross the roof; forty-eight beams define the central opening. A secondary mullion layer wraps the facade for panelised cladding and a tertiary layer follows the spiralling stairs. Collapsed into one layer of equal-looking tubes they appear random; the regularity is hidden. ETFE on the inner face keeps the mesh dominant. Inspired by local crackle-glazed pottery (study models, figure 6.6d).",
+  "project": {
+    "title": "Beijing National Stadium",
+    "designers": [
+      "Herzog & de Meuron",
+      "Arup",
+      "China Architecture Design & Research Group",
+      "Ai Weiwei (artistic consultant)"
+    ],
+    "built": "2002-2008",
+    "place": "Beijing, China",
+    "status": "built"
+  },
+  "taxonomy": "woven-meshes",
+  "host": {
+    "surface": "double-curved",
+    "extent": {
+      "plan": "ellipse, about 333 x 296 m (not printed)",
+      "opening": "elliptical roof opening above the field"
+    },
+    "panelisation": "diagrid",
+    "panels": "cladding panels set out by the secondary mullion layer between primary members"
+  },
+  "unit": {
+    "kind": "tube",
+    "generator": "wovenLayers(): primary V-columns and roof beams, secondary mullions rotated to wrap the surface, tertiary stair lines; all drawn as tubes of one apparent size",
+    "dims": {
+      "note": "box-section steel members, about 1.2 m deep on the primary layer (not printed)"
+    },
+    "material": "steel, ETFE membrane on the inner face of the roof"
+  },
+  "parameters": [
+    {
+      "key": "columns",
+      "label": "Canted double columns",
+      "type": "count",
+      "default": 24
+    },
+    {
+      "key": "beams",
+      "label": "Roof beams",
+      "type": "count",
+      "default": 48,
+      "note": "each column splits into two"
+    },
+    {
+      "key": "cant",
+      "label": "Column cant",
+      "type": "angle",
+      "unit": "deg",
+      "default": 15,
+      "min": 0,
+      "max": 30
+    },
+    {
+      "key": "fold",
+      "label": "Fold of the upper rim",
+      "type": "length",
+      "unit": "m",
+      "default": 10,
+      "min": 0,
+      "max": 20
+    },
+    {
+      "key": "secondaryDensity",
+      "label": "Mullion spacing on the facade",
+      "type": "length",
+      "unit": "m",
+      "default": 6,
+      "min": 2,
+      "max": 12
+    },
+    {
+      "key": "tertiary",
+      "label": "Stair spiral lines",
+      "type": "count",
+      "default": 12
+    },
+    {
+      "key": "tubeSize",
+      "label": "Apparent member size",
+      "type": "length",
+      "unit": "m",
+      "default": 1.2
+    }
+  ],
+  "fields": [
+    {
+      "key": "programme",
+      "kind": "programme",
+      "params": {
+        "stairs": "the tertiary layer follows the spiral stairs",
+        "cladding": "the secondary layer subdivides for panels"
+      }
+    },
+    {
+      "key": "opening",
+      "kind": "attractor-curve",
+      "params": {
+        "curve": "the roof opening the 48 beams define tangentially"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "field": "opening",
+      "parameter": "beams",
+      "remap": "solve",
+      "note": "beam lines are tangents to the opening ellipse"
+    },
+    {
+      "field": "programme",
+      "parameter": "tertiary",
+      "remap": "linear"
+    }
+  ],
+  "fabrication": {
+    "method": "steel-fabrication",
+    "constraints": [
+      {
+        "rule": "three layers must read as one: members sized alike regardless of structural role",
+        "key": "apparentUniformity",
+        "why": "the conceit of the project; the book calls it a conflated layer",
+        "enforced": false
+      },
+      {
+        "rule": "primary members carry the roof; secondary and tertiary are non-structural lines",
+        "key": "hierarchy",
+        "enforced": false
+      },
+      {
+        "rule": "cladding panels planar between mullions",
+        "key": "planarity",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "grasshopper-definition",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Set the elliptical bowl and the folded upper rim; space 24 canted double columns evenly round it.",
+    "Split each column into a V of two trussed beams; run the 48 beams across the roof as tangents to the central opening.",
+    "Add the secondary mullions on the outer face, rotated to wrap the structure, to set out the cladding panels.",
+    "Add the tertiary lines that follow the spiralling stairs and continue across the roof.",
+    "Draw all three as tubes of one apparent size so the regularity disappears.",
+    "Fix the ETFE membrane to the inner face of the outermost structure."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "24 columns, 48 beams, three layers"
+    },
+    {
+      "name": "Primary only",
+      "changes": {
+        "secondaryDensity": 0,
+        "tertiary": 0
+      },
+      "effect": "the regular structure shows: a radial truss"
+    },
+    {
+      "name": "Denser weave",
+      "changes": {
+        "secondaryDensity": 3
+      },
+      "effect": "finer mesh, more cladding panels"
+    },
+    {
+      "name": "No fold",
+      "changes": {
+        "fold": 0
+      },
+      "effect": "a plain elliptical drum"
+    }
+  ],
+  "pattern_studio": {
+    "status": "out-of-scope",
+    "mode": "none",
+    "existing": [],
+    "missing": [],
+    "notes": "Reference card only: a structure, not a repeated unit with a varied parameter. Kept because the user shot it and because the 'three superimposed regular layers read as random' idea is a pattern rule Pattern Studio could offer for cut screens."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 224-225, figures 6.6a-6.6e",
+    "read_from": [
+      "flux/1.jpg",
+      "flux/2.jpg"
+    ],
+    "printed_values": [
+      "columns",
+      "beams"
+    ],
+    "inferred": [
+      "all dimensions",
+      "cant",
+      "fold",
+      "mullion spacing",
+      "collaborators beyond Herzog & de Meuron / Arup"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,1350 @@
+{
+ "_about": "What the tool loads when a card's control model is chosen in the Catalogue tab. mode is a panel mode; the rest are state patches applied through applyPreset-like assignment. A card without a recipe is shown but cannot be loaded; its note says why.",
+ "ps-cut-pattern": {
+  "mode": "cut",
+  "pattern": "circle",
+  "cell": 72,
+  "bar": 7,
+  "grad": {
+   "dir": "none",
+   "k": 0.5
+  },
+  "note": "The Pattern tab as it ships.",
+  "variants": {
+   "Finer cell": {
+    "cell": 36
+   },
+   "Gradient up": {
+    "grad": {
+     "dir": "up",
+     "k": 1.5
+    }
+   }
+  }
+ },
+ "ps-ombrae-tiles": {
+  "mode": "tiles",
+  "picture": "builtin:gondola",
+  "omb": {
+   "tileD": 25.4,
+   "pitch": 31.75,
+   "tilt": 30,
+   "designAz": 35,
+   "designEl": 38
+  },
+  "note": "Default tile panel on the gondola photograph.",
+  "variants": {
+   "Fine tiles": {
+    "omb": {
+     "tileD": 12.7,
+     "pitch": 16
+    }
+   },
+   "Sun at the face": {
+    "omb": {
+     "designAz": 0,
+     "designEl": 10
+    }
+   },
+   "Sun overhead": {
+    "omb": {
+     "designEl": 80
+    }
+   },
+   "Posterised": {
+    "omb": {
+     "levels": 4
+    }
+   },
+   "Spanning set": {
+    "arr": "grid",
+    "cols": 3,
+    "rows": 2,
+    "omb": {
+     "span": true
+    }
+   }
+  }
+ },
+ "ps-perforated-image": {
+  "mode": "perf",
+  "picture": "builtin:gondola",
+  "perf": {
+   "pitch": 12,
+   "minD": 1.2,
+   "maxD": 9.5,
+   "minWeb": 2.5,
+   "shape": "round"
+  },
+  "note": "Default perforated panel on the gondola photograph.",
+  "variants": {
+   "Coarse": {
+    "perf": {
+     "pitch": 24,
+     "maxD": 19
+    }
+   },
+   "Slots": {
+    "perf": {
+     "shape": "slot",
+     "aspect": 2.2
+    }
+   },
+   "Backlit": {
+    "perf": {
+     "back": "backlit"
+    }
+   },
+   "Posterised": {
+    "perf": {
+     "levels": 5
+    }
+   }
+  }
+ },
+ "gantenbein-winery": {
+  "mode": "brick",
+  "picture": "builtin:skyline",
+  "brick": {
+   "bL": 250,
+   "bW": 120,
+   "bH": 65,
+   "joint": 12,
+   "bond": "running",
+   "op": "rotate",
+   "d1": 0,
+   "d2": 20,
+   "maxOver": 0.4
+  },
+  "width": 2400,
+  "height": 2400,
+  "note": "A photograph turns each brick; the winery used a rendered basket of grapes. Upload your own picture in the picture block. The North Shore skyline photograph stands in for the grapes; upload the vineyard picture to replace it.",
+  "arr": "single",
+  "variants": {
+   "Flat wall": {
+    "brick": {
+     "d1": 0,
+     "d2": 0
+    },
+    "_note": "No turn: ordinary running bond, the picture gone."
+   },
+   "Larger rotation range": {
+    "brick": {
+     "d2": 30
+    }
+   },
+   "Open joint only": {
+    "brick": {
+     "d1": 0,
+     "d2": 0,
+     "joint": 30
+    },
+    "_note": "The book’s offset of 30 is read as open joints of 30 mm between unturned bricks: a screen with no picture."
+   },
+   "Different image": {
+    "picture": "builtin:wave",
+    "_note": "Any greyscale picture will do: here the breaking wave."
+   },
+   "Courtyard": {
+    "arr": "grid",
+    "cols": 8,
+    "rows": 1,
+    "omb": {
+     "span": true
+    },
+    "plan": {
+     "kind": "court",
+     "face": "in"
+    },
+    "_note": "Eight panels of the wall round a courtyard with no frame and no joint between them, the picture running on round it; the courses bond at the corners by turns, and the robot placement list is written per face with a station every 3.8 m.",
+    "frame": 0,
+    "gap": 0
+   }
+  }
+ },
+ "casa-la-roca": {
+  "mode": "brick",
+  "brick": {
+   "bL": 152,
+   "bW": 152,
+   "bH": 152,
+   "joint": 64,
+   "bond": "stack",
+   "op": "rotate",
+   "d1": 0,
+   "d2": 60,
+   "maxOver": 0.6
+  },
+  "field": {
+   "kind": "gradient",
+   "gradient": {
+    "dir": "diag",
+    "pow": 1
+   }
+  },
+  "width": 3660,
+  "height": 2400,
+  "note": "Rotation control model: 152 mm blocks, 3660 x 2400 wall, d1 0 to d2 90 along a 45 degree linear pattern. The bearing rule caps the turn at 60 degrees here; the printed 90 is a block turned fully edge-on. Change the field to Radial or to a picture for the other variants. The blocks stand 64 mm apart (inferred: the book prints no joint) so that a block can turn to 45 degrees without touching the next.",
+  "arr": "single",
+  "variants": {
+   "Rotation domain change": {
+    "brick": {
+     "d1": -45,
+     "d2": 45
+    }
+   },
+   "Radial variation": {
+    "field": {
+     "kind": "radial"
+    }
+   },
+   "Image map variation": {
+    "field": null,
+    "picture": "builtin:flower",
+    "_note": "A greyscale picture sets each block’s turn: here the open flower."
+   },
+   "Translation control model": {
+    "brick": {
+     "op": "shift",
+     "d1": 0,
+     "d2": 0,
+     "shiftMax": 76
+    },
+    "_note": "Blocks slide out of the face up to half a length (76 mm) along the diagonal; the bearing rule holds a slide to what the course below can carry."
+   },
+   "Translation domain change": {
+    "brick": {
+     "op": "shift",
+     "d1": 0,
+     "d2": 0,
+     "shiftMax": 114
+    },
+    "_note": "Blocks slide out of the face up to three quarters of a length (114 mm); the bearing rule holds most of them to what the course below can carry."
+   },
+   "Unit dimension": {
+    "brick": {
+     "bL": 356,
+     "bW": 102,
+     "op": "shift",
+     "d1": 0,
+     "d2": 0,
+     "shiftMax": 178
+    },
+    "_note": "Long thin units of 356 x 102 mm sliding out up to half their length (d2 = bL x 0.5), held by the bearing rule."
+   }
+  }
+ },
+ "chi-she-gallery": {
+  "mode": "brick",
+  "brick": {
+   "bL": 240,
+   "bW": 115,
+   "bH": 53,
+   "joint": 10,
+   "bond": "running",
+   "op": "rotate",
+   "d1": 0,
+   "d2": 25,
+   "maxOver": 0.4
+  },
+  "field": {
+   "kind": "attract",
+   "attract": {
+    "pts": "0.5,0.2",
+    "radius": 0.6,
+    "invert": false
+   },
+   "mix": "replace",
+   "amount": 1
+  },
+  "width": 3000,
+  "height": 2400,
+  "note": "An attractor at the door turns the bricks most where the wall swells. The host is half a wave: the wall bulges 600 mm at the base toward the entry and 200 mm at the top, back to the plane at either side (the card’s bulge; the taper is an assumption). The salvaged-brick stock is not in the tool yet.",
+  "arr": "single",
+  "host": {
+   "kind": "wave",
+   "waves": 0.5,
+   "a0": 600,
+   "a1": 200,
+   "phase": 0
+  },
+  "variants": {
+   "Flat facade": {
+    "host": {
+     "kind": "plane"
+    }
+   },
+   "Uniform rotation": {
+    "brick": {
+     "d1": 15,
+     "d2": 15
+    }
+   }
+  }
+ },
+ "church-of-christ-the-worker": {
+  "mode": "brick",
+  "arr": "single",
+  "frame": 0,
+  "material": "brick",
+  "width": 30000,
+  "height": 7500,
+  "brick": {
+   "bL": 300,
+   "bW": 150,
+   "bH": 75,
+   "joint": 10,
+   "bond": "running",
+   "op": "rotate",
+   "d1": 0,
+   "d2": 0,
+   "maxOver": 0.4
+  },
+  "host": {
+   "kind": "wave",
+   "waves": 5.5,
+   "a0": 0,
+   "a1": 1500,
+   "phase": 0,
+   "mirror": 15000
+  },
+  "note": "One side wall: 30 m long and 7.5 m high, ruled between a straight base (a1 = 0) and a sine at the eaves of 5.5 waves and 1.5 m amplitude (wc2, a2). As the book does, each course is divided by its own arc length into 300 x 150 x 75 bricks in running bond, and every brick turns with the curve, so the deep courses at the eaves hold more bricks than the straight one at the base. The second wall is the first mirrored across the nave, 15 m face to face (y); the roof lofted between them is Rhino work.",
+  "variants": {
+   "Single wave": {
+    "host": {
+     "waves": 1
+    }
+   },
+   "Straight extrusion": {
+    "host": {
+     "a0": 1500
+    }
+   },
+   "Inverse waves": {
+    "host": {
+     "a0": -1500
+    },
+    "_note": "The base waves out of phase with the eaves, read as an equal and opposite amplitude at the base (the printed a1 of 5.0 stays on the card): a twisting wall."
+   },
+   "Straight eaves": {
+    "host": {
+     "a0": 1500,
+     "a1": 0,
+     "phase": 180
+    },
+    "_note": "Waves at the base, half a wave out of phase (p = pi), and straight eaves."
+   },
+   "Larger bricks": {
+    "brick": {
+     "bL": 915,
+     "bW": 457,
+     "bH": 457
+    }
+   },
+   "The nave in plan": {
+    "arr": "grid",
+    "cols": 2,
+    "rows": 1,
+    "width": 15000,
+    "host": {
+     "kind": "plane",
+     "mirror": 0
+    },
+    "plan": {
+     "kind": "corner",
+     "angle": 90,
+     "face": "in"
+    },
+    "_note": "Two flat walls meeting at a corner, seen from inside, the bricks turned up to 12 degrees by a gradient running round the corner. The ruled wave cannot be bent round a corner, so under a plan the walls are flat: this is the plan of the nave, not its section.",
+    "brick": {
+     "d1": 0,
+     "d2": 12
+    },
+    "field": {
+     "kind": "gradient"
+    },
+    "omb": {
+     "span": true
+    }
+   }
+  }
+ },
+ "mantra-hookah-den": {
+  "note": "Fixed-length chain on a revolved host: planned late."
+ },
+ "flight-assembled-architecture": {
+  "note": "Reference card: the placement list is Gantenbein's with a different machine."
+ },
+ "little-island": {
+  "mode": "paver",
+  "arr": "single",
+  "material": "concrete",
+  "paver": {
+   "tiling": "voronoi",
+   "dist": "poisson",
+   "size": 700,
+   "rMin": 0.55,
+   "rMax": 1.35,
+   "joint": 40,
+   "types": 5,
+   "palette": "#2F2E2C,#5E5B56,#C47A12,#A39E95,#D9D3C7",
+   "heights": "700,1050,1400,1750,2100",
+   "pots": true,
+   "stem": 0.2,
+   "flare": 0.55,
+   "assign": "quantise",
+   "apart": false,
+   "minPiece": 0,
+   "zone": "0.3,0.3;0.7,0.3;0.72,0.68;0.32,0.72",
+   "zoneGX": 900,
+   "zoneGY": 600
+  },
+  "field": {
+   "kind": "noise",
+   "noise": {
+    "scale": 2.4,
+    "oct": 3,
+    "seed": 6
+   }
+  },
+  "width": 9000,
+  "height": 9000,
+  "note": "A 9 m square of the pier: a uniform grid of cells inside the zone (the card’s 6 x 4 m grid, scaled) and Voronoi cells outside, spaced by a noise heightfield, small where it is low; each cell the flared top of a pile, its height from the field between 700 and 2100 mm (standing in for the 5 to 19 m of the built pots on cells about 6 m across). The pots are lofts in the browser since pass 31; the piles and the petal moulds are Rhino work.",
+  "variants": {
+   "No cell modularity": {
+    "paver": {
+     "zone": ""
+    }
+   },
+   "Full cell modularity": {
+    "paver": {
+     "zone": "0,0;1,0;1,1;0,1"
+    }
+   },
+   "Larger cells": {
+    "paver": {
+     "size": 1100,
+     "zoneGX": 1350,
+     "zoneGY": 900
+    },
+    "_note": "Cells about 1.6 times larger (the printed hX of 8), the interior grid with them."
+   },
+   "Increased max height": {
+    "paver": {
+     "heights": "300,600,900,1200,1500"
+    }
+   },
+   "Cell size inversely proportional to height": {
+    "paver": {
+     "rMin": 1.35,
+     "rMax": 0.55
+    }
+   },
+   "Change heightfield image": {
+    "field": {
+     "noise": {
+      "scale": 4,
+      "oct": 4,
+      "seed": 11
+     }
+    },
+    "paver": {
+     "heights": "300,600,900,1200,1500"
+    }
+   }
+  }
+ },
+ "beijing-national-stadium": {
+  "note": "Reference card: a structure, not a repeated unit with a varied parameter."
+ },
+ "aqua-tower": {
+  "mode": "serial",
+  "serial": {
+   "dir": "horizontal",
+   "t": 230,
+   "pitch": 3000,
+   "dMin": 0,
+   "dMax": 3700,
+   "step": 300,
+   "smooth": 0.3,
+   "op": "contour",
+   "zeroWaste": false,
+   "sheetW": 4000,
+   "sheetH": 8000
+  },
+  "field": {
+   "kind": "noise",
+   "noise": {
+    "scale": 2.2,
+    "oct": 3,
+    "seed": 4
+   }
+  },
+  "width": 12000,
+  "height": 30000,
+  "note": "Ten floors of a facade, one slab edge per floor, the edge wandering with a noise field as Aqua’s does. Switch the Field to Floor values for a depth per floor, or to a photograph for the pixel field of figure 5.10c. Sheet counts are formwork panels, not plywood.",
+  "arr": "single",
+  "material": "concrete",
+  "variants": {
+   "Floor values": {
+    "field": {
+     "kind": "floors",
+     "floors": {
+      "h": 3000,
+      "vals": "0.1,0.6,0.3,0.9,0.5,0.2,0.8,0.4,0.7,0.1",
+      "soft": 0
+     }
+    }
+   },
+   "Fine pitch": {
+    "width": 3000,
+    "height": 7500,
+    "serial": {
+     "pitch": 300,
+     "t": 18,
+     "dMin": 0,
+     "dMax": 600,
+     "sheetW": 1220,
+     "sheetH": 2440
+    },
+    "material": "ply",
+    "_note": "The same picture as a plywood screen at a quarter of the size: 18 mm ribs at 300 mm, up to 600 mm deep, nested on 1220 x 2440 sheets."
+   }
+  }
+ },
+ "zero-fold-screen": {
+  "mode": "serial",
+  "picture": "builtin:ridge",
+  "serial": {
+   "dir": "vertical",
+   "t": 18,
+   "pitch": 36,
+   "dMin": 40,
+   "dMax": 200,
+   "step": 15,
+   "smooth": 0.25,
+   "op": "contour",
+   "zeroWaste": true,
+   "sheetW": 1220,
+   "sheetH": 2440
+  },
+  "width": 1800,
+  "height": 1200,
+  "note": "Vertical plywood ribs, one cut serving two. The nest in the orthographic view is the cut file.",
+  "arr": "single",
+  "material": "ply",
+  "variants": {
+   "Waste allowed": {
+    "serial": {
+     "zeroWaste": false
+    }
+   },
+   "Horizontal": {
+    "serial": {
+     "dir": "horizontal"
+    },
+    "_note": "The matrix prints dir = vertical; this variant turns the stack horizontal, as its name and effect say (Roka Akor)."
+   }
+  }
+ },
+ "foxtel-walls": {
+  "mode": "serial",
+  "picture": "builtin:wave",
+  "serial": {
+   "dir": "vertical",
+   "t": 18,
+   "pitch": 40,
+   "dMin": 40,
+   "dMax": 180,
+   "step": 15,
+   "smooth": 0.3,
+   "op": "contour",
+   "zeroWaste": true
+  },
+  "width": 2400,
+  "height": 1200,
+  "note": "The complement ribs are the second series; a second colour is not in the tool yet.",
+  "arr": "single",
+  "material": "ply"
+ },
+ "roka-akor-bar-wall": {
+  "mode": "serial",
+  "picture": "builtin:ridge",
+  "serial": {
+   "dir": "vertical",
+   "t": 18,
+   "pitch": 40,
+   "dMin": 30,
+   "dMax": 150,
+   "step": 15,
+   "smooth": 0.4,
+   "op": "contour",
+   "zeroWaste": true
+  },
+  "width": 3000,
+  "height": 900,
+  "note": "",
+  "arr": "single",
+  "material": "ply",
+  "variants": {
+   "Deeper": {
+    "serial": {
+     "dMax": 300
+    }
+   }
+  }
+ },
+ "one-main": {
+  "mode": "serial",
+  "picture": "builtin:clouds",
+  "serial": {
+   "dir": "horizontal",
+   "t": 38,
+   "pitch": 38,
+   "dMin": 20,
+   "dMax": 300,
+   "step": 25,
+   "smooth": 0.5,
+   "op": "contour",
+   "zeroWaste": false,
+   "sheetW": 1220,
+   "sheetH": 3660
+  },
+  "width": 3600,
+  "height": 1800,
+  "note": "Horizontal ribs the sheet thickness apart: a milled surface. Watch the sheet count and the splices.",
+  "arr": "single",
+  "material": "ply",
+  "variants": {
+   "Coarser": {
+    "serial": {
+     "pitch": 76
+    }
+   }
+  }
+ },
+ "signal-box-auf-dem-wolf": {
+  "mode": "serial",
+  "serial": {
+   "dir": "horizontal",
+   "t": 1,
+   "pitch": 180,
+   "dMin": 0,
+   "dMax": 203,
+   "step": 40,
+   "smooth": 0.4,
+   "op": "twist",
+   "aMin": 0,
+   "aMax": 60
+  },
+  "field": {
+   "kind": "gradient",
+   "gradient": {
+    "dir": "up",
+    "pow": 1.5
+   }
+  },
+  "width": 4000,
+  "height": 6000,
+  "note": "Copper bands 203 mm deep that open upward. Material is set to sheet metal by the mode if it is not already.",
+  "arr": "single",
+  "material": "copper",
+  "variants": {
+   "Fully open": {
+    "serial": {
+     "aMin": 60
+    }
+   },
+   "From a picture": {
+    "field": null,
+    "picture": "builtin:skyline"
+   }
+  }
+ },
+ "memorial-murdered-jews": {
+  "mode": "paver",
+  "arr": "single",
+  "frame": 0,
+  "material": "concrete",
+  "width": 140000,
+  "height": 140000,
+  "paver": {
+   "tiling": "stack",
+   "size": 3330,
+   "ratio": 1.7526,
+   "joint": 950,
+   "spin": 0,
+   "types": 8,
+   "palette": "#55534F,#5F5D59,#6A6763,#75726D,#807C77,#8A8781,#95918B,#A09C95",
+   "heights": "200,843,1486,2129,2771,3414,4057,4700",
+   "assign": "scatter",
+   "scatter": 0.12,
+   "cull": 0.45,
+   "minPiece": 0.5,
+   "apart": false,
+   "seed": 11,
+   "lay": "ground",
+   "tilt": 5,
+   "unitWord": "stela/stelae"
+  },
+  "field": {
+   "kind": "radial",
+   "radial": {
+    "u": 0.5,
+    "v": 0.5,
+    "r": 0.7,
+    "invert": false
+   }
+  },
+  "note": "A 140 m square standing in for the site: stelae of 2380 x 950 mm on a grid with 950 mm aisles (bX, bY, aX, aY) in stack bond, heights in eight steps from 200 to 4700 mm (hMin, hMax) rising with the distance from the edge, which a radial field stands in for; the diffuse gradient leaves more stelae out toward the edge (the cull) and the height noise is the scatter. Each stela leans at random up to 5 degrees each way (tX, tY), in 3D and in the placement list.",
+  "variants": {
+   "Site conditions": {
+    "paver": {
+     "spin": 45
+    }
+   },
+   "Diffuse gradient": {
+    "paver": {
+     "cull": 0.7
+    },
+    "_note": "A wider threshold g: more stelae left out toward the edge."
+   },
+   "Block dimensions": {
+    "paver": {
+     "size": 5710,
+     "ratio": 4.007
+    },
+    "_note": "Blocks of 4760 x 475 with the same 950 mm aisles; the printed hMax of 40 is left out."
+   },
+   "Tilt / noise": {
+    "paver": {
+     "scatter": 0.5,
+     "tilt": 20
+    },
+    "_note": "The height noise n read as the scatter of the eight height types, and each stela leaning up to the printed 20 degrees."
+   },
+   "Multi attractor": {
+    "field": {
+     "kind": "attract",
+     "attract": {
+      "pts": "0.3,0.65;0.72,0.35;0.55,0.8",
+      "radius": 0.35,
+      "invert": false
+     }
+    }
+   },
+   "Curve attractor": {
+    "field": {
+     "kind": "attractCurve",
+     "attractCurve": {
+      "pts": "0,0.5;0.35,0.75;0.65,0.3;1,0.55",
+      "radius": 0.3,
+      "invert": false
+     }
+    },
+    "paver": {
+     "heights": "200,1260,2320,3380,4440,5500,6560,7620"
+    },
+    "_note": "A curve attractor with stelae up to the printed hMax of 7620 mm."
+   },
+   "Image attractor": {
+    "field": null,
+    "picture": "builtin:ridge"
+   }
+  }
+ },
+ "kait-workshop": {
+  "mode": "paver",
+  "arr": "single",
+  "frame": 0,
+  "material": "galv",
+  "width": 45000,
+  "height": 45000,
+  "paver": {
+   "tiling": "points",
+   "dist": "poisson",
+   "size": 3300,
+   "rMin": 0.55,
+   "rMax": 1.6,
+   "types": 2,
+   "palette": "#E3E3DE,#F7F7F3",
+   "names": "compression,tension",
+   "heights": "5000",
+   "colW": "80,190",
+   "colT": "16,60",
+   "colTurn": 180,
+   "assign": "dither",
+   "scatter": 0.6,
+   "cull": 0,
+   "seed": 669,
+   "lay": "ground",
+   "joint": 0,
+   "colGrid": "1000,1500",
+   "colSnap": 250,
+   "unitWord": "column/columns"
+  },
+  "field": {
+   "kind": "attract",
+   "attract": {
+    "pts": "0.28,0.68;0.7,0.3;0.62,0.78",
+    "radius": 0.22,
+    "invert": false
+   }
+  },
+  "note": "A 45 m square room: about 300 flat steel columns on a Poisson disk no closer than its spacing (dM), sparser in three voids (the attractor points, light) and denser between them; each column a flat bar 80 to 190 mm wide and 16 to 60 mm thick (cW, cT), turned at random, 5 m tall; two types, compression and tension, mixed by the field (the book prints no proportion, and the tension columns are not drawn thinner). Columns within 250 mm (cM) of the roof's structural grid of 1000 by 1500 (x, y, as printed in the drawing's units) move onto it.",
+  "variants": {
+   "High density, columns restricted to primary grid": {
+    "paver": {
+     "size": 2440,
+     "colSnap": 1000
+    },
+    "_note": "About 557 columns (cN), every one within 1000 mm (cM) of the primary grid moved onto it."
+   },
+   "Rectangular voids": {
+    "field": {
+     "attract": {
+      "pts": "0.25,0.25;0.75,0.25;0.25,0.75;0.75,0.75",
+      "radius": 0.18
+     }
+    },
+    "_note": "Four voids standing in for the printed rectangular set B."
+   }
+  }
+ },
+ "rodovre-skyvillage": {
+  "note": "A voxel mass: reference only."
+ },
+ "montreal-biosphere": {
+  "mode": "cut",
+  "arr": "single",
+  "frame": 0,
+  "material": "black",
+  "thickness": 1000,
+  "width": 60000,
+  "height": 45000,
+  "pattern": "tri",
+  "cell": 13300,
+  "bar": 450,
+  "solid": 0,
+  "radius": 0,
+  "grad": {
+   "dir": "none",
+   "k": 0.5
+  },
+  "host": {
+   "kind": "sphere",
+   "radius": 38000
+  },
+  "note": "A 60 by 45 m piece of the 38 m sphere (r): a triangular lattice of about 13 m (the icosahedron's 40 m edge split in three, s = Split Tri L3), 1 m deep (d), bent onto a sphere host in 3D. The lattice is the cut pattern laid flat and bent, so it reads like the geodesic; the true subdivision of the icosahedron, projected, and the offset second layer are Rhino work."
+ },
+ "kapsarc": {
+  "note": "Hex cell clusters: planned with the paver mode."
+ },
+ "taichung-theater": {
+  "note": "A SubD volume from Voronoi columns: Rhino and Grasshopper (step 7)."
+ },
+ "los-manatiales": {
+  "note": "Hypar vaults: a ruled-surface host, Rhino and Grasshopper (step 7)."
+ },
+ "basento-viaduct": {
+  "note": "A relaxed minimal surface: Kangaroo in Grasshopper."
+ },
+ "confluence-park": {
+  "mode": "cut",
+  "arr": "single",
+  "pattern": "cairo",
+  "cell": 180,
+  "bar": 8,
+  "grad": {
+   "dir": "none",
+   "k": 0.5
+  },
+  "width": 1800,
+  "height": 1800,
+  "note": "The Cairo pentagon tiling of the pavilion’s plan as a cut pattern, every cell open. The petal surfaces themselves are Rhino work; the Pavers tab lays the same tiling as a finite set of paver types.",
+  "solid": 0,
+  "radius": 0,
+  "variants": {
+   "Wider Cairo tile": {
+    "cell": 360,
+    "_note": "The book’s A = 120 flattens the pentagon; the tool’s Cairo pentagon has one shape, so this variant doubles its size instead."
+   },
+   "Regular hexagon": {
+    "pattern": "honey"
+   }
+  }
+ },
+ "p-wall": {
+  "mode": "perf",
+  "arr": "single",
+  "picture": "builtin:clouds",
+  "perf": {
+   "pitch": 10,
+   "minD": 1,
+   "maxD": 8,
+   "shape": "round",
+   "cutoff": 1
+  },
+  "width": 1200,
+  "height": 800,
+  "note": "The perforated panel on a fixed 10 mm grid: tone sets each opening’s size, and -holes.csv lists every one. P_Wall’s dowels vary in density instead; the Pavers tab’s Voronoi, spaced by the picture, gives that field of points (its placement list carries every centre).",
+  "variants": {
+   "Denser": {
+    "perf": {
+     "pitch": 7,
+     "maxD": 5.6
+    }
+   }
+  }
+ },
+ "stranded-sears-tower": {
+  "note": "A physics simulation: Kangaroo in Grasshopper."
+ },
+ "white-noise-white-light": {
+  "mode": "kin",
+  "arr": "single",
+  "material": "alum",
+  "kin": {
+   "shape": "iris",
+   "pitch": 750,
+   "unit": 300,
+   "motion": "walk",
+   "walkFrom": "0.1,0.1",
+   "walkTo": "0.9,0.8",
+   "reach": 0.25,
+   "blend": "max",
+   "steps": 16,
+   "t": 0.35,
+   "sMin": 0,
+   "sMax": 1,
+   "grid": "square",
+   "rest": false
+  },
+  "field": {
+   "kind": "gradient",
+   "gradient": {
+    "dir": "up",
+    "pow": 6
+   }
+  },
+  "width": 15200,
+  "height": 15200,
+  "note": "A 15.2 m field of stalks at 0.75 m, dark at rest; a walker crosses from the bottom-left and the stalks near the path light. Scrub Time to follow the walk; the table carries all sixteen steps. Switch the driver to Wind for the third matrix row.",
+  "variants": {
+   "Wind activated field": {
+    "kin": {
+     "motion": "wind"
+    }
+   }
+  }
+ },
+ "al-bahar-towers": {
+  "mode": "kin",
+  "arr": "single",
+  "material": "alum",
+  "kin": {
+   "shape": "umbrella",
+   "petals": 6,
+   "pitch": 3600,
+   "unit": 3400,
+   "depth": 1500,
+   "motion": "sun",
+   "dayFrom": 6,
+   "dayTo": 19,
+   "steps": 13,
+   "t": 0.5,
+   "blend": "max",
+   "sMin": 0,
+   "sMax": 1,
+   "grid": "hex",
+   "rest": false,
+   "sunFull": 0.5
+  },
+  "field": {
+   "kind": "gradient",
+   "gradient": {
+    "dir": "up",
+    "pow": 8
+   },
+   "sun": {
+    "lat": 24.4,
+    "month": 3,
+    "facing": 180,
+    "overhang": 0,
+    "reveal": 0
+   }
+  },
+  "width": 18000,
+  "height": 14000,
+  "note": "A 18 x 14 m piece of the south face in Abu Dhabi in March, on one continuous hexagonal grid: the umbrellas unfold as the sun comes onto the face (fully at half of square-on sun) and fold back in the evening. In June the sun passes nearly overhead and a south face sees little of it. Change Field > Sun > Face looks toward for the west face. The towers are round in plan: the piece is shown on a cylinder of an assumed 25 m radius (Panel size & arrangement, Host surface); the card prints no radius.",
+  "host": {
+   "kind": "cyl",
+   "radius": 25000,
+   "side": "convex"
+  },
+  "variants": {
+   "West face": {
+    "field": {
+     "sun": {
+      "facing": 270
+     }
+    }
+   },
+   "Fixed": {
+    "kin": {
+     "sMin": 1
+    }
+   },
+   "Round tower": {
+    "arr": "grid",
+    "cols": 16,
+    "rows": 1,
+    "width": 7200,
+    "height": 14000,
+    "host": {
+     "kind": "plane"
+    },
+    "plan": {
+     "kind": "tower",
+     "sides": 16,
+     "face": "out"
+    },
+    "omb": {
+     "span": true
+    },
+    "_note": "The whole tower in plan: 16 faces of 7.2 m, each one unit wide and four high, round a 16-sided plan 37 m across, the hexagonal grid running on round it. Each face sees the sun from its own side, so the faces toward the sun deploy and the faces away from it stay folded."
+   }
+  }
+ },
+ "berlin-free-university": {
+  "mode": "paver",
+  "arr": "single",
+  "width": 17069,
+  "height": 11887,
+  "frame": 0,
+  "material": "alum",
+  "paver": {
+   "tiling": "nested",
+   "lay": "wall",
+   "order": "BAABBABA",
+   "modA": 609.6,
+   "modB": 1219.2,
+   "band": 3048,
+   "spandrel": 914.4,
+   "subs": "609.6,1219.2,1828.8,3048",
+   "nestMax": 3,
+   "shuffle": true,
+   "nestBy": "seed",
+   "seed": 7,
+   "types": 4,
+   "palette": "#3A3B3D,#8E9196,#AFC6CF,#D6E5EA",
+   "names": "storage,opaque panel,operable window,fixed glass",
+   "heights": "600,60,40,30",
+   "joint": 20,
+   "assign": "scatter",
+   "scatter": 0.45,
+   "minPiece": 0.1,
+   "spanType": 2,
+   "apart": false,
+   "spin": 0
+  },
+  "field": {
+   "kind": "floors",
+   "mix": "replace",
+   "amount": 1,
+   "floors": {
+    "h": 3962,
+    "vals": "0.22,0.55,0.82",
+    "soft": 0
+   }
+  },
+  "note": "The control model: 17 069 x 11 887 mm, three floors of a 3048 mm panel band over a 914 mm spandrel (the printed h of 2048 is read as 3048: it is the full-height sub-panel h4, and three floors of 3048 + 914 make the printed y). The book's millimetres are rounded feet, so the recipe uses the exact values: modules of 2 ft (609.6, A) and 4 ft (1219.2, B) in the Generative Logic's order BAABBABA, each run shuffled by seed, which fill the 56 ft facade; every module split into sub-panels that fill the band from 2, 4, 6 and 10 ft. The room programme is a floor-values field: the library floor at the bottom takes more storage boxes, the meeting floor at the top more glass. Spandrels are opaque panels. Heights are each type's depth proud of the face.",
+  "variants": {
+   "Module Width": {
+    "paver": {
+     "modA": 304.8,
+     "modB": 1676.4
+    }
+   },
+   "Nesting Heights": {
+    "paver": {
+     "subs": "304.8,914.4,1524,3048",
+     "nestMax": 4
+    }
+   },
+   "100% Glass": {
+    "paver": {
+     "types": 2,
+     "palette": "#AFC6CF,#D6E5EA",
+     "names": "operable window,fixed glass",
+     "heights": "40,30",
+     "band": 3962.4,
+     "spandrel": 0,
+     "subs": "914.4,2133.6,3048,3962.4",
+     "spanType": 0
+    },
+    "_note": "All glazed: two glass types, operable and fixed, and no storage. The printed h4 of 3962 runs floor to floor, so the band does too and there is no spandrel."
+   },
+   "100% Storage": {
+    "paver": {
+     "types": 4,
+     "palette": "#2B2C2E,#45474A,#5E6165,#B9CDD6",
+     "names": "storage 2 ft,storage 1 ft,storage 6 in,swinging window",
+     "heights": "610,305,152,40",
+     "spanType": 2
+    },
+    "field": {
+     "floors": {
+      "vals": "0.15,0.4,0.65"
+     }
+    },
+    "_note": "Storage in the three printed depths (d = .5, 1 and 2, read as feet) fills the bands, with swinging windows where the programme is lighter."
+   },
+   "50% Opaque": {
+    "paver": {
+     "types": 5,
+     "palette": "#3A3B3D,#8E9196,#9FA3A8,#AFC6CF,#D6E5EA",
+     "names": "storage,opaque panel,shading device,operable window,fixed glass",
+     "heights": "600,60,250,40,30"
+    },
+    "_note": "A third, half-opaque type: shading devices standing 250 mm proud over the windows."
+   },
+   "Gradient": {
+    "paver": {
+     "spandrel": 0,
+     "band": 3962.4,
+     "subs": "304.8,914.4,1524,2133.6,3048,3962.4",
+     "nestBy": "field",
+     "nestMax": 3,
+     "spanType": 0
+    },
+    "field": {
+     "kind": "gradient",
+     "gradient": {
+      "dir": "right",
+      "pow": 1
+     }
+    },
+    "_note": "No spandrel: the band runs floor to floor, and six sub-panel heights grade across the facade, finely divided where the gradient is dark; the types follow the same gradient."
+   },
+   "Staggered": {
+    "paver": {
+     "spandrel": 0,
+     "band": 3962.4,
+     "subs": "914.4,3048,3962.4",
+     "shuffle": true,
+     "nestBy": "seed",
+     "spanType": 0
+    },
+    "_note": "No spandrel: tall panels (3048 over 914, or the whole 3962) staggered from module to module by seed."
+   }
+  }
+ },
+ "ravensbourne-college": {
+  "note": "Needs its own tile set (a triangle of edge x plus pentagon and sliver tiles from mirrored isosceles triangles of angle theta), placed aperiodically, with whole clusters cleared as S, M and L windows. The cut mode's Penrose-like tiling is a different tile set, so it is not loaded as a stand-in."
+ },
+ "bloom-game": {
+  "note": "One three-slot component grown in open space by collision detection, with no host or grid: no panel mode fits. Grasshopper work (an aggregation solver with a collision test)."
+ },
+ "waterloo-international-terminal": {
+  "note": "Not loadable: every truss is solved from its own bay span between two site curves, and Serial sections reads rib depth from a picture. Rhino/Grasshopper (step 7)."
+ },
+ "henderson-wave-bridge": {
+  "note": "Not loadable: the ribs follow a cosine with amplitude, wavelength and phase, and no field in the tool is periodic; the rib sections come from four dimensions, not a depth."
+ },
+ "mud-frontiers": {
+  "note": "Not loadable: the wall is a toolpath of crossing paths that undulate round each layer and twist from layer to layer; Serial sections stacks solid contours and has no periodic field or per-layer rotation."
+ },
+ "serpentine-pavilion-2002": {
+  "note": "Not loadable: the cut mode has no recursive inscribed-polygon pattern, and the lattice wraps an unfolded box."
+ },
+ "resolution-wall": {
+  "note": "Not loadable: needs a quadtree split of the wall by a field; Nested modules split only in one direction."
+ },
+ "seat-slug": {
+  "mode": "cut",
+  "arr": "single",
+  "material": "concrete",
+  "pattern": "truchet",
+  "cell": 150,
+  "bar": 6,
+  "solid": 0,
+  "radius": 0,
+  "grad": {
+   "dir": "none",
+   "k": 0.5
+  },
+  "width": 1800,
+  "height": 900,
+  "note": "A 1.8 x 0.9 m piece of the seat surface: 150 mm tiles (inferred) with quarter-circle openings at opposite corners, each tile turned at random (the karakusa / Truchet logic). The arc radius is the pattern's default, 0.98 of half the tile; the book prints half the tile edge. The printed blocks and the curved seat are not built."
+ },
+ "porter-house": {
+  "mode": "paver",
+  "arr": "single",
+  "frame": 0,
+  "material": "zinc",
+  "width": 14400,
+  "height": 18000,
+  "paver": {
+   "tiling": "nested",
+   "lay": "wall",
+   "order": "ABBABAAB",
+   "modA": 600,
+   "modB": 1200,
+   "band": 3000,
+   "spandrel": 0,
+   "subs": "500,1000,1500,3000",
+   "nestMax": 3,
+   "shuffle": true,
+   "nestBy": "seed",
+   "seed": 5,
+   "types": 3,
+   "palette": "#6E7378,#D9C27A,#9EA3A8",
+   "names": "solid zinc,translucent back-lit,glazed",
+   "heights": "20,10,5",
+   "joint": 12,
+   "assign": "scatter",
+   "scatter": 0.6,
+   "minPiece": 0.1,
+   "spanType": 0,
+   "apart": false,
+   "spin": 0
+  },
+  "field": {
+   "kind": "noise",
+   "noise": {
+    "scale": 3,
+    "oct": 2,
+    "seed": 9
+   }
+  },
+  "note": "Six storeys of 3 m bands, 14.4 m wide: zinc modules of 600 and 1200 mm (inferred; the book prints three widths and heights but no sizes) shuffled band by band, each split into sub-panels of 500 to 3000 mm, typed solid, translucent or glazed by a noise field. The tool has two module widths, not three."
+ },
+ "290-mulberry-street": {
+  "mode": "brick",
+  "arr": "single",
+  "frame": 0,
+  "material": "brick",
+  "width": 3000,
+  "height": 2400,
+  "picture": "builtin:facets",
+  "brick": {
+   "bL": 194,
+   "bW": 92,
+   "bH": 57,
+   "joint": 10,
+   "bond": "running",
+   "op": "shift",
+   "d1": 0,
+   "d2": 0,
+   "shiftMax": 46,
+   "maxOver": 0.5
+  },
+  "note": "A 3 x 2.4 m piece: US modular bricks (inferred) in running bond, each sliding out of the face up to half its depth by the faceted-field picture, which stands in for the triangulated ridgeline facets; the bearing clamp limits the corbel over the brick below. The panel breaks and the code limits are not modelled."
+ },
+ "cirriform": {
+  "mode": "kin",
+  "arr": "single",
+  "material": "alum",
+  "width": 12000,
+  "height": 6000,
+  "kin": {
+   "shape": "louvre",
+   "grid": "square",
+   "pitch": 600,
+   "unit": 540,
+   "motion": "walk",
+   "walkFrom": "0,0.3",
+   "walkTo": "1,0.3",
+   "reach": 0.25,
+   "blend": "max",
+   "steps": 16,
+   "t": 0.4,
+   "sMin": 0,
+   "sMax": 1,
+   "rest": false
+  },
+  "field": {
+   "kind": "gradient",
+   "gradient": {
+    "dir": "up",
+    "pow": 6
+   }
+  },
+  "note": "A 12 x 6 m facade of 600 mm cells (inferred) as louvres: a walker passes along the street side and the cells near the path turn; scrub Time to follow the wave. The crystals' light intensity and their rhomboid shape are not in the tool."
+ },
+ "windscreen": {
+  "mode": "kin",
+  "arr": "single",
+  "material": "alum",
+  "width": 9000,
+  "height": 4500,
+  "kin": {
+   "shape": "iris",
+   "grid": "hex",
+   "pitch": 450,
+   "unit": 380,
+   "motion": "wind",
+   "gust": 3,
+   "windSpeed": 2,
+   "blend": "max",
+   "steps": 16,
+   "t": 0.5,
+   "sMin": 0,
+   "sMax": 1,
+   "rest": false
+  },
+  "field": {
+   "kind": "gradient",
+   "gradient": {
+    "dir": "up",
+    "pow": 6
+   }
+  },
+  "note": "A 9 x 4.5 m field of 450 mm cells on a hexagonal grid (inferred): each iris opens with the gusting wind, standing in for a turbine whose rotation sets its light. Size and porosity per device are not modelled."
+ },
+ "unseen-current": {
+  "note": "Not loadable: hanging catenaries in space; no solver in the tool."
+ },
+ "polymorph": {
+  "note": "Not loadable: a spatial lattice of knot modules and strands."
+ },
+ "flyt-permeable-paving": {
+  "mode": "paver",
+  "arr": "single",
+  "material": "concrete",
+  "width": 12000,
+  "height": 9000,
+  "paver": {
+   "tiling": "perm",
+   "pLat": "square",
+   "pMorph": "round",
+   "size": 300,
+   "openMin": 4,
+   "openMax": 24,
+   "pFill": "auto",
+   "grassFrom": 20,
+   "types": 4,
+   "palette": "#A9A69F,#B7B4AD,#C4C1BA,#D0CDC6",
+   "heights": "60",
+   "assign": "dither",
+   "joint": 0,
+   "route": "winding",
+   "keep": "0.000,0.500 0.062,0.603 0.125,0.691 0.188,0.749 0.250,0.770 0.312,0.749 0.375,0.691 0.438,0.603 0.500,0.500 0.562,0.397 0.625,0.309 0.688,0.251 0.750,0.230 0.812,0.251 0.875,0.309 0.938,0.397 1.000,0.500",
+   "keepW": 1000,
+   "routeOn": true,
+   "seats": 3,
+   "edge": "kerb",
+   "fall": 1.5,
+   "fallTo": "S"
+  },
+  "field": {
+   "kind": "attractCurve",
+   "attractCurve": {
+    "pts": "0.000,0.500; 0.062,0.603; 0.125,0.691; 0.188,0.749; 0.250,0.770; 0.312,0.749; 0.375,0.691; 0.438,0.603; 0.500,0.500; 0.562,0.397; 0.625,0.309; 0.688,0.251; 0.750,0.230; 0.812,0.251; 0.875,0.309; 0.938,0.397; 1.000,0.500",
+    "radius": 0.3
+   }
+  },
+  "note": "The rule, not the collection: one lattice, one interlocking foot, a family of tops, the field picking the grade. This loads Pattern Studio's own family on that rule (a square lattice whose tops round into pockets), closed along a winding route and opening away from it. The three hexagonal stones themselves are in the card's parameters."
+ }
+}

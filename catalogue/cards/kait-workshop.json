@@ -1,0 +1,285 @@
+{
+  "id": "kait-workshop",
+  "version": "1.0",
+  "name": "KAIT Workshop: a field of 305 slender columns from a random point distribution",
+  "summary": "A single room defined not by boundaries but by the changing density of a field of 305 slender white steel columns. A purely random distribution is avoided with a minimum-spacing constraint, and the clumping of columns around voids is proportional to high-activity programme areas; columns between structural grid lines act in tension and can be thinner.",
+  "project": {
+    "title": "KAIT Workshop (Kanagawa Institute of Technology)",
+    "designers": [
+      "Junya Ishigami"
+    ],
+    "built": "2008",
+    "place": "Kanagawa, Japan",
+    "status": "built"
+  },
+  "taxonomy": "pixelated-fields",
+  "host": {
+    "surface": "ground-plane",
+    "extent": {
+      "x": "1000 mm (drawing unit)",
+      "y": "1500 mm",
+      "note": "the printed x, y are the matrix drawing units"
+    },
+    "panelisation": "point-field",
+    "panels": "a boundary curve, void curves for low-density areas, a primary structural grid x by y"
+  },
+  "unit": {
+    "kind": "column",
+    "generator": "columnField(): random points -> cull by void and minimum distance -> snap to grid -> rotate and size each rectangle",
+    "dims": {
+      "cT": "16 to 60 mm",
+      "cW": "80 to 190 mm"
+    },
+    "material": "flat steel bar, 305 columns"
+  },
+  "parameters": [
+    {
+      "key": "x",
+      "label": "Grid spacing x",
+      "type": "length",
+      "unit": "mm",
+      "default": 1000
+    },
+    {
+      "key": "y",
+      "label": "Grid spacing y",
+      "type": "length",
+      "unit": "mm",
+      "default": 1500
+    },
+    {
+      "key": "pts",
+      "label": "Random points",
+      "type": "count",
+      "default": 1745
+    },
+    {
+      "key": "dM",
+      "label": "Desired distance between points",
+      "type": "length",
+      "unit": "mm",
+      "default": 1000
+    },
+    {
+      "key": "k1",
+      "label": "Removed inside voids",
+      "type": "percent",
+      "default": 10
+    },
+    {
+      "key": "k1seed",
+      "label": "Seed k1",
+      "type": "count",
+      "default": 669
+    },
+    {
+      "key": "k2",
+      "label": "Removed outside voids",
+      "type": "percent",
+      "default": 30
+    },
+    {
+      "key": "k2seed",
+      "label": "Seed k2",
+      "type": "count",
+      "default": 229
+    },
+    {
+      "key": "cM",
+      "label": "Minimum distance to the structural grid",
+      "type": "length",
+      "unit": "mm",
+      "default": 250
+    },
+    {
+      "key": "cT",
+      "label": "Column thickness range",
+      "type": "length",
+      "unit": "mm",
+      "default": "16 to 60"
+    },
+    {
+      "key": "cW",
+      "label": "Column width range",
+      "type": "length",
+      "unit": "mm",
+      "default": "80 to 190"
+    },
+    {
+      "key": "cN",
+      "label": "Columns",
+      "type": "count",
+      "default": 305
+    },
+    {
+      "key": "boundary",
+      "label": "Boundary",
+      "type": "enum",
+      "options": [
+        "Curve A",
+        "Curve B"
+      ],
+      "default": "Curve A"
+    },
+    {
+      "key": "voids",
+      "label": "Voids",
+      "type": "enum",
+      "options": [
+        "Set A",
+        "Set B",
+        "Set C"
+      ],
+      "default": "Set A"
+    }
+  ],
+  "fields": [
+    {
+      "key": "voids",
+      "kind": "programme",
+      "note": "void curves where density is lower"
+    },
+    {
+      "key": "random",
+      "kind": "point-distribution",
+      "params": {
+        "method": "random with minimum spacing dM"
+      }
+    },
+    {
+      "key": "grid",
+      "kind": "attractor-curve",
+      "note": "the primary structural grid lines"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "voids",
+      "parameter": "k1",
+      "remap": "threshold",
+      "note": "inside the voids remove more"
+    },
+    {
+      "field": "grid",
+      "parameter": "cM",
+      "remap": "threshold",
+      "note": "closer than cM: move the column onto the grid"
+    },
+    {
+      "field": "random",
+      "parameter": "cW",
+      "domain": [
+        80,
+        190
+      ],
+      "remap": "linear",
+      "note": "each column a random rectangle within cT, cW, randomly rotated in plan"
+    }
+  ],
+  "fabrication": {
+    "method": "steel-fabrication",
+    "constraints": [
+      {
+        "rule": "columns on the primary grid act in compression; the rest in tension and can be thinner",
+        "enforced": false
+      },
+      {
+        "rule": "minimum spacing dM between points",
+        "value": 1000,
+        "unit": "mm",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "point-list",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Establish a boundary curve.",
+    "Add void curves that represent areas with a lower density of columns.",
+    "Add a random distribution of points (pts) that are no closer than a certain desired distance (dM).",
+    "Determine if the points are inside or outside the void curves and split into two lists.",
+    "Randomly remove points from both lists based on desired density: within the voids remove more (k1%), outside remove less (k2%); the remaining number is cN.",
+    "Establish a primary structural grid for the roof beams with spacing x and y.",
+    "Measure the distance (d) between each point and its closest point on the structural grid.",
+    "If the distance is smaller than the minimum distance (cM), move the column to align with the grid; if larger, do not move it.",
+    "For the columns between structural grid lines, add in a secondary grid.",
+    "Based on structural calculations a certain percentage of columns act in compression while the rest are thinner and act in tension.",
+    "For each column randomly rotate it in plan and add a rectangle with width within cW and thickness within cT.",
+    "Extrude columns and roof grid to the desired height."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "305 columns, curve A, voids set A"
+    },
+    {
+      "name": "Rectangular voids",
+      "changes": {
+        "voids": "Set B",
+        "cN": 307
+      },
+      "effect": "orthogonal clearings"
+    },
+    {
+      "name": "High density, columns restricted to primary grid",
+      "changes": {
+        "k2": 60,
+        "cM": 1000,
+        "cN": 557
+      },
+      "effect": "more columns, all pulled to the grid"
+    },
+    {
+      "name": "Curved boundary",
+      "changes": {
+        "boundary": "Curve B",
+        "voids": "Set C",
+        "cN": 291
+      },
+      "effect": "an oval room"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "paver",
+    "existing": [
+      "Pavers, Point field: a Poisson disk spaced by a void field, a flat column at each point within cW and cT, turned at random, two types (compression, tension), 5 m tall in 3D",
+      "columns within cM of the structural grid snapped onto it"
+    ],
+    "missing": [
+      "the boundary curve",
+      "the roof grid"
+    ],
+    "notes": "The page is also the reference for point distributions (square, triangular, hex, jittered, random, Poisson disk, farthest neighbour, Lloyd, image-based): the seed for a paver or column mode."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 99 (essay), 122-123 (Generative Logic: Point Distribution; Generative Process and Matrix: KAIT Workshop)",
+    "read_from": [],
+    "printed_values": [
+      "x",
+      "y",
+      "pts",
+      "dM",
+      "k1",
+      "k1seed",
+      "k2",
+      "k2seed",
+      "cM",
+      "cT",
+      "cW",
+      "cN",
+      "boundary",
+      "voids"
+    ],
+    "inferred": [
+      "date and place",
+      "material"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

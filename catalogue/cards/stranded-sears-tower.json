@@ -1,0 +1,156 @@
+{
+  "id": "stranded-sears-tower",
+  "version": "1.0",
+  "name": "Stranded Sears Tower: a physics engine unbundles nine towers along the river",
+  "summary": "Greg Lynn’s project re-read with a physics engine: the Sears Tower’s nine bundled squares are rotated onto the landscape, each tower’s central spine extracted and subdivided, and gravity, bending and collision forces applied with site curves as guides so the bundles align with the river and streets; a second generation subdivides each bundle into twenty-five strands, a third frays the ends.",
+  "project": {
+    "title": "Stranded Sears Tower",
+    "designers": [
+      "Greg Lynn"
+    ],
+    "built": "1992",
+    "place": "Chicago, United States",
+    "status": "unbuilt"
+  },
+  "taxonomy": "multi-agent-networks",
+  "host": {
+    "surface": "ground-plane",
+    "extent": {},
+    "panelisation": "strips",
+    "panels": "nine 5 x 5 structural grids, each with three facade subdivisions; generations 1 to 3"
+  },
+  "unit": {
+    "kind": "strut",
+    "generator": "strandSim(): spines -> gravity + bending + collision -> guide curves -> subdivide -> repeat",
+    "dims": {},
+    "material": "diagram"
+  },
+  "parameters": [
+    {
+      "key": "bundles",
+      "label": "Bundles",
+      "type": "count",
+      "default": 9
+    },
+    {
+      "key": "grid",
+      "label": "Structural grid",
+      "type": "count",
+      "default": 5
+    },
+    {
+      "key": "sub",
+      "label": "Facade subdivisions",
+      "type": "count",
+      "default": 3
+    },
+    {
+      "key": "gen2",
+      "label": "Strands per bundle, generation 2",
+      "type": "count",
+      "default": 25
+    },
+    {
+      "key": "gravity",
+      "label": "Gravity",
+      "type": "count",
+      "default": 1
+    },
+    {
+      "key": "bending",
+      "label": "Bending resistance",
+      "type": "count",
+      "default": 1
+    },
+    {
+      "key": "collision",
+      "label": "Collision",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "fields": [
+    {
+      "key": "site",
+      "kind": "attractor-curve",
+      "note": "river and streets guide the bundles"
+    },
+    {
+      "key": "gravity",
+      "kind": "constant"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "site",
+      "parameter": "bundles",
+      "remap": "solve",
+      "note": "bundles drawn along the guide curves during the simulation"
+    }
+  ],
+  "fabrication": {
+    "method": "none-yet",
+    "constraints": [
+      {
+        "rule": "length constraints keep strands from stretching; bending resistance keeps them fair; collisions keep them apart",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "grasshopper-definition"
+    ]
+  },
+  "process": [
+    "The Sears Tower is composed of nine bundled squares, each of a 5 x 5 structural grid with three facade subdivisions.",
+    "The form of the tower is rotated on the landscape.",
+    "The central spine of each bundled tower is extracted, subdivided, and gravity, bending and collision forces are applied.",
+    "Site curves are used as guides during the simulation to draw the bundles along the river and city streets.",
+    "Generation 1: nine bundles.",
+    "Generation 2: each bundle subdivided into twenty-five central spines; the forces applied again.",
+    "Generation 3: some ends further unbundled into loose strands, anchored to the second-generation bundles."
+  ],
+  "matrix": [
+    {
+      "name": "Generation 1",
+      "changes": {},
+      "effect": "nine bundles"
+    },
+    {
+      "name": "Generation 2",
+      "changes": {
+        "gen2": 25
+      },
+      "effect": "strands"
+    },
+    {
+      "name": "Generation 3",
+      "changes": {},
+      "effect": "frayed ends"
+    }
+  ],
+  "pattern_studio": {
+    "status": "out-of-scope",
+    "mode": "none",
+    "existing": [],
+    "missing": [
+      "particle physics"
+    ],
+    "notes": "Page 322 is the reference on physics simulations (gravity, sphere collision, soft bodies, length constraints, bending resistance, soft body pile, growing boundary) and page 323 on flocks (wander, separate, cohere, align, seek, avoid, priority). Both are Grasshopper-side (Kangaroo, Culebra)."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 322-323 (Generative Logic: Physics Simulations; Generative Process: Stranded Sears Tower; Generative Logic: Flocks, Swarms, and Crowds)",
+    "read_from": [],
+    "printed_values": [
+      "bundles",
+      "grid",
+      "sub",
+      "gen2"
+    ],
+    "inferred": [
+      "date and author of the original project"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

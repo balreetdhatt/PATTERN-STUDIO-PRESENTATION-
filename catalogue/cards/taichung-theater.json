@@ -1,0 +1,262 @@
+{
+  "id": "taichung-theater",
+  "version": "1.0",
+  "name": "Taichung Theater: a SubD sound cave from Voronoi columns",
+  "summary": "Toyo Ito and Arup’s theatre is the clearest built case of subdivision modelling: a building volume split into a point field, Voronoi cells scaled by two factors and sorted into two groups A and B that alternate, their polygons lofted between floor heights, then smoothed into one continuous SubD surface and trimmed by the site boundary.",
+  "project": {
+    "title": "Taichung Theater (National Taichung Theater)",
+    "designers": [
+      "Toyo Ito",
+      "Arup"
+    ],
+    "built": "2016",
+    "place": "Taichung, Taiwan",
+    "status": "built"
+  },
+  "taxonomy": "woven-meshes",
+  "host": {
+    "surface": "volume",
+    "extent": {
+      "X": "123 m",
+      "Y": "66 m",
+      "H1": "12.3 m",
+      "H2": "13 m",
+      "H3": "8.6 m",
+      "H4": "6.5 m"
+    },
+    "panelisation": "voronoi",
+    "panels": "a point set PtN placed random or grid within the site; Voronoi cells scaled by S1 and S2; cells split into groups A and B; floor heights H1 to H4"
+  },
+  "unit": {
+    "kind": "column-cell",
+    "generator": "voronoiSubD(): points -> Voronoi -> scale about centroid (S1, S2) -> groups A/B alternate -> loft -> SubD -> trim",
+    "dims": {},
+    "material": "sprayed concrete on steel mesh over truss frames"
+  },
+  "parameters": [
+    {
+      "key": "X",
+      "label": "Site length",
+      "type": "length",
+      "unit": "m",
+      "default": 123
+    },
+    {
+      "key": "Y",
+      "label": "Site width",
+      "type": "length",
+      "unit": "m",
+      "default": 66
+    },
+    {
+      "key": "H1",
+      "label": "Floor 1",
+      "type": "length",
+      "unit": "m",
+      "default": 12.3
+    },
+    {
+      "key": "H2",
+      "label": "Floor 2",
+      "type": "length",
+      "unit": "m",
+      "default": 13
+    },
+    {
+      "key": "H3",
+      "label": "Floor 3",
+      "type": "length",
+      "unit": "m",
+      "default": 8.6
+    },
+    {
+      "key": "H4",
+      "label": "Floor 4",
+      "type": "length",
+      "unit": "m",
+      "default": 6.5
+    },
+    {
+      "key": "PtP",
+      "label": "Point placement",
+      "type": "enum",
+      "options": [
+        "Random",
+        "Grid"
+      ],
+      "default": "Random"
+    },
+    {
+      "key": "PtS",
+      "label": "Point seed",
+      "type": "count",
+      "default": 1
+    },
+    {
+      "key": "PtN",
+      "label": "Point count",
+      "type": "count",
+      "default": 29
+    },
+    {
+      "key": "Boundary",
+      "label": "Boundary",
+      "type": "enum",
+      "options": [
+        "Box"
+      ],
+      "default": "Box"
+    },
+    {
+      "key": "S1",
+      "label": "Scale 1 (group A)",
+      "type": "percent",
+      "default": 75
+    },
+    {
+      "key": "S2",
+      "label": "Scale 2 (group B)",
+      "type": "percent",
+      "default": 37.5
+    }
+  ],
+  "fields": [
+    {
+      "key": "points",
+      "kind": "point-distribution",
+      "params": {
+        "PtP": "random|grid",
+        "PtN": 29
+      }
+    },
+    {
+      "key": "floors",
+      "kind": "floor-values",
+      "note": "H1 to H4 set the loft heights"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "points",
+      "parameter": "PtN",
+      "remap": "linear"
+    },
+    {
+      "field": "floors",
+      "parameter": "H1",
+      "remap": "linear",
+      "note": "cells lofted between floor heights"
+    }
+  ],
+  "fabrication": {
+    "method": "cast-in-place",
+    "constraints": [
+      {
+        "rule": "groups A and B alternate so neighbouring cells read as solid and void",
+        "enforced": false
+      },
+      {
+        "rule": "the SubD control polygon is the lofted Voronoi: curvature follows the point density",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "grasshopper-definition"
+    ]
+  },
+  "process": [
+    "Establish the overall building volume’s length (X) and width (Y).",
+    "Place a series of points (PtN) within or near the site boundary using a pattern (PtP) such as random, grid, gradient, etc.",
+    "Calculate the Voronoi diagram for the points.",
+    "Scale each Voronoi cell around its centroid by two values: S1 and S2.",
+    "Split the cells into two groups, A and B. For exterior-facing cells, try to alternate the grouping pattern.",
+    "Move the original curves and the S1 curves to the floor heights (H1-H4). Move the S2 curves halfway between floors. Remove alternating curves for A + B.",
+    "Within each A and B column sets, connect the remaining curves into polygonal mesh surfaces. These will serve as the SubD control polygons.",
+    "Smooth the control polygons to produce the smooth representation of the surface. Trim with the site boundary."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "29 random points, S1 75, S2 37.5"
+    },
+    {
+      "name": "Grid pattern",
+      "changes": {
+        "PtP": "Grid",
+        "PtS": 2,
+        "PtN": 28
+      },
+      "effect": "a regular cave"
+    },
+    {
+      "name": "Inverted pattern",
+      "changes": {
+        "PtS": -1
+      },
+      "effect": "A and B swapped"
+    },
+    {
+      "name": "Decreased input sites",
+      "changes": {
+        "PtS": 626,
+        "PtN": 16
+      },
+      "effect": "fewer, larger cells"
+    },
+    {
+      "name": "Decreased scaled factor",
+      "changes": {
+        "S1": 50,
+        "S2": 25
+      },
+      "effect": "thinner columns, bigger voids"
+    },
+    {
+      "name": "Equal heights + scales",
+      "changes": {
+        "H1": 10,
+        "H2": 10,
+        "H3": 10,
+        "H4": 10,
+        "S1": 50,
+        "S2": 50
+      },
+      "effect": "uniform storeys"
+    }
+  ],
+  "pattern_studio": {
+    "status": "out-of-scope",
+    "mode": "none",
+    "existing": [],
+    "missing": [
+      "Voronoi",
+      "SubD"
+    ],
+    "notes": "Page 244 is the reference on NURBS, meshes and SubD (vertex, face, normal and colour lists; Catmull-Clark and Loop subdivision; generations 0 to 3 of a cube): the vocabulary the Rhino step needs."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 244-245 (Generative Logic: NURBS, Meshes, and Subdivision Models; Generative Process and Matrix: Taichung Theater)",
+    "read_from": [],
+    "printed_values": [
+      "X",
+      "Y",
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "PtP",
+      "PtS",
+      "PtN",
+      "Boundary",
+      "S1",
+      "S2"
+    ],
+    "inferred": [
+      "date, material"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

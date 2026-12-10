@@ -1,0 +1,247 @@
+{
+  "id": "los-manatiales",
+  "version": "1.0",
+  "name": "Los Manatiales Restaurant: hypar vaults radiating from a centre",
+  "summary": "Felix Candela’s restaurant is a series of hyperbolic paraboloid vaults radiating from a central point, built from straight lengths of wood as formwork for reinforced concrete. Each vault is one ruled surface between a centre point, two base points on the boundary and an apex, trimmed by a profile; the matrix changes the segment count, the origin, the apex height, the boundary and the trim.",
+  "project": {
+    "title": "Los Manatiales Restaurant",
+    "designers": [
+      "Felix Candela"
+    ],
+    "built": "1958",
+    "place": "Xochimilco, Mexico City",
+    "status": "built"
+  },
+  "taxonomy": "emergent-surfaces",
+  "host": {
+    "surface": "ruled-sine-wall",
+    "extent": {
+      "r": "17 m"
+    },
+    "panelisation": "radial",
+    "panels": "n vaults around a boundary curve C from origin o"
+  },
+  "unit": {
+    "kind": "membrane-panel",
+    "generator": "hyparVaults(): boundary -> n sections -> apex offset aL -> heights oH, aH -> hypar surface -> trim profile tT -> repeat",
+    "dims": {},
+    "material": "reinforced concrete shell on straight timber formwork"
+  },
+  "parameters": [
+    {
+      "key": "r",
+      "label": "Boundary radius",
+      "type": "length",
+      "unit": "m",
+      "default": 17
+    },
+    {
+      "key": "n",
+      "label": "Sections",
+      "type": "count",
+      "default": 8,
+      "min": 3,
+      "max": 24
+    },
+    {
+      "key": "o",
+      "label": "Origin",
+      "type": "enum",
+      "options": [
+        "Centered",
+        "Off-Centered"
+      ],
+      "default": "Centered"
+    },
+    {
+      "key": "C",
+      "label": "Boundary curve",
+      "type": "enum",
+      "options": [
+        "Circle",
+        "non-uniform"
+      ],
+      "default": "Circle"
+    },
+    {
+      "key": "oH",
+      "label": "Centre height",
+      "type": "length",
+      "unit": "m",
+      "default": 4
+    },
+    {
+      "key": "aL",
+      "label": "Apex length",
+      "type": "length",
+      "unit": "m",
+      "default": 60
+    },
+    {
+      "key": "aH",
+      "label": "Apex height",
+      "type": "length",
+      "unit": "m",
+      "default": 50
+    },
+    {
+      "key": "tT",
+      "label": "Trim type",
+      "type": "enum",
+      "options": [
+        "Arc",
+        "Chamfer",
+        "Fillet",
+        "Untrimmed hypar"
+      ],
+      "default": "Arc"
+    },
+    {
+      "key": "tR1",
+      "label": "Trim radius 1",
+      "type": "length",
+      "unit": "m",
+      "default": "N/A"
+    },
+    {
+      "key": "tR2",
+      "label": "Trim radius 2",
+      "type": "length",
+      "unit": "m",
+      "default": 4
+    }
+  ],
+  "fields": [
+    {
+      "key": "radial",
+      "kind": "radial",
+      "note": "the vaults repeat around the origin"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "radial",
+      "parameter": "n",
+      "remap": "linear",
+      "note": "one vault per section of the boundary"
+    }
+  ],
+  "fabrication": {
+    "method": "cast-in-place",
+    "constraints": [
+      {
+        "rule": "a hypar is a ruled surface: every generator is a straight line, so the formwork is straight timber",
+        "why": "page 284: anticlastic surfaces are much easier to build out of simple straight segments",
+        "enforced": false
+      },
+      {
+        "rule": "curvature continuity breaks where ruled surfaces meet",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "grasshopper-definition"
+    ]
+  },
+  "process": [
+    "Create a boundary curve (C) from origin (o). The boundary curve can be circular (radius r) or a non-uniform curve.",
+    "From the center point, divide the boundary curve into (n) number of sections.",
+    "For each segment, the two points along the boundary curve represent the vault bases. Move the midpoint between these points away from the center by the apex length (aL) distance.",
+    "Lift center point by the center height (oH) and the apex point by the apex height (aH).",
+    "Create surface from the center point, the two base points, and the apex point. This surface will be a hyperbolic paraboloid.",
+    "Select one of the trim types (tT): fillet, chamfer, arc, or untrimmed. Create the trim profile flat on the XY plane.",
+    "Project the trim profile curve up to the hypar surface and trim the apex corner to create the final trimmed surface.",
+    "Repeat steps 3 to 7 for each section of the boundary curve to create the full series of vaults."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "8 arcs on a 17 m circle"
+    },
+    {
+      "name": "More segments",
+      "changes": {
+        "n": 12
+      },
+      "effect": "narrower vaults"
+    },
+    {
+      "name": "Fewer segments",
+      "changes": {
+        "n": 6
+      },
+      "effect": "wider vaults"
+    },
+    {
+      "name": "Off-centered origin",
+      "changes": {
+        "o": "Off-Centered"
+      },
+      "effect": "unequal vaults"
+    },
+    {
+      "name": "Steeper",
+      "changes": {
+        "aH": 100
+      },
+      "effect": "tall apexes"
+    },
+    {
+      "name": "Non-uniform boundary",
+      "changes": {
+        "C": "non-uniform",
+        "aH": 50
+      },
+      "effect": "vaults follow an irregular edge"
+    },
+    {
+      "name": "Chamfered",
+      "changes": {
+        "tT": "Chamfer",
+        "tR2": 7
+      },
+      "effect": "cut corners"
+    },
+    {
+      "name": "Untrimmed",
+      "changes": {
+        "tT": "Untrimmed hypar",
+        "tR2": "N/A"
+      },
+      "effect": "the raw saddle corners"
+    }
+  ],
+  "pattern_studio": {
+    "status": "planned",
+    "mode": "none",
+    "existing": [],
+    "missing": [
+      "ruled-surface host",
+      "hypar generator"
+    ],
+    "notes": "Step 7 (Rhino). Page 284 is the reference on ruled surfaces: conic sections, mono/syn/anticlastic curvature, hypars from flat sheets, undulating ruled walls, hyperboloids of revolution (0 to 180 degree twist)."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 284-285 (Generative Logic: Ruled Surfaces; Generative Process and Matrix: Los Manatiales Restaurant)",
+    "read_from": [],
+    "printed_values": [
+      "r",
+      "n",
+      "o",
+      "C",
+      "oH",
+      "aL",
+      "aH",
+      "tT",
+      "tR1",
+      "tR2"
+    ],
+    "inferred": [
+      "date and place"
+    ],
+    "confidence": "printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

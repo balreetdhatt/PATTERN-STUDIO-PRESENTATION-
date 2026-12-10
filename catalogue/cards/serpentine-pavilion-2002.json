@@ -1,0 +1,268 @@
+{
+  "id": "serpentine-pavilion-2002",
+  "version": "1.0",
+  "name": "Serpentine Pavilion 2002: a recursive lattice of lines wrapped over roof and walls",
+  "summary": "A square inscribed in a square, again and again: each generation connects points at 1/2 or 1/3 of one side to points at 1/2 of the next. After seven generations the lines are extended across the unfolded roof and walls of an 18 x 18 x 4.5 m box and folded down; the cells between the lines are made solid or void.",
+  "project": {
+    "title": "Serpentine Gallery Pavilion 2002",
+    "designers": [
+      "Toyo Ito",
+      "Cecil Balmond + Arup"
+    ],
+    "built": "2002",
+    "place": "London, UK",
+    "status": "built"
+  },
+  "taxonomy": "woven-meshes",
+  "host": {
+    "surface": "volume",
+    "extent": {
+      "x": "18 m",
+      "y": "18 m",
+      "z": "4.5 m"
+    },
+    "panelisation": "none",
+    "panels": "the roof and four facades laid out unfolded (step 1); lines cut the unfolded net into polygons that are solid or void"
+  },
+  "unit": {
+    "kind": "strut",
+    "generator": "recursiveSquares() (planned): a generation shape s; each generation joins points at g_n along its sides; lines extended to the unfolded boundary, then folded",
+    "dims": {
+      "t": "0.5 m"
+    },
+    "material": "steel plate lattice, solid (steel plate) or void (glass) infill"
+  },
+  "parameters": [
+    {
+      "key": "x",
+      "label": "Plan length",
+      "type": "length",
+      "unit": "m",
+      "default": 18
+    },
+    {
+      "key": "y",
+      "label": "Plan width",
+      "type": "length",
+      "unit": "m",
+      "default": 18
+    },
+    {
+      "key": "z",
+      "label": "Height",
+      "type": "length",
+      "unit": "m",
+      "default": 4.5
+    },
+    {
+      "key": "s",
+      "label": "Generation shape (size, rotation)",
+      "type": "text",
+      "default": "square (22.5 m, 0 deg)",
+      "options": [
+        "square",
+        "pentagon"
+      ]
+    },
+    {
+      "key": "t",
+      "label": "Lattice thickness",
+      "type": "length",
+      "unit": "m",
+      "default": 0.5
+    },
+    {
+      "key": "generations",
+      "label": "Number of generations",
+      "type": "count",
+      "default": 7
+    },
+    {
+      "key": "g1",
+      "label": "Ratio, generation 1",
+      "type": "text",
+      "default": "1/2 to 1/3"
+    },
+    {
+      "key": "g2",
+      "label": "Ratio, generation 2",
+      "type": "text",
+      "default": "1/2 to 1/3"
+    },
+    {
+      "key": "g3",
+      "label": "Ratio, generation 3",
+      "type": "text",
+      "default": "1/2 to 1/3"
+    },
+    {
+      "key": "g4",
+      "label": "Ratio, generation 4",
+      "type": "text",
+      "default": "1/2 to 1/3"
+    },
+    {
+      "key": "g5",
+      "label": "Ratio, generation 5",
+      "type": "text",
+      "default": "2/3 to 3/4"
+    },
+    {
+      "key": "g6",
+      "label": "Ratio, generation 6",
+      "type": "text",
+      "default": "1/3 to 1/2"
+    },
+    {
+      "key": "g7",
+      "label": "Ratio, generation 7",
+      "type": "text",
+      "default": "1/3 to 1/2"
+    }
+  ],
+  "fields": [],
+  "mappings": [],
+  "fabrication": {
+    "method": "steel-fabrication",
+    "constraints": [
+      {
+        "rule": "every line ends on one of the four ground plan edges, so the facades can be folded down",
+        "why": "step 7",
+        "enforced": false
+      },
+      {
+        "rule": "the cells alternate solid and void; the intersection of lines always produces even partitions",
+        "why": "step 8",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "cut-file-dxf",
+      "json"
+    ]
+  },
+  "process": [
+    "Layout the unfolded roof and facades based on the pavilion's interior dimensions.",
+    "Using a generation shape (shaded area), connect points located at 1/2 or 1/3 of the side with points located at 1/2 of the next side.",
+    "Repeat this process recursively by using the completed shape from the last step as the generation shape (shaded area).",
+    "For generations 1 to 5, the pavilion uses the length ratio of 1/2 to 1/3, however the ratio switches at generation 5 to 2/3 to 3/4 and again at generations 6 to 7 to 1/3 to 1/2.",
+    "After seven generations, the recursive subdivision process is complete and the edges of each generation's shape are extended beyond the unfolded boundary.",
+    "Another recursive process calculates the path of corner lines as they move across the facades and roof to produce the desired wrapping effect.",
+    "Once all lines end on one of the four ground plan edges, the facades are rotated down to their vertical positions.",
+    "The structure is extruded and additional members fill in the hinged areas. The graph is sorted into solid and void areas as the intersection of lines always produces even partitions."
+  ],
+  "matrix": [
+    {
+      "name": "Control Model",
+      "changes": {},
+      "effect": "the built pattern: seven generations of a 22.5 m square, the ratio switching at generations 5 and 6"
+    },
+    {
+      "name": "Centered Cube",
+      "changes": {
+        "x": 12,
+        "y": 12,
+        "z": 12,
+        "s": "square (18 m, 45 deg)"
+      },
+      "effect": "a cube, the generator turned 45 degrees: a symmetric star on the roof"
+    },
+    {
+      "name": "Constant Ratios",
+      "changes": {
+        "g5": "1/2 to 1/3",
+        "g6": "1/2 to 1/3",
+        "g7": "1/2 to 1/3"
+      },
+      "effect": "no switch at generation 5: a more even spiral"
+    },
+    {
+      "name": "Equal Ratios",
+      "changes": {
+        "x": 12,
+        "y": 12,
+        "z": 12,
+        "s": "square (18 m, 0 deg)",
+        "g1": "1/3 to 1/3",
+        "g2": "1/3 to 1/3",
+        "g3": "1/3 to 1/3",
+        "g4": "1/3 to 1/3",
+        "g5": "1/3 to 1/3",
+        "g6": "1/3 to 1/3",
+        "g7": "1/3 to 1/3"
+      },
+      "effect": "equal thirds: a tighter, regular whorl on a cube"
+    },
+    {
+      "name": "Pentagon Generator",
+      "changes": {
+        "s": "pentagon (partly unreadable in the photograph)"
+      },
+      "effect": "a pentagon seed: five-fold crossings"
+    },
+    {
+      "name": "Thickened Cube",
+      "changes": {
+        "x": 6,
+        "y": 6,
+        "z": 6,
+        "t": 3,
+        "s": "square (6 m, 30 deg)",
+        "g1": "1/3 to 1/3",
+        "g2": "1/3 to 1/3",
+        "g3": "1/3 to 1/3",
+        "g4": "1/3 to 1/3",
+        "g5": "1/3 to 1/3",
+        "g6": "1/3 to 1/3",
+        "g7": "1/3 to 1/3"
+      },
+      "effect": "a small cube with a 3 m deep lattice: more solid than line"
+    }
+  ],
+  "pattern_studio": {
+    "status": "planned",
+    "mode": "cut",
+    "existing": [
+      "Cut pattern: line and cell patterns cut from a sheet, with solid fraction and bar width"
+    ],
+    "missing": [
+      "a recursive inscribed-polygon pattern (points at a ratio along each side, generation after generation)",
+      "extending lines across an unfolded box net and folding it",
+      "solid/void sorting of the cells"
+    ],
+    "notes": "As a flat cut pattern (the roof alone) the recursion is a small addition to the cut mode: one more pattern with generations and a ratio per generation."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 242 (Generative Logic: Recursion; Generative Process: Serpentine Pavilion) and 243 (Generative Matrix); project page p. 222 in the contents; essay p. 214",
+    "read_from": [
+      "flux/36.jpg",
+      "flux/64.jpg",
+      "flux/68.jpg",
+      "flux/69.jpg"
+    ],
+    "printed_values": [
+      "x",
+      "y",
+      "z",
+      "s",
+      "t",
+      "generations",
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g6",
+      "g7"
+    ],
+    "inferred": [
+      "designers and place: on p. 242 (Toyo Ito and Cecil Balmond + ARUP); the year 2002 is printed there too",
+      "g6, g7 in the Control Model and the Pentagon Generator ratios read at the edge of the photograph",
+      "the Pentagon Generator's s (size and angle) is under glare in flux/69.jpg and is not given",
+      "the matrix effects (read from the drawings)"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

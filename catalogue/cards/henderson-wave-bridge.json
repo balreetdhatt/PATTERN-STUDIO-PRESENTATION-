@@ -1,0 +1,267 @@
+{
+  "id": "henderson-wave-bridge",
+  "version": "1.0",
+  "name": "Henderson Wave Bridge: ribs every metre on three nested cosine functions",
+  "summary": "A 225 m footbridge over eight spans whose deck and canopy are a series of ribs spaced every 1 m. A primary cosine (amplitude A, wavelength lambda, phase shift dx) runs along a tilted plane; a secondary cosine in Z with an amplitude proportional to each span sets the heights of the spanning arches; a third function gives every rib its sectional profile from four dimensions f1 to f4.",
+  "project": {
+    "title": "Henderson Wave Bridge",
+    "designers": [
+      "IJP Architects",
+      "RSP Architects Planners & Engineers"
+    ],
+    "built": "2006-2008",
+    "place": "Singapore",
+    "status": "built"
+  },
+  "taxonomy": "serial-iterations",
+  "host": {
+    "surface": "single-curved-loft",
+    "extent": {
+      "spans": "24, 24, 24, 24, 57, 24, 24, 24 m",
+      "length": "225 m",
+      "dz": "16.75 m"
+    },
+    "panelisation": "strips",
+    "panels": "an oblique plane falling dz over the eight spans, cut into ribs every r = 1 m"
+  },
+  "unit": {
+    "kind": "rib",
+    "generator": "hendersonRib() (planned): at each station x the primary cosine A cos(2 pi (x - dx) / lambda) on the oblique plane, plus the secondary wave h1 x span in Z, then the rib section from f1 to f4",
+    "dims": {
+      "r": "1.00 m",
+      "f1": "3.325 m",
+      "f2": "3.000 m",
+      "f3": "0.500 m",
+      "f4": "1.067 m"
+    },
+    "material": "timber (balau) decking on steel ribs (not printed on pp. 206-207)"
+  },
+  "parameters": [
+    {
+      "key": "A",
+      "label": "Primary amplitude",
+      "type": "length",
+      "unit": "m",
+      "default": 44.6
+    },
+    {
+      "key": "lam",
+      "label": "Primary wavelength (lambda)",
+      "type": "length",
+      "unit": "m",
+      "default": 490,
+      "note": "the book prints the Greek letter lambda"
+    },
+    {
+      "key": "dx",
+      "label": "Phase shift",
+      "type": "length",
+      "unit": "m",
+      "default": 155,
+      "note": "printed as a length; 'lambda/4 m' in the One Wave variant"
+    },
+    {
+      "key": "dz",
+      "label": "Fall of the oblique plane",
+      "type": "length",
+      "unit": "m",
+      "default": 16.75
+    },
+    {
+      "key": "r",
+      "label": "Rib spacing",
+      "type": "length",
+      "unit": "m",
+      "default": 1.0
+    },
+    {
+      "key": "f1",
+      "label": "Section: rib width f1",
+      "type": "length",
+      "unit": "m",
+      "default": 3.325,
+      "note": "drawn as the long horizontal dimension of the rib section"
+    },
+    {
+      "key": "f2",
+      "label": "Section: deck width f2",
+      "type": "length",
+      "unit": "m",
+      "default": 3.0
+    },
+    {
+      "key": "f3",
+      "label": "Section: radius of the turned-up end f3",
+      "type": "length",
+      "unit": "m",
+      "default": 0.5
+    },
+    {
+      "key": "f4",
+      "label": "Section: height of the end f4",
+      "type": "length",
+      "unit": "m",
+      "default": 1.067
+    },
+    {
+      "key": "h1",
+      "label": "Secondary wave amplitude as a share of each span",
+      "type": "percent",
+      "unit": "%",
+      "default": 25,
+      "note": "step 5: 'h1 * 24 m', 'h1 * 57 m'; the step text also gives A = 0.25 * lambda/2"
+    },
+    {
+      "key": "h2",
+      "label": "Second secondary-wave factor",
+      "type": "percent",
+      "unit": "%",
+      "default": 0,
+      "note": "printed 0% in the control model and -25% in Double Wave; its role is not drawn"
+    }
+  ],
+  "fields": [
+    {
+      "key": "primary",
+      "kind": "curve-along-height",
+      "params": {
+        "function": "A cos(2 pi (x - dx) / lambda)"
+      },
+      "note": "a cosine along the length of the bridge (the schema has no periodic field kind; this is a curve along x, not height)"
+    },
+    {
+      "key": "spans",
+      "kind": "constant",
+      "params": {
+        "spans": "24,24,24,24,57,24,24,24"
+      },
+      "note": "the eight span lengths that scale the secondary wave"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "primary",
+      "parameter": "A",
+      "domain": [
+        -44.6,
+        44.6
+      ],
+      "remap": "curve",
+      "note": "step 2: the initial cosine on the oblique plane"
+    },
+    {
+      "field": "spans",
+      "parameter": "h1",
+      "remap": "linear",
+      "note": "step 5: arch height = h1 x span, so the 57 m span gets the tallest arch"
+    }
+  ],
+  "fabrication": {
+    "method": "steel-fabrication",
+    "constraints": [
+      {
+        "rule": "one rib every r along the deck",
+        "key": "r",
+        "value": 1,
+        "unit": "m",
+        "enforced": false
+      },
+      {
+        "rule": "piers stand at the span divisions; the arches spring from them",
+        "why": "read from the elevation drawing",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "rib-schedule",
+      "json"
+    ]
+  },
+  "process": [
+    "Establish Primary Dimensions and Oblique Plane. (Drawn: spans 24, 24, 24, 24, 57, 24, 24, 24 m; the plane falls 16.75 m.)",
+    "Create Initial Cosine Wave on the Oblique Plane with an Amplitude of 44.6 m.",
+    "Increase Wavelength to 490 m.",
+    "Phase Shift Wave by 155 m.",
+    "Apply Secondary Cosine Wave in Z Direction. The amplitude of the wave is proportional to its wavelength (A = 0.25 * lambda/2). (Drawn: h1 * 24 m, h1 * 57 m.)",
+    "Calculate Sectional Profiles at each Rib. Ribs are spaced every 1 m. (Drawn: f1 = 3.325 m, f2 = 3.000 m, f3 = 0.5 m, f4 = 1.067 m.)"
+  ],
+  "matrix": [
+    {
+      "name": "Control Model",
+      "changes": {},
+      "effect": "one long shallow wave along the bridge; arches rise over each span, tallest over the 57 m span"
+    },
+    {
+      "name": "One Wave",
+      "changes": {
+        "lam": 225,
+        "dx": "lambda/4",
+        "h1": 50
+      },
+      "effect": "one full wave over the 225 m: the deck rolls up and down once and the arches double in height"
+    },
+    {
+      "name": "Short Wave",
+      "changes": {
+        "A": 10,
+        "lam": 100,
+        "dx": 90
+      },
+      "effect": "a small, quick wave: the bridge snakes"
+    },
+    {
+      "name": "Double Wave",
+      "changes": {
+        "f1": 3.0,
+        "h2": -25
+      },
+      "effect": "a second wave in the opposite sense: arches above and below the deck"
+    }
+  ],
+  "pattern_studio": {
+    "status": "planned",
+    "mode": "serial",
+    "existing": [
+      "Serial sections: ribs at a fixed pitch (here 1 m) with a rib schedule",
+      "the ruled wave host (a sine between base and top)"
+    ],
+    "missing": [
+      "a periodic field (cosine with amplitude, wavelength and phase) to drive the ribs; the field kinds are gradient, radial, noise, sun, attractor and floor values",
+      "rib profiles built from section dimensions (f1 to f4) rather than a depth",
+      "a deck running along an oblique plane"
+    ],
+    "notes": "The clearest printed example of a wave written as A, lambda and a phase shift. A cosine field would make it loadable in Serial sections and would help the ruled-wave host too."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 206 (Generative Process: Henderson Wave Bridge, with Generative Logic: Trigonometric Functions on the facing page) and 207 (Generative Matrix); project page p. 179 in the contents",
+    "read_from": [
+      "flux/36.jpg",
+      "flux/55.jpg",
+      "flux/56.jpg",
+      "flux/57.jpg"
+    ],
+    "printed_values": [
+      "A",
+      "lam",
+      "dx",
+      "dz",
+      "r",
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "h1",
+      "h2"
+    ],
+    "inferred": [
+      "designers, dates, place and material: general knowledge",
+      "the meanings of f1 to f4 (read from the section drawing) and of h2 (not drawn)",
+      "dz read as the fall of the oblique plane (16.75 m is dimensioned at the end of the plane)",
+      "field kinds: the schema has no periodic kind",
+      "the matrix effects (read from the drawings)"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

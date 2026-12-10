@@ -1,0 +1,100 @@
+{
+  "id": "cirriform",
+  "version": "1.0",
+  "name": "Cirriform: rhomboid crystals that turn and glow as people pass",
+  "summary": "A proposed interactive facade of rhomboid crystals. Overlapping web cams and a machine-vision program turn the movements of passers-by into values that set each crystal's vertical rotation and light intensity; because cells shift relative to each other, the field reads as a wave-like, glowing swarm.",
+  "project": {
+    "title": "Cirriform",
+    "designers": [
+      "Future Cities Lab"
+    ],
+    "status": "unbuilt"
+  },
+  "taxonomy": "multi-agent-networks",
+  "host": {
+    "surface": "plane",
+    "panelisation": "uv-grid",
+    "panels": "a field of crystals over the facade"
+  },
+  "unit": {
+    "kind": "kinetic-unit",
+    "generator": "kin louvre (existing)",
+    "material": "perforated covering over each cell; lights inside"
+  },
+  "parameters": [
+    {
+      "key": "rot",
+      "label": "Vertical rotation of each crystal",
+      "type": "angle",
+      "unit": "deg",
+      "note": "not valued"
+    },
+    {
+      "key": "lum",
+      "label": "Light intensity",
+      "type": "percent",
+      "unit": "%",
+      "note": "not valued"
+    }
+  ],
+  "fields": [
+    {
+      "key": "people",
+      "kind": "attractor-points",
+      "note": "positions of people walking past or approaching, sensed by overlapping web cams"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "people",
+      "parameter": "rot",
+      "remap": "linear"
+    },
+    {
+      "field": "people",
+      "parameter": "lum",
+      "remap": "linear"
+    }
+  ],
+  "fabrication": {
+    "method": "none-yet",
+    "constraints": [],
+    "outputs": [
+      "actuator-table"
+    ]
+  },
+  "process": [
+    "Sense passers-by with overlapping web cams and a machine-vision program.",
+    "Transcode their movement into a value per crystal.",
+    "Set each crystal's vertical rotation and light intensity from the value; the changes relay across the surface."
+  ],
+  "matrix": [],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "kin",
+    "existing": [
+      "Kinetic units: louvres opened by a walker crossing the field, with an actuator table over time"
+    ],
+    "missing": [
+      "light intensity as a second output per unit",
+      "a rhomboid crystal shape",
+      "several people at once (one walker)"
+    ],
+    "notes": "Loads as louvres following one walker."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 296-297 (Multi-Agent Networks essay, figure 10)",
+    "read_from": [
+      "flux/90.jpg",
+      "flux/91.jpg"
+    ],
+    "printed_values": [],
+    "inferred": [
+      "every dimension and the grid: the page gives the logic only",
+      "the walker standing in for the people field"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

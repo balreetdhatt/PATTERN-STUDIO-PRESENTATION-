@@ -1,0 +1,589 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pattern-studio/system-card/1.0",
+  "title": "Facade system card",
+  "description": "One documented facade, screen, paver or roof system written the way Flux (Berman & Kudless, 2024) writes its Generative Logic / Generative Process / Generative Matrix spreads: a host surface, a repeated unit, a short list of named parameters with values and ranges, the fields that drive those parameters, the fabrication rule that limits them, the build sequence, and a matrix of what changes when one parameter moves. Pattern Studio reads cards to build, validate and export a system; a model may propose a card, code validates it against this schema and the fabrication rules.",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "name",
+    "taxonomy",
+    "host",
+    "unit",
+    "parameters",
+    "fields",
+    "mappings",
+    "fabrication",
+    "process",
+    "matrix",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "kebab-case, stable; file name is <id>.json"
+    },
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "summary": {
+      "type": "string",
+      "description": "one or two sentences: what the unit is, what varies, what drives it"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "designers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "built": {
+          "type": "string",
+          "description": "years as printed, e.g. 2006-2008"
+        },
+        "place": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "built",
+            "installation",
+            "unbuilt",
+            "study",
+            "tool-mode"
+          ]
+        }
+      }
+    },
+    "taxonomy": {
+      "type": "string",
+      "description": "Flux chapter the system belongs to, by figure prefix, with pages from the contents: 1 stacked aggregates (pp. 18-55), 2 modular assemblages (56-95), 3 pixelated fields (96-127), 4 cellular clusters (128-165), 5 serial iterations (166-211), 6 woven meshes (212-247), 7 emergent surfaces (248-291), 8 multi-agent networks (292-325).",
+      "enum": [
+        "stacked-aggregates",
+        "modular-assemblages",
+        "pixelated-fields",
+        "cellular-clusters",
+        "serial-iterations",
+        "woven-meshes",
+        "emergent-surfaces",
+        "multi-agent-networks",
+        "unknown-flux-chapter",
+        "pattern-studio-native",
+        "not-in-flux"
+      ]
+    },
+    "host": {
+      "type": "object",
+      "required": [
+        "surface",
+        "panelisation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "surface": {
+          "type": "string",
+          "enum": [
+            "plane",
+            "cylinder",
+            "single-curved-loft",
+            "double-curved",
+            "heightfield",
+            "revolved",
+            "ruled-sine-wall",
+            "volume",
+            "ground-plane",
+            "sphere",
+            "site-polygon",
+            "column-field"
+          ]
+        },
+        "extent": {
+          "type": "object",
+          "description": "named dims in mm or m as the source gives them",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        },
+        "panelisation": {
+          "type": "string",
+          "enum": [
+            "uv-grid",
+            "courses",
+            "staggered-courses",
+            "diagrid",
+            "hex",
+            "voronoi",
+            "fixed-length-chain",
+            "radial",
+            "none",
+            "strips",
+            "voxels",
+            "point-field",
+            "polyhedron-subdivision",
+            "guide-curve-cells"
+          ]
+        },
+        "panels": {
+          "type": "string",
+          "description": "how the host is split into fabricable pieces, if it is"
+        }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "required": [
+        "kind",
+        "generator"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "brick",
+            "block",
+            "timber-batten",
+            "disc-tile",
+            "hole",
+            "cut-opening",
+            "louvre",
+            "band",
+            "paver",
+            "column-cell",
+            "tube",
+            "stone-voussoir",
+            "membrane-panel",
+            "kinetic-unit",
+            "foam-module",
+            "other",
+            "rib",
+            "band",
+            "stela",
+            "voxel",
+            "column",
+            "strut",
+            "hex-cell",
+            "slab-edge"
+          ]
+        },
+        "generator": {
+          "type": "string",
+          "description": "name of the geometry routine (existing Pattern Studio function, GhPython component, or a planned one)"
+        },
+        "dims": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "description": "unit dimensions in mm, e.g. {\"bL\":152,\"bW\":152,\"bH\":152}"
+        },
+        "material": {
+          "type": "string"
+        },
+        "finite_set": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "if the system uses a finite set of unit types (pavers, Wang tiles), how many"
+        }
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+            "description": "short symbol as the book prints it where possible: bL, bH, d1, d2, wc1, cNum"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "length",
+              "angle",
+              "count",
+              "ratio",
+              "percent",
+              "curve",
+              "image",
+              "enum",
+              "boolean",
+              "text"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "default": {},
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "step": {
+            "type": "number"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "description": "the drivers: what varies across the host",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "linear-gradient",
+              "radial",
+              "noise",
+              "sun",
+              "view",
+              "attractor-points",
+              "attractor-curve",
+              "floor-values",
+              "heightfield",
+              "programme",
+              "random",
+              "constant",
+              "curve-along-height",
+              "found-unit-data",
+              "site-border",
+              "point-distribution",
+              "erosion",
+              "solar-orientation"
+            ]
+          },
+          "params": {
+            "type": "object"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "description": "field → parameter, with the domain the book prints as d1 / d2 and how the value is remapped",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "parameter"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "remap": {
+            "type": "string",
+            "enum": [
+              "linear",
+              "curve",
+              "quantise",
+              "invert",
+              "threshold",
+              "solve"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fabrication": {
+      "type": "object",
+      "required": [
+        "method",
+        "constraints",
+        "outputs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "robot-arm-placement",
+            "robot-arm-on-site",
+            "drone-placement",
+            "manual-masonry",
+            "cnc-router",
+            "laser-cut",
+            "waterjet",
+            "precast-mould",
+            "cast-in-place",
+            "steel-fabrication",
+            "3d-print",
+            "cnc-stone",
+            "string-jamming",
+            "hand-assembly",
+            "none-yet",
+            "cnc-router-nested",
+            "slab-formwork",
+            "copper-cladding",
+            "steel-lattice"
+          ]
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rule"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rule": {
+                "type": "string",
+                "description": "the check in words, e.g. 'overhang of a brick over the one below'"
+              },
+              "key": {
+                "type": "string",
+                "description": "machine name if Pattern Studio enforces it"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              },
+              "enforced": {
+                "type": "boolean",
+                "description": "true only when code clamps or refuses"
+              }
+            }
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "placement-list-csv",
+              "course-layout",
+              "cut-file-svg",
+              "cut-file-dxf",
+              "stl",
+              "heightmap-png",
+              "tile-csv",
+              "schedule-by-type",
+              "actuator-table",
+              "nesting",
+              "grasshopper-definition",
+              "json",
+              "nest-per-sheet",
+              "rib-schedule",
+              "voxel-list",
+              "point-list"
+            ]
+          }
+        }
+      }
+    },
+    "process": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string"
+      },
+      "description": "the numbered Generative Process steps as the book gives them, or as Pattern Studio runs them"
+    },
+    "matrix": {
+      "type": "array",
+      "description": "Generative Matrix: named variants, each changing one or two parameters from the control model",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "changes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "effect": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pattern_studio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "built",
+            "partial",
+            "planned",
+            "out-of-scope"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "cut",
+            "tiles",
+            "perf",
+            "brick",
+            "serial",
+            "kin",
+            "paver",
+            "chain",
+            "cells",
+            "none"
+          ]
+        },
+        "existing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "functions or files that already do part of it"
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source",
+        "read_from",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "book or document, with pages"
+        },
+        "read_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "photo files in catalogue/sources/"
+        },
+        "printed_values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "parameter keys whose values are printed in the source, not inferred"
+        },
+        "inferred": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "what the card author filled in without a printed value"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "printed",
+            "mostly-printed",
+            "inferred",
+            "draft"
+          ]
+        },
+        "written": {
+          "type": "string",
+          "description": "ISO date"
+        },
+        "author": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "seat-slug",
+  "version": "1.0",
+  "name": "Seat Slug: Truchet-like tiles on 3D-printed cement blocks",
+  "summary": "A serpentine seat built from 3D-printed cement blocks, each carrying several square tiles. The tiles follow the karakusa method, which works like Truchet tiles: two quarter-circle arcs of radius half the tile edge, turned in steps of 90 degrees, so any arrangement joins into continuous meandering lines with amoeba-shaped perforations.",
+  "project": {
+    "title": "Seat Slug",
+    "designers": [
+      "Emerging Objects (Rael San Fratello)"
+    ],
+    "place": "not printed",
+    "status": "built"
+  },
+  "taxonomy": "modular-assemblages",
+  "host": {
+    "surface": "double-curved",
+    "panelisation": "uv-grid",
+    "panels": "two scales: the tile grid that carries the pattern, and the printed blocks, each holding several tiles for ease of assembly"
+  },
+  "unit": {
+    "kind": "block",
+    "generator": "truchet (existing cut pattern) for the tile; blocks of n x n tiles (planned)",
+    "material": "3D-printed cement"
+  },
+  "parameters": [
+    {
+      "key": "tE",
+      "label": "Tile edge",
+      "type": "length",
+      "unit": "mm",
+      "note": "not printed"
+    },
+    {
+      "key": "r",
+      "label": "Arc radius as a share of the tile edge",
+      "type": "ratio",
+      "default": 0.5,
+      "note": "printed: 'radii equal to half the dimension of the tile's edge'"
+    },
+    {
+      "key": "rot",
+      "label": "Tile rotation",
+      "type": "enum",
+      "default": "0",
+      "options": [
+        "0",
+        "90"
+      ],
+      "note": "printed: the paired arcs occupy one of two positions by any 90-degree rotation"
+    },
+    {
+      "key": "tpb",
+      "label": "Tiles per block",
+      "type": "count",
+      "note": "'multiple tiles per block'; not valued"
+    }
+  ],
+  "fields": [
+    {
+      "key": "turn",
+      "kind": "random",
+      "note": "the turn of each tile; the karakusa pattern is drawn, not random, in the built work"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "turn",
+      "parameter": "rot",
+      "remap": "quantise"
+    }
+  ],
+  "fabrication": {
+    "method": "3d-print",
+    "constraints": [
+      {
+        "rule": "arcs end at the midpoint of each tile edge, so any aggregation gives a continuous line",
+        "why": "p. 60",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "tile-csv",
+      "stl"
+    ]
+  },
+  "process": [
+    "Draw the tile: two quarter-circle arcs of radius half the edge at opposite corners (Smith tile).",
+    "Turn each tile 0 or 90 degrees (karakusa / Truchet).",
+    "Group tiles into printable blocks (inferred).",
+    "Print and assemble the blocks along the seat (inferred)."
+  ],
+  "matrix": [],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "cut",
+    "existing": [
+      "Cut pattern 'Truchet arcs': quarter-circle openings in each square, turned at random by a seed"
+    ],
+    "missing": [
+      "the arc radius cannot be set from a recipe (the pattern default is 0.98 of half the cell, close to the printed half edge)",
+      "blocks of several tiles; a double-curved host"
+    ],
+    "notes": "The pattern logic is already in the tool; the blocks and the seat are not."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, p. 60 (Modular Assemblages essay, figure 12); the Truchet tiles are also drawn on the Modular Growth logic page (p. 92)",
+    "read_from": [
+      "flux/41.jpg",
+      "flux/49.jpg"
+    ],
+    "printed_values": [
+      "r",
+      "rot"
+    ],
+    "inferred": [
+      "designers and status: general knowledge (the page does not name them)",
+      "tile edge and tiles per block",
+      "the field (the built pattern is designed, the tool turns tiles at random)",
+      "steps 3 and 4"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

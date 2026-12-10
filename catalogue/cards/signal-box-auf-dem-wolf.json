@@ -1,0 +1,166 @@
+{
+  "id": "signal-box-auf-dem-wolf",
+  "version": "1.0",
+  "name": "Signal Box Auf dem Wolf: copper bands that twist open to the light",
+  "summary": "Simple orthogonal boxes wrapped in eight-inch copper strips that shield the equipment inside from electromagnetic fields and reference the railway tracks beside them. The bands are a field of parallel horizontal lines; local deformations in section twist them along their length and rotate them upward to progressively open the cladding to light and air, a rhythmic gradient that, like gills, lets the skin breathe.",
+  "project": {
+    "title": "Signal Box Auf dem Wolf",
+    "designers": [
+      "Herzog & de Meuron"
+    ],
+    "built": "1994",
+    "place": "Basel, Switzerland",
+    "status": "built"
+  },
+  "taxonomy": "serial-iterations",
+  "host": {
+    "surface": "plane",
+    "extent": {},
+    "panelisation": "strips",
+    "panels": "horizontal bands wrapping the corners unbroken"
+  },
+  "unit": {
+    "kind": "band",
+    "generator": "serialGenerate() horizontal, op twist: fixed-depth bands rotated about their lower edge by the field",
+    "dims": {
+      "band": 203,
+      "t": 1
+    },
+    "material": "copper strip"
+  },
+  "parameters": [
+    {
+      "key": "band",
+      "label": "Band width",
+      "type": "length",
+      "unit": "mm",
+      "default": 203,
+      "note": "eight inches, printed"
+    },
+    {
+      "key": "pitch",
+      "label": "Pitch",
+      "type": "length",
+      "unit": "mm",
+      "default": 180
+    },
+    {
+      "key": "aMin",
+      "label": "Closed angle",
+      "type": "angle",
+      "unit": "deg",
+      "default": 0
+    },
+    {
+      "key": "aMax",
+      "label": "Open angle",
+      "type": "angle",
+      "unit": "deg",
+      "default": 60
+    },
+    {
+      "key": "op",
+      "label": "Operation",
+      "type": "enum",
+      "options": [
+        "twist"
+      ],
+      "default": "twist"
+    }
+  ],
+  "fields": [
+    {
+      "key": "daylight",
+      "kind": "programme",
+      "note": "where the rooms behind want light and air"
+    },
+    {
+      "key": "picture",
+      "kind": "image"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "daylight",
+      "parameter": "aMax",
+      "domain": [
+        "aMin",
+        "aMax"
+      ],
+      "remap": "linear",
+      "note": "opening angle along the band"
+    }
+  ],
+  "fabrication": {
+    "method": "copper-cladding",
+    "constraints": [
+      {
+        "rule": "bands overlap when closed: pitch less than the band width",
+        "enforced": false
+      },
+      {
+        "rule": "twist along the length is continuous: no kinks",
+        "key": "smooth",
+        "enforced": true
+      },
+      {
+        "rule": "bands fold at the bottom edge and wrap corners unbroken",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "rib-schedule",
+      "cut-file-dxf"
+    ]
+  },
+  "process": [
+    "Wrap the box in horizontal bands at a pitch.",
+    "Decide where light and air are wanted.",
+    "Twist each band along its length, rotating upward where the field is high.",
+    "Fold the bottom edges; wrap the corners."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "closed bands opening in a gradient"
+    },
+    {
+      "name": "Fully open",
+      "changes": {
+        "aMin": 60
+      },
+      "effect": "a louvre wall"
+    },
+    {
+      "name": "From a picture",
+      "changes": {},
+      "effect": "the opening carries an image"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "serial",
+    "existing": [
+      "serialGenerate op twist, ribbon geometry"
+    ],
+    "missing": [
+      "wrapping corners",
+      "the folded bottom edge"
+    ],
+    "notes": "Loads as Serial sections, Twist."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, p. 167 (Serial Iterations essay, figure 1)",
+    "read_from": [],
+    "printed_values": [
+      "band"
+    ],
+    "inferred": [
+      "pitch, angles, date"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,313 @@
+{
+ "_readme": [
+  "Pass 240 bench: long descriptive sentences for Brick, Timber, Pavers and cut / perforated screens, each with what it should produce.",
+  "Run with: python qa/run-prompts240.py   (QA_PAGE=<file> to test a copy). Writes qa/prompt240-report.md.",
+  "fam: brick | timber | paver | cut. Brick and timber go through the Describe it box's reader (PS_T110), Pavers through the real",
+  "Describe the paving box (textarea + Apply), cut through the Text -> pattern keyword reader (heuristic -> validateProposal).",
+  "check: a JS expression with S (state), F (S.field), P (S.paver), L (S.lat), B (S.brick), p (the cut proposal), R (the Read as parts),",
+  "N (the parts reported as not used), and helpers said(re), nu(re), trees(), lum(hex), pal() (paver colours), grad() (the paver",
+  "arrangement or field direction as a word). A case passes when the expression is true."
+ ],
+ "cases": [
+  {
+   "fam": "brick",
+   "text": "a brick wall with bricks turning in rings round three points",
+   "want": "the Current design: a charge field with three points, bricks turned, the Read as names the rings",
+   "check": "F.kind==='charge'&&F.charge.pts.split(';').length===3&&/rotate|both/.test(B.op)&&B.d2>=20&&said(/ring/)"
+  },
+  {
+   "fam": "brick",
+   "text": "a brick wall with bricks turning in rings round two points, closed bond",
+   "want": "rings round two points",
+   "check": "F.kind==='charge'&&F.charge.pts.split(';').length===2&&B.open===0&&said(/ring/)"
+  },
+  {
+   "fam": "brick",
+   "text": "a buff brick wall 6 m long and 2.4 m tall, opening into a lattice toward the top",
+   "want": "buff brick, 6 x 2.4 m, bricks left out more toward the top",
+   "check": "S.material==='buffbrick'&&S.width===6000&&S.height===2400&&B.splitDo==='omit'&&(F.kind==='gradient'||F.kind==='blend')&&F.gradient.dir==='up'"
+  },
+  {
+   "fam": "brick",
+   "text": "a dark grey brick wall where the bricks turn more toward the middle",
+   "want": "dark grey brick, turn strongest in the middle",
+   "check": "S.material==='darkbrick'&&F.kind==='radial'&&Math.abs(F.radial.u-.5)<.01&&/rotate|both/.test(B.op)&&B.d2>0"
+  },
+  {
+   "fam": "brick",
+   "text": "a pale brick screen in hit and miss bond, the bricks turning more toward the left end",
+   "want": "pale brick, open bond, turn grows toward the left",
+   "check": "S.material==='palebrick'&&B.open>0&&F.kind==='gradient'&&F.gradient.dir==='left'"
+  },
+  {
+   "fam": "brick",
+   "text": "a red brick wall in Flemish bond with a second brick in dark grey drifting toward the right",
+   "want": "Flemish, a second colour, dark grey, by a gradient to the right",
+   "check": "B.bond==='flemish'&&B.splitDo==='colour'&&lum(B.col2)<.3&&(F.kind==='gradient'||F.kind==='blend')&&F.gradient.dir==='right'&&S.material==='brick'"
+  },
+  {
+   "fam": "brick",
+   "text": "a brick wall of three greys from charcoal to pale, darker toward the bottom",
+   "want": "a pale grey wall with a charcoal second brick toward the bottom; the third tone said as not used",
+   "check": "B.splitDo==='colour'&&lum(B.col2)<.25&&(F.kind==='gradient'||F.kind==='blend')&&nu(/three|tone|mid/)"
+  },
+  {
+   "fam": "brick",
+   "text": "a brick wall whose openings grow toward the top",
+   "want": "bricks left out more toward the top",
+   "check": "B.splitDo==='omit'&&(F.kind==='gradient'||F.kind==='blend')&&F.gradient.dir==='up'"
+  },
+  {
+   "fam": "brick",
+   "text": "a brick wall 8 m long with bricks pushed out in a band across the middle",
+   "want": "8 m, bricks stepped out along a level line through the middle",
+   "check": "S.width===8000&&/shift|both/.test(B.op)&&B.shiftMax>0&&F.kind==='attractCurve'&&/0,0.5;1,0.5/.test(F.attractCurve.pts)"
+  },
+  {
+   "fam": "brick",
+   "text": "a brick wall with bricks twisting in a vertical band in the middle and a door",
+   "want": "turn along an upright line through the middle, a door",
+   "check": "/rotate|both/.test(B.op)&&F.kind==='attractCurve'&&/0.5,0;0.5,1/.test(F.attractCurve.pts)&&B.door===true"
+  },
+  {
+   "fam": "brick",
+   "text": "a curved buff brick wall 12 m long, closed bond, glazed sea green",
+   "want": "buff, 12 m, closed; curved and the glaze said as not used",
+   "check": "S.material==='buffbrick'&&S.width===12000&&B.open===0&&nu(/curved/)&&nu(/green|glaze/)"
+  },
+  {
+   "fam": "brick",
+   "text": "a four storey brick building in Flemish bond with the bricks turning toward the top",
+   "want": "a tower of four storeys, Flemish, turn toward the top",
+   "check": "B.form==='tower'&&B.bond==='flemish'&&F.kind==='gradient'&&F.gradient.dir==='up'"
+  },
+  {
+   "fam": "brick",
+   "text": "a brick wall with bricks turned more toward the right end and stepped out toward the left end",
+   "want": "one field cannot point two ways: the second direction is said as not used",
+   "check": "F.kind==='gradient'&&F.gradient.dir==='right'&&nu(/left/)"
+  },
+  {
+   "fam": "timber",
+   "text": "a wall of vertical cedar slats, spacing widening toward one end",
+   "want": "spaced upright slats on rails, the gap driven by a gradient to one end, cedar, no window",
+   "check": "L.kind==='slat'&&L.sMode==='screen'&&L.scDir==='vertical'&&/gap/.test(L.scDrive)&&F.kind==='gradient'&&/left|right/.test(F.gradient.dir)&&S.material==='cedar'&&L.sWin===false"
+  },
+  {
+   "fam": "timber",
+   "text": "a slat wall 6 m long and 2.4 m tall",
+   "want": "a slat wall of that size and no window that was not asked for",
+   "check": "L.kind==='slat'&&L.len===6000&&L.height===2400&&L.sWin===false"
+  },
+  {
+   "fam": "timber",
+   "text": "horizontal oak slats with deeper slats in the middle",
+   "want": "level slats, standing proud most in the middle, oak",
+   "check": "L.kind==='slat'&&L.sMode==='screen'&&L.scDir==='horizontal'&&/proud/.test(L.scDrive)&&F.kind==='radial'&&S.material==='oak'"
+  },
+  {
+   "fam": "timber",
+   "text": "vertical slats 45 by 90 mm that twist more toward the top, in larch",
+   "want": "turned slats (rot) by a gradient up, 45 x 90 section; larch not stocked, said as not used",
+   "check": "L.sMode==='screen'&&/rot/.test(L.scDrive)&&L.scSec==='45x90'&&F.kind==='gradient'&&F.gradient.dir==='up'&&nu(/larch/)"
+  },
+  {
+   "fam": "timber",
+   "text": "a slat wall with a window 900 wide",
+   "want": "a slat wall that keeps its window",
+   "check": "L.kind==='slat'&&L.sWin===true&&L.sWinW===900"
+  },
+  {
+   "fam": "timber",
+   "text": "a lattice wall 8 m long and 3 m high with two waves",
+   "want": "lattice 8 x 3 m, two waves",
+   "check": "L.kind==='lattice'&&L.len===8000&&L.height===3000&&L.waves===2"
+  },
+  {
+   "fam": "timber",
+   "text": "a timber screen set as fins, gaps closing toward the left end",
+   "want": "slats set as fins, gap smallest at the left (a gradient to the right)",
+   "check": "L.sMode==='screen'&&L.scFin===true&&/gap/.test(L.scDrive)&&F.kind==='gradient'&&F.gradient.dir==='right'"
+  },
+  {
+   "fam": "timber",
+   "text": "level cedar slats close together at the bottom and opening toward the top",
+   "want": "horizontal slats, gap growing toward the top",
+   "check": "L.sMode==='screen'&&L.scDir==='horizontal'&&/gap/.test(L.scDrive)&&F.kind==='gradient'&&F.gradient.dir==='up'&&S.material==='cedar'"
+  },
+  {
+   "fam": "timber",
+   "text": "vertical slats, spacing widening toward the right and twisting toward the top",
+   "want": "gap and turn both driven; one field: the second direction said as not used",
+   "check": "L.sMode==='screen'&&/gap/.test(L.scDrive)&&F.kind==='gradient'&&F.gradient.dir==='right'&&nu(/top/)"
+  },
+  {
+   "fam": "timber",
+   "text": "a bent plywood shell 6 m long",
+   "want": "the bent shell, 6 m",
+   "check": "L.kind==='bent'&&L.len===6000"
+  },
+  {
+   "fam": "timber",
+   "text": "a slat wall of cedar slats painted white",
+   "want": "a slat wall; the paint said as not used",
+   "check": "L.kind==='slat'&&nu(/paint|white/)"
+  },
+  {
+   "fam": "timber",
+   "text": "a lattice wall 7 m long that twists, with a belly in the middle",
+   "want": "lattice 7 m, twisted, with a belly",
+   "check": "L.kind==='lattice'&&L.len===7000&&L.topBow<0&&L.belly>=500"
+  },
+  {
+   "fam": "paver",
+   "text": "pads that dissolve into lawn round three trees",
+   "want": "the pads design with three trees",
+   "check": "trees()===3"
+  },
+  {
+   "fam": "paver",
+   "text": "square slabs with planted holes round five trees",
+   "want": "the holes design with five trees",
+   "check": "trees()===5"
+  },
+  {
+   "fam": "paver",
+   "text": "pads into lawn with four trees along the north edge",
+   "want": "four trees, along the north edge",
+   "check": "trees()===4"
+  },
+  {
+   "fam": "paver",
+   "text": "large pale setts at the edges, getting smaller toward the middle",
+   "want": "stones big at the edges and smaller toward the middle, pale colours",
+   "check": "/point|edge/.test(grad())&&pal().length>0&&pal().every(c=>lum(c)>.55)"
+  },
+  {
+   "fam": "paver",
+   "text": "stones getting smaller toward the far end",
+   "want": "a size gradient along the ground",
+   "check": "/axis/.test(grad())"
+  },
+  {
+   "fam": "paver",
+   "text": "interlaced bands of grey and charcoal stone",
+   "want": "a woven (basket) layout in grey and charcoal",
+   "check": "/basket|herring/.test(P.tiling)&&pal().some(c=>lum(c)<.25)&&pal().some(c=>lum(c)>.35)"
+  },
+  {
+   "fam": "paver",
+   "text": "a checkerboard that dissolves into grass toward the north",
+   "want": "a checkerboard, more grass toward the north",
+   "check": "/checker/.test(String(P.arr226))&&/north|up|mod2/.test(String(P.arr226)+grad())"
+  },
+  {
+   "fam": "paver",
+   "text": "planks in three greys: charcoal, mid grey and pale grey",
+   "want": "plank layout in three named greys",
+   "check": "P.tiling==='planks'&&+P.types===3&&pal().length===3&&lum(pal()[0])<.25&&lum(pal()[2])>.55"
+  },
+  {
+   "fam": "paver",
+   "text": "square slabs with planted holes that grow toward the far end",
+   "want": "the holes design driven along the ground, not round trees",
+   "check": "P.rule224==='holes'&&!(F.kind==='curves'&&String(F.curves.pts).indexOf('|')>=0)&&said(/toward the far end/)"
+  },
+  {
+   "fam": "paver",
+   "text": "stones getting smaller toward the centre",
+   "want": "a size gradient to the middle",
+   "check": "/point/.test(grad())"
+  },
+  {
+   "fam": "paver",
+   "text": "warm buff and cream running bond in 600 mm slabs",
+   "want": "running bond, 600 mm, buff and cream colours",
+   "check": "P.tiling==='running'&&+P.size===600&&pal().length>=2&&pal().every(c=>lum(c)>.5)"
+  },
+  {
+   "fam": "paver",
+   "text": "hexagonal pavers in three greys from charcoal to pale, darker toward the north-east corner",
+   "want": "hex, three greys dark to pale",
+   "check": "/hex/.test(P.tiling+P.pLat)&&+P.types===3&&pal().some(c=>lum(c)<.25)&&pal().some(c=>lum(c)>.55)"
+  },
+  {
+   "fam": "paver",
+   "text": "herringbone in dark grey brick pavers with a glowing resin edge",
+   "want": "herringbone; the resin edge said as not used",
+   "check": "P.tiling==='herring'&&nu(/glow|resin/)"
+  },
+  {
+   "fam": "cut",
+   "text": "braided waves in corten",
+   "want": "the Braided waves cut screen in corten, not a coin facade",
+   "check": "p.mode==='cut'&&p.pattern==='braid238'&&p.material==='corten'"
+  },
+  {
+   "fam": "cut",
+   "text": "gathering cells in weathering steel for a balcony",
+   "want": "Gathering cells, corten",
+   "check": "p.mode==='cut'&&p.pattern==='cells238'&&p.material==='corten'"
+  },
+  {
+   "fam": "cut",
+   "text": "ripple rings in brass",
+   "want": "Ripple rings, brass",
+   "check": "p.mode==='cut'&&p.pattern==='ripple238'&&p.material==='brass'"
+  },
+  {
+   "fam": "cut",
+   "text": "pearl threads in copper",
+   "want": "Pearl threads, copper",
+   "check": "p.mode==='cut'&&p.pattern==='pearl238'"
+  },
+  {
+   "fam": "cut",
+   "text": "a hex-perforated sheet with holes growing to large toward the top",
+   "want": "a perforated sheet with hexagonal holes, larger toward the top",
+   "check": "p.mode==='perf'&&p.perf.shape==='hex'&&p.omb.image==='ramp'"
+  },
+  {
+   "fam": "cut",
+   "text": "round holes on a hexagonal grid in a perforated aluminium panel",
+   "want": "a perforated sheet, round holes on a staggered (hex) grid",
+   "check": "p.mode==='perf'&&p.perf.shape==='round'&&Math.abs(p.perf.stagger-.5)<.01&&Math.abs(p.perf.rowPitch-.866)<.01"
+  },
+  {
+   "fam": "cut",
+   "text": "square holes on a square grid, perforated steel, denser toward the bottom",
+   "want": "a perforated sheet with square holes on a square grid",
+   "check": "p.mode==='perf'&&p.perf.shape==='square'&&p.perf.stagger===0&&p.perf.rowPitch===1"
+  },
+  {
+   "fam": "cut",
+   "text": "a perforated aluminium sheet of slotted holes fading toward the edges",
+   "want": "a perforated sheet with slots",
+   "check": "p.mode==='perf'&&p.perf.shape==='slot'"
+  },
+  {
+   "fam": "cut",
+   "text": "diamond drift in anodised aluminium",
+   "want": "Diamond drift",
+   "check": "p.mode==='cut'&&p.pattern==='dia238'"
+  },
+  {
+   "fam": "cut",
+   "text": "a perforated screen of twelve-point stars, 2 m square, in corten",
+   "want": "unchanged: the star cut screen",
+   "check": "p.mode==='cut'&&p.pattern==='hk_dodtri'"
+  },
+  {
+   "fam": "cut",
+   "text": "a laser-cut screen of scattering triangles with a glitter finish",
+   "want": "Scattering triangles; the glitter said as not used",
+   "check": "p.mode==='cut'&&p.pattern==='tri238'&&nu(/glitter/)"
+  },
+  {
+   "fam": "cut",
+   "text": "a coin facade of braided waves",
+   "want": "a coin facade stays a coin facade when it says coin",
+   "check": "p.mode!=='cut'"
+  }
+ ]
+}

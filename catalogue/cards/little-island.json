@@ -1,0 +1,302 @@
+{
+  "id": "little-island",
+  "version": "1.0",
+  "name": "Little Island: Voronoi cells on columns with a heightfield",
+  "summary": "280 repeating concrete piles that flare at the top into a cluster of cells. The cells fuse to tile the plane of the pier, dividing it into five-sided polygons; each is given depth as a planter and set at a different height so the terrain undulates. Interior: a regular grid; edge: an irregular Voronoi that masks the regularity. Outdoor theatre for over 700 and a smaller space for 200; cells are five-sided except along the pier’s orthogonal edges; thousands of tons of soil as planter load.",
+  "project": {
+    "title": "Little Island",
+    "designers": [
+      "Heatherwick Studio",
+      "MNLA (landscape)",
+      "Arup"
+    ],
+    "built": "2013-2021",
+    "place": "Hudson River, New York, United States",
+    "status": "built"
+  },
+  "taxonomy": "cellular-clusters",
+  "host": {
+    "surface": "ground-plane",
+    "extent": {
+      "sX": "100 m",
+      "sY": "100 m"
+    },
+    "panelisation": "voronoi",
+    "panels": "a uniform point grid in a rectangular interior zone, a non-uniform point set in the irregular edge zone, one Voronoi diagram over both; cells outside the boundary culled"
+  },
+  "unit": {
+    "kind": "column-cell",
+    "generator": "voronoiColumns(): points -> Voronoi cells -> each cell lofted from its column top (a circle of diameter d) up to the cell polygon at height z, with a flare f",
+    "dims": {
+      "d": "5 m column-head diameter at the base of the flare",
+      "f": "25 percent flare"
+    },
+    "material": "precast concrete 'tulip' pots on driven piles"
+  },
+  "parameters": [
+    {
+      "key": "sX",
+      "label": "Site X",
+      "type": "length",
+      "unit": "m",
+      "default": 100
+    },
+    {
+      "key": "sY",
+      "label": "Site Y",
+      "type": "length",
+      "unit": "m",
+      "default": 100
+    },
+    {
+      "key": "gX",
+      "label": "Grid spacing X",
+      "type": "length",
+      "unit": "m",
+      "default": 6
+    },
+    {
+      "key": "gY",
+      "label": "Grid spacing Y",
+      "type": "length",
+      "unit": "m",
+      "default": 4
+    },
+    {
+      "key": "hX",
+      "label": "Cell size (spacing in the irregular zone)",
+      "type": "length",
+      "unit": "m",
+      "default": 4,
+      "min": 2,
+      "max": 12
+    },
+    {
+      "key": "d",
+      "label": "Column diameter",
+      "type": "length",
+      "unit": "m",
+      "default": 5
+    },
+    {
+      "key": "f",
+      "label": "Flare",
+      "type": "percent",
+      "default": 25,
+      "min": 0,
+      "max": 60
+    },
+    {
+      "key": "zMin",
+      "label": "Minimum height",
+      "type": "length",
+      "unit": "m",
+      "default": 5
+    },
+    {
+      "key": "zMax",
+      "label": "Maximum height",
+      "type": "length",
+      "unit": "m",
+      "default": 15,
+      "min": 5,
+      "max": 40
+    },
+    {
+      "key": "heightfield",
+      "label": "Heightfield image",
+      "type": "image",
+      "default": "greyscale noise"
+    },
+    {
+      "key": "zoneCurve",
+      "label": "Zone curve (interior grid zone)",
+      "type": "curve",
+      "default": "a loose rectangle",
+      "note": "N/A removes the modular interior"
+    }
+  ],
+  "fields": [
+    {
+      "key": "heightfield",
+      "kind": "heightfield",
+      "params": {
+        "image": "heightfield",
+        "range": [
+          "zMin",
+          "zMax"
+        ]
+      }
+    },
+    {
+      "key": "zone",
+      "kind": "attractor-curve",
+      "params": {
+        "curve": "zoneCurve"
+      },
+      "note": "inside: uniform grid; outside: non-uniform points"
+    },
+    {
+      "key": "contours",
+      "kind": "heightfield",
+      "params": {
+        "use": "cell centres placed on topography contours (variant)"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "field": "heightfield",
+      "parameter": "zMax",
+      "domain": [
+        "zMin",
+        "zMax"
+      ],
+      "remap": "linear",
+      "note": "each cell's height from the image at its centre"
+    },
+    {
+      "field": "zone",
+      "parameter": "hX",
+      "remap": "threshold",
+      "note": "grid spacing inside the zone, hX outside"
+    },
+    {
+      "field": "heightfield",
+      "parameter": "hX",
+      "remap": "invert",
+      "note": "variant: cell size inversely proportional to height"
+    }
+  ],
+  "fabrication": {
+    "method": "precast-mould",
+    "constraints": [
+      {
+        "rule": "a finite set of pot moulds: cells must round to a mould family",
+        "key": "mouldFamily",
+        "why": "132 pots cast from a limited set of moulds (reported in project press; not on this page)",
+        "enforced": false
+      },
+      {
+        "rule": "pile positions set by the point grid; each pot on one pile",
+        "key": "onePilePerCell",
+        "enforced": true
+      },
+      {
+        "rule": "cells culled when their centre is beyond the boundary",
+        "key": "cull",
+        "enforced": true
+      },
+      {
+        "rule": "planter depth and soil load",
+        "key": "load",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "schedule-by-type",
+      "placement-list-csv",
+      "grasshopper-definition"
+    ]
+  },
+  "process": [
+    "Create a rectangular site boundary with dimensions sX and sY.",
+    "Create a curve in the interior of the site that represents the uniform grid zone.",
+    "Populate the uniform and non-uniform zones with points.",
+    "Create a Voronoi diagram from the set of points and the site boundary.",
+    "Cull any cells whose centres are within distance d of the site boundary.",
+    "Using a heightfield image that represents the desired topography, move the cell curves to their heights.",
+    "Scale and move a series of curves to create the source curves for the column loft.",
+    "Loft the surfaces."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "regular interior, irregular edge, heights 5 to 15 m"
+    },
+    {
+      "name": "No cell modularity",
+      "changes": {
+        "zoneCurve": "N/A"
+      },
+      "effect": "whole site non-uniform"
+    },
+    {
+      "name": "Full cell modularity",
+      "changes": {
+        "zoneCurve": "whole site"
+      },
+      "effect": "a plain column grid with square cells"
+    },
+    {
+      "name": "Larger cells",
+      "changes": {
+        "hX": 8
+      },
+      "effect": "fewer, bigger pots"
+    },
+    {
+      "name": "Increased max height",
+      "changes": {
+        "zMax": 30
+      },
+      "effect": "steeper terrain"
+    },
+    {
+      "name": "Cell size inversely proportional to height",
+      "changes": {},
+      "effect": "small pots on the hills, large in the valleys"
+    },
+    {
+      "name": "Change heightfield image",
+      "changes": {
+        "heightfield": "another image",
+        "zMax": 30
+      },
+      "effect": "a different landscape from the same cells"
+    },
+    {
+      "name": "Cell centers on topography contours",
+      "changes": {},
+      "effect": "points along contour curves: cells read as terraces"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "paver",
+    "existing": [
+      "Pavers tab: a uniform grid inside a zone polygon and Voronoi cells from a Poisson disk spaced by the field outside it, a type and a height per cell, the schedule and the placement list"
+    ],
+    "missing": [
+      "column lofts from each cell down to its pile (Rhino)"
+    ],
+    "notes": "Loads as the Pavers control model. Heights are scaled down to panel size."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 156 (project), 162-163 (Generative Logic: Voronoi Diagrams; Generative Process and Matrix: Little Island)",
+    "read_from": [
+      "flux/20.jpg",
+      "flux/21.jpg",
+      "flux/22.jpg"
+    ],
+    "printed_values": [
+      "sX",
+      "sY",
+      "gX",
+      "gY",
+      "hX",
+      "d",
+      "f",
+      "zMin",
+      "zMax"
+    ],
+    "inferred": [
+      "mould-family rule",
+      "collaborators beyond Heatherwick Studio"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

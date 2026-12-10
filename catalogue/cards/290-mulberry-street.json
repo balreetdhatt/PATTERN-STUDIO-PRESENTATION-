@@ -1,0 +1,136 @@
+{
+  "id": "290-mulberry-street",
+  "version": "1.0",
+  "name": "290 Mulberry Street: corbelled brick facets inside the building-code projection",
+  "summary": "A brick facade cast as L-shaped precast panels from one rubber mould. The building code lets a limited share of a facade project over the property line; those limits were transcoded into the outer and inner limits of the ridgelines of triangular facets, and each brick corbels out from the one below by as much as the rule and its neighbour allow.",
+  "project": {
+    "title": "290 Mulberry Street",
+    "designers": [
+      "SHoP Architects"
+    ],
+    "built": "2009",
+    "place": "New York, USA",
+    "status": "built"
+  },
+  "taxonomy": "stacked-aggregates",
+  "host": {
+    "surface": "plane",
+    "panelisation": "courses",
+    "panels": "L-shaped corbelled-brick precast panels, all from one mould"
+  },
+  "unit": {
+    "kind": "brick",
+    "generator": "brickGenerate() with op = shift (existing)",
+    "material": "clay brick in precast concrete panels"
+  },
+  "parameters": [
+    {
+      "key": "proj",
+      "label": "Allowed projection over the property line",
+      "type": "length",
+      "unit": "mm",
+      "note": "'a limited percentage of a facade to project'; not valued"
+    },
+    {
+      "key": "ridgeOut",
+      "label": "Outer limit of the ridgelines",
+      "type": "length",
+      "unit": "mm",
+      "note": "not valued"
+    },
+    {
+      "key": "ridgeIn",
+      "label": "Inner limit of the ridgelines",
+      "type": "length",
+      "unit": "mm",
+      "note": "not valued"
+    },
+    {
+      "key": "cant",
+      "label": "Cantilever of a brick over its neighbour",
+      "type": "length",
+      "unit": "mm",
+      "note": "maximised in relation to the neighbour; not valued"
+    }
+  ],
+  "fields": [
+    {
+      "key": "facets",
+      "kind": "heightfield",
+      "note": "the triangulated facets between the ridgelines; each brick slides out to meet them"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "facets",
+      "parameter": "cant",
+      "domain": [
+        "ridgeIn",
+        "ridgeOut"
+      ],
+      "remap": "linear"
+    }
+  ],
+  "fabrication": {
+    "method": "precast-mould",
+    "constraints": [
+      {
+        "rule": "every projection stays inside the building-code limits",
+        "key": "proj",
+        "enforced": false
+      },
+      {
+        "rule": "all panel conditions come from the geometry of a single mould",
+        "why": "p. 21",
+        "enforced": false
+      },
+      {
+        "rule": "a brick may overhang the one below only so far",
+        "key": "maxOver",
+        "why": "the bearing clamp in Brick courses enforces it",
+        "enforced": true
+      }
+    ],
+    "outputs": [
+      "placement-list-csv",
+      "course-layout",
+      "stl"
+    ]
+  },
+  "process": [
+    "Transcode the building code projection limits into ridgeline limits (inferred order).",
+    "Model the triangular facets between the ridgelines.",
+    "Corbel each brick out to the facets, as far as its neighbour allows.",
+    "Split the facade into L-shaped precast panels from one mould."
+  ],
+  "matrix": [],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "brick",
+    "existing": [
+      "Brick courses, op = shift: each brick slides out of the face by a field, held by the bearing clamp (maxOver)",
+      "the 'Faceted field' picture as a stand-in for the triangulated facets"
+    ],
+    "missing": [
+      "ridgelines from code limits",
+      "L-shaped precast panel breaks and the single-mould check"
+    ],
+    "notes": "The corbelling loads; the facets are a picture, not a solved code envelope."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, p. 21 (Stacked Aggregates essay, figure 6)",
+    "read_from": [
+      "flux/6.jpg"
+    ],
+    "printed_values": [],
+    "inferred": [
+      "date and place: general knowledge",
+      "every dimension: the page gives the logic, no values",
+      "the brick size in the recipe (US modular 194 x 92 x 57 mm)",
+      "the order of the process steps"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 81">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4b4b4"/>
+      <stop offset="0.45" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cacaca"/>
+      <stop offset="0.5" stop-color="#8e8e8e"/>
+      <stop offset="1" stop-color="#8e8e8e"/>
+    </linearGradient>
+    <linearGradient id="forest" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1e1e1e"/>
+      <stop offset="1" stop-color="#2a2a2a"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="81" fill="url(#sky)"/>
+  <polygon points="0,47 10,42 20,45 30,39 40,43 52,37 64,41 76,35 90,39 108,33 108,81 0,81" fill="url(#ridge)"/>
+  <polygon points="110,83 110,19.4 107,22.1 104,20.4 101,23.0 98,20.5 95,24.3 92,22.7 89,25.9 86,23.9 83,27.7 80,26.5 77,29.7 74,28.1 71,31.8 68,31.0 65,34.1 62,32.2 59,36.6 56,35.5 53,39.1 50,37.6 47,41.8 44,41.1 41,44.6 38,43.4 35,47.4 32,46.9 29,50.4 26,48.8 23,53.5 20,52.7 17,56.6 14,55.4 11,59.9 8,59.4 5,63.2 2,62.3 -1,66.0 -2,83" fill="url(#forest)"/>
+  <ellipse cx="104" cy="25.6" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="95" cy="27.5" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="86" cy="29.9" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="77" cy="32.9" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="68" cy="36.2" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="59" cy="39.8" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="50" cy="43.6" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="41" cy="47.8" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="32" cy="52.1" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="23" cy="56.7" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="14" cy="61.4" rx="4.5" ry="2.4" fill="#3c3c3c"/>
+  <ellipse cx="96" cy="50" rx="8" ry="4" fill="#2e2e2e"/>
+  <ellipse cx="80" cy="58" rx="9" ry="4.5" fill="#2e2e2e"/>
+  <ellipse cx="62" cy="64" rx="8" ry="4" fill="#2e2e2e"/>
+  <ellipse cx="44" cy="72" rx="9" ry="4" fill="#2e2e2e"/>
+  <ellipse cx="100" cy="68" rx="7" ry="4" fill="#2e2e2e"/>
+  <ellipse cx="70" cy="76" rx="10" ry="4" fill="#2e2e2e"/>
+  <ellipse cx="22" cy="78" rx="8" ry="3.5" fill="#2e2e2e"/>
+  <line x1="-1" y1="0.5" x2="60" y2="37" stroke="#000000" stroke-width="1.4"/>
+  <line x1="-1" y1="3.5" x2="60" y2="40" stroke="#000000" stroke-width="1.4"/>
+  <rect x="35" y="22" width="2.5" height="6.5" fill="#000000"/>
+  <rect x="31" y="28" width="10" height="8" rx="1.5" fill="#000000"/>
+  <rect x="32.5" y="29.5" width="7" height="2" fill="#787878"/>
+</svg>

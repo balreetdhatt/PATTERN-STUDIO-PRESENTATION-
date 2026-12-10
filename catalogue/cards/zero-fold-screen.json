@@ -1,0 +1,179 @@
+{
+  "id": "zero-fold-screen",
+  "version": "1.0",
+  "name": "Zero/Fold Screen: vertical plywood sections, one cut serving two ribs",
+  "summary": "A freestanding screen of CNC-cut plywood sections. Each cut defines the edges of two adjacent sections, so the sheet is used almost whole (1.5% waste, figure 5.11a). The contoured sections are rotated, stacked, spaced and threaded on metal rods to make a continuous vertical topography that filters light.",
+  "project": {
+    "title": "Zero/Fold Screen",
+    "designers": [
+      "Matsys (Andrew Kudless)"
+    ],
+    "built": "2010",
+    "place": "Calgary, Canada",
+    "status": "built"
+  },
+  "taxonomy": "serial-iterations",
+  "host": {
+    "surface": "plane",
+    "extent": {},
+    "panelisation": "strips",
+    "panels": "vertical ribs at a pitch, threaded on horizontal rods"
+  },
+  "unit": {
+    "kind": "rib",
+    "generator": "serialGenerate() vertical, op contour, zeroWaste on",
+    "dims": {
+      "t": 18
+    },
+    "material": "plywood sheet, CNC cut"
+  },
+  "parameters": [
+    {
+      "key": "dir",
+      "label": "Direction",
+      "type": "enum",
+      "options": [
+        "vertical"
+      ],
+      "default": "vertical"
+    },
+    {
+      "key": "t",
+      "label": "Sheet thickness",
+      "type": "length",
+      "unit": "mm",
+      "default": 18
+    },
+    {
+      "key": "pitch",
+      "label": "Pitch",
+      "type": "length",
+      "unit": "mm",
+      "default": 36
+    },
+    {
+      "key": "dMin",
+      "label": "Shallowest",
+      "type": "length",
+      "unit": "mm",
+      "default": 40
+    },
+    {
+      "key": "dMax",
+      "label": "Deepest",
+      "type": "length",
+      "unit": "mm",
+      "default": 200
+    },
+    {
+      "key": "zeroWaste",
+      "label": "One cut, two ribs",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "waste",
+      "label": "Waste",
+      "type": "percent",
+      "default": 1.5
+    }
+  ],
+  "fields": [
+    {
+      "key": "picture",
+      "kind": "image",
+      "note": "the undulation"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "picture",
+      "parameter": "dMax",
+      "domain": [
+        "dMin",
+        "dMax"
+      ],
+      "remap": "linear",
+      "note": "odd ribs from the field; even ribs the complement of the rib before, so the strip is dMin + dMax wide"
+    }
+  ],
+  "fabrication": {
+    "method": "cnc-router-nested",
+    "constraints": [
+      {
+        "rule": "every second rib is the complement of its neighbour",
+        "key": "zeroWaste",
+        "enforced": true
+      },
+      {
+        "rule": "strip width dMin + dMax must fit the sheet",
+        "key": "stripW",
+        "enforced": true
+      },
+      {
+        "rule": "rods through every rib: a common hole line",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "nest-per-sheet",
+      "rib-schedule",
+      "cut-file-svg",
+      "cut-file-dxf",
+      "stl"
+    ]
+  },
+  "process": [
+    "Trace contour lines across the surface of the wall.",
+    "Lay the sections on the plywood so each cut defines two adjacent sections.",
+    "CNC cut the sheets.",
+    "Rotate, stack and space the sections.",
+    "Thread them on metal rods."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "vertical ribs, zero waste"
+    },
+    {
+      "name": "Waste allowed",
+      "changes": {
+        "zeroWaste": false
+      },
+      "effect": "every rib from the field; the nest shows the offcuts"
+    },
+    {
+      "name": "Horizontal",
+      "changes": {
+        "dir": "vertical"
+      },
+      "effect": "turn the stack: Roka Akor"
+    }
+  ],
+  "pattern_studio": {
+    "status": "built",
+    "mode": "serial",
+    "existing": [
+      "serialGenerate contour vertical with zeroWaste",
+      "serialNest"
+    ],
+    "missing": [
+      "rod hole line"
+    ],
+    "notes": "The zero-waste rule in the tool is this screen."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 170 (essay) and 188 (Zero/Fold Screen, figures 5.11a-c)",
+    "read_from": [],
+    "printed_values": [
+      "waste"
+    ],
+    "inferred": [
+      "thickness, pitch and depths"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

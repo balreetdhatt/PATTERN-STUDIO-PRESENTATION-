@@ -1,0 +1,106 @@
+{
+  "id": "unseen-current",
+  "version": "1.0",
+  "name": "Unseen Current (Suspensions): a cloud of about 3,000 hanging strings",
+  "summary": "A three-dimensional array of catenaries: close to 3,000 coloured strings hung between gridded fields of endpoints. The grids fix where each string starts and ends; the length of each string sets its sag, and together the sags form a billowing cloud with a smooth gradient of colour.",
+  "project": {
+    "title": "Unseen Current",
+    "designers": [
+      "Ball-Nogues Studio"
+    ],
+    "status": "installation"
+  },
+  "taxonomy": "emergent-surfaces",
+  "host": {
+    "surface": "volume",
+    "panelisation": "point-field",
+    "panels": "gridded fields of endpoints that collectively define the organising sections"
+  },
+  "unit": {
+    "kind": "other",
+    "generator": "catenary() (planned): a string of length L between two endpoints sags as a catenary",
+    "material": "coloured string"
+  },
+  "parameters": [
+    {
+      "key": "N",
+      "label": "Number of strings",
+      "type": "count",
+      "default": 3000,
+      "note": "printed 'close to 3,000'"
+    },
+    {
+      "key": "L",
+      "label": "String length",
+      "type": "length",
+      "unit": "mm",
+      "note": "changes string by string; not valued"
+    },
+    {
+      "key": "grid",
+      "label": "Endpoint grid spacing",
+      "type": "length",
+      "unit": "mm",
+      "note": "not valued"
+    }
+  ],
+  "fields": [
+    {
+      "key": "sections",
+      "kind": "curve-along-height",
+      "note": "the organising sections that the string sags trace"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "sections",
+      "parameter": "L",
+      "remap": "solve",
+      "note": "each length solved so its catenary meets the section"
+    }
+  ],
+  "fabrication": {
+    "method": "hand-assembly",
+    "constraints": [
+      {
+        "rule": "each string hangs freely between its two endpoints (a catenary)",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "json"
+    ]
+  },
+  "process": [
+    "Lay out the gridded fields of endpoints.",
+    "Set the length of each string so its sag meets the organising sections.",
+    "Hang close to 3,000 coloured strings."
+  ],
+  "matrix": [],
+  "pattern_studio": {
+    "status": "out-of-scope",
+    "mode": "none",
+    "existing": [],
+    "missing": [
+      "catenaries in space; the tool has no hanging-chain solver"
+    ],
+    "notes": "Reference for the catenary family (Confluence Park, Basento)."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, p. 251 (Emergent Surfaces essay, figure 4); project page p. 261 in the contents",
+    "read_from": [
+      "flux/36.jpg",
+      "flux/75.jpg"
+    ],
+    "printed_values": [
+      "N"
+    ],
+    "inferred": [
+      "grid spacing and lengths: not printed",
+      "the field reading of the organising sections"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

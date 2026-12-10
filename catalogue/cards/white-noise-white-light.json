@@ -1,0 +1,185 @@
+{
+  "id": "white-noise-white-light",
+  "version": "1.0",
+  "name": "White Noise White Light: a field of stalks that light and sound as a body passes",
+  "summary": "Four hundred gridded flexible fibre-optic stalks on a 15.2 m field at 0.75 m spacing, each with a passive infrared sensor, a microcontroller, an LED and a speaker. If wind or humans have moved the rods, the IR sensor outputs a movement level; if it is above a threshold, a while-loop turns on the LED and speaker and modulates them in proportion to the movement until it dips below. The installation reveals larger emergent patterns: a gust of wind or the ghost trail of a person.",
+  "project": {
+    "title": "White Noise White Light",
+    "designers": [
+      "Howeler + Yoon Architecture"
+    ],
+    "built": "2004",
+    "place": "Athens, Greece (base of the Acropolis, Olympic Games)",
+    "status": "installation"
+  },
+  "taxonomy": "multi-agent-networks",
+  "host": {
+    "surface": "ground-plane",
+    "extent": {
+      "x": "15.2 m"
+    },
+    "panelisation": "uv-grid",
+    "panels": "a square grid of stalks at spacing d"
+  },
+  "unit": {
+    "kind": "kinetic-unit",
+    "generator": "kinGenerate() with motion walk: a unit per grid point whose state is its proximity to the walker, plus a resting state from the picture",
+    "dims": {
+      "d": 750,
+      "h": 1200,
+      "t": 10
+    },
+    "material": "fibre-optic rod, IR sensor, microcontroller, LED, speaker per stalk"
+  },
+  "parameters": [
+    {
+      "key": "x",
+      "label": "Field size",
+      "type": "length",
+      "unit": "m",
+      "default": 15.2
+    },
+    {
+      "key": "d",
+      "label": "Spacing",
+      "type": "length",
+      "unit": "mm",
+      "default": 750
+    },
+    {
+      "key": "h",
+      "label": "Stalk height",
+      "type": "length",
+      "unit": "mm",
+      "default": 1200
+    },
+    {
+      "key": "t",
+      "label": "Rod thickness",
+      "type": "length",
+      "unit": "mm",
+      "default": 10
+    },
+    {
+      "key": "wind",
+      "label": "Wind speed",
+      "type": "count",
+      "unit": "km/h",
+      "default": 0
+    },
+    {
+      "key": "humans",
+      "label": "Humans",
+      "type": "count",
+      "default": 1
+    },
+    {
+      "key": "threshold",
+      "label": "Movement threshold",
+      "type": "ratio",
+      "default": 0.1
+    }
+  ],
+  "fields": [
+    {
+      "key": "walker",
+      "kind": "attractor-points",
+      "note": "the body: response proportional to the distance from any stalk"
+    },
+    {
+      "key": "wind",
+      "kind": "noise",
+      "note": "wind-induced movement over the whole field"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "walker",
+      "parameter": "threshold",
+      "remap": "threshold",
+      "note": "IR movement level above threshold -> LED and speaker on, modulated in proportion"
+    }
+  ],
+  "fabrication": {
+    "method": "hand-assembly",
+    "constraints": [
+      {
+        "rule": "one sensor, one controller, one LED and one speaker per stalk: cost scales with the count",
+        "value": 400,
+        "unit": "units",
+        "enforced": false
+      },
+      {
+        "rule": "each agent knows only itself and its local movement",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "actuator-table",
+      "point-list"
+    ]
+  },
+  "process": [
+    "Lay out the grid: field x, spacing d, stalk height h, rod thickness t; a sensor, microcontroller and speaker at the base of each.",
+    "Wind-induced or human-induced movement moves the rods (OR).",
+    "The IR sensor is triggered and outputs a movement level.",
+    "If that movement is above a certain threshold level...",
+    "...while the movement level is above that threshold...",
+    "...turn on the LED and speaker and modulate their levels proportionally to the movement until it dips below the threshold."
+  ],
+  "matrix": [
+    {
+      "name": "Single human path",
+      "changes": {
+        "humans": 1,
+        "wind": 0
+      },
+      "effect": "a ring of light follows one walker over 10 to 40 s"
+    },
+    {
+      "name": "Multiple human paths",
+      "changes": {
+        "humans": 3
+      },
+      "effect": "three trails that merge"
+    },
+    {
+      "name": "Wind activated field",
+      "changes": {
+        "wind": 20,
+        "humans": 0
+      },
+      "effect": "patches light across the whole field"
+    }
+  ],
+  "pattern_studio": {
+    "status": "built",
+    "mode": "kin",
+    "existing": [
+      "Kinetic units tab, motion = A walker or Wind; dark at rest; the actuator table (-units.csv) with every step"
+    ],
+    "missing": [
+      "several walkers at once"
+    ],
+    "notes": "Loads as the Kinetic units control model with a walker crossing. Page 324 (Physical Computing: inputs, sensors, data types, logic, outputs, the Arduino) is the reference for the actuator side."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 296-297 (essay), 324 (Generative Logic: Physical Computing), 325 (Generative Process and Matrix: White Noise White Light)",
+    "read_from": [],
+    "printed_values": [
+      "x",
+      "d",
+      "h",
+      "t",
+      "wind",
+      "humans"
+    ],
+    "inferred": [
+      "threshold value",
+      "date and place from the essay"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "id": "berlin-free-university",
+  "version": "1.0",
+  "name": "Berlin Free University: nested modular facade panels (Nested Modularity)",
+  "summary": "Facade panels in two module widths (w1, w2), each split into nested sub-panels from a short set of heights and given a function type (transparent or opaque; fixed, operable or storage). The programme behind sets the mix, so a library gets more storage modules than a meeting space, and the Generative Logic shuffles modules, sub-panels and attributes at three nested levels so the modularity reads less.",
+  "project": {
+    "title": "Berlin Free University",
+    "designers": [
+      "Candilis-Josic-Woods with Manfred Schiedhelm",
+      "Jean Prouvé (facade)"
+    ],
+    "built": "1967-1973",
+    "place": "Berlin, Germany",
+    "status": "built"
+  },
+  "taxonomy": "modular-assemblages",
+  "host": {
+    "surface": "plane",
+    "extent": {
+      "x": 17069,
+      "y": 11887,
+      "unit": "mm"
+    },
+    "panelisation": "courses",
+    "panels": "floor bands of panel height h over a spandrel s; each band divided along its length into modules of width w1 (A) or w2 (B) in a shuffled order; each module split vertically into nested sub-panels (h1 to h4, or h1 to h6 in the Gradient variant)"
+  },
+  "unit": {
+    "kind": "other",
+    "generator": "nestedPanels() (planned): lay w1/w2 modules along each floor band in a shuffled A/B order, split each into sub-panels from the height set, and give each sub-panel a function type weighted by the programme behind it",
+    "dims": {
+      "w1": 610,
+      "w2": 1219,
+      "h": 2048,
+      "s": 914,
+      "h1": 610,
+      "h2": 1219,
+      "h3": 1829,
+      "h4": 3048
+    },
+    "material": "not printed on pp. 88-89: glazed and opaque infill panels, storage modules standing proud of the face",
+    "finite_set": 4
+  },
+  "parameters": [
+    {
+      "key": "x",
+      "label": "Facade length",
+      "type": "length",
+      "unit": "mm",
+      "default": 17069
+    },
+    {
+      "key": "y",
+      "label": "Facade height",
+      "type": "length",
+      "unit": "mm",
+      "default": 11887
+    },
+    {
+      "key": "h",
+      "label": "Panel height",
+      "type": "length",
+      "unit": "mm",
+      "default": 2048,
+      "note": "printed 2048 in all eight variants. Three floors of 3048 + 914 make y = 11887 exactly and h4 = 3048 is the full-height sub-panel, so 3048 may be meant; kept as printed"
+    },
+    {
+      "key": "s",
+      "label": "Spandrel",
+      "type": "length",
+      "unit": "mm",
+      "default": 914,
+      "note": "0 in the Gradient and Staggered variants"
+    },
+    {
+      "key": "w1",
+      "label": "Module width 1 (A)",
+      "type": "length",
+      "unit": "mm",
+      "default": 610
+    },
+    {
+      "key": "w2",
+      "label": "Module width 2 (B)",
+      "type": "length",
+      "unit": "mm",
+      "default": 1219
+    },
+    {
+      "key": "h1",
+      "label": "Nested panel height 1",
+      "type": "length",
+      "unit": "mm",
+      "default": 610
+    },
+    {
+      "key": "h2",
+      "label": "Nested panel height 2",
+      "type": "length",
+      "unit": "mm",
+      "default": 1219
+    },
+    {
+      "key": "h3",
+      "label": "Nested panel height 3",
+      "type": "length",
+      "unit": "mm",
+      "default": 1829
+    },
+    {
+      "key": "h4",
+      "label": "Nested panel height 4",
+      "type": "length",
+      "unit": "mm",
+      "default": 3048
+    },
+    {
+      "key": "h5",
+      "label": "Nested panel height 5",
+      "type": "length",
+      "unit": "mm",
+      "note": "named in step 4 (a w2 module split h3 + h4 + h5); valued only in the Gradient variant"
+    },
+    {
+      "key": "h6",
+      "label": "Nested panel height 6",
+      "type": "length",
+      "unit": "mm",
+      "note": "Gradient variant only"
+    },
+    {
+      "key": "perfTypes",
+      "label": "Performance types (opacity)",
+      "type": "text",
+      "default": "100% Opaque, 0% Opaque",
+      "options": [
+        "100% Opaque",
+        "50% Opaque",
+        "0% Opaque"
+      ],
+      "note": "printed 'Opacity Types' in the Gradient and Staggered variants"
+    },
+    {
+      "key": "funcTypes",
+      "label": "Function types",
+      "type": "text",
+      "default": "Storage, Operable Window",
+      "options": [
+        "Storage",
+        "Operable Window",
+        "Shading Device",
+        "Swinging Window",
+        "Sliding Window"
+      ],
+      "note": "the step 5 catalogue: Transparent and Fixed, Transparent and Operable, Opaque and Fixed, Opaque and Storage"
+    },
+    {
+      "key": "d",
+      "label": "Storage depths",
+      "type": "text",
+      "note": "printed 'Storage (d=.5, 1, 2)' in the 100% Storage variant; no unit printed"
+    },
+    {
+      "key": "org",
+      "label": "Organization",
+      "type": "enum",
+      "options": [
+        "Room Program",
+        "Gradient",
+        "Staggered"
+      ],
+      "default": "Room Program"
+    },
+    {
+      "key": "order",
+      "label": "Module order along a band (A = w1, B = w2)",
+      "type": "text",
+      "default": "B A A B B A B A",
+      "note": "the Primary Order of the Generative Logic diagram after Shuffle (Subdivide reads A B A B A B A B); an example, not Berlin's own sequence"
+    }
+  ],
+  "fields": [
+    {
+      "key": "programme",
+      "kind": "programme",
+      "params": {
+        "library": "more storage modules",
+        "meeting space": "fewer storage modules"
+      },
+      "note": "Organization = Room Program: the space behind each bay sets its combination of types (step 6)"
+    },
+    {
+      "key": "shuffle",
+      "kind": "random",
+      "params": {
+        "levels": "primary: module order; secondary: sub-panel order; tertiary: attributes"
+      },
+      "note": "Generative Logic: Subdivide, Shuffle and Attribute repeated at three nested levels; no seed printed"
+    },
+    {
+      "key": "gradient",
+      "kind": "linear-gradient",
+      "note": "Organization = Gradient; the direction is not printed"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "programme",
+      "parameter": "funcTypes",
+      "remap": "quantise",
+      "note": "'Based on the programmatic requires of the spaces, different combinations are used' (p. 88)"
+    },
+    {
+      "field": "programme",
+      "parameter": "perfTypes",
+      "remap": "quantise",
+      "note": "the same programme picks the opacity of each sub-panel"
+    },
+    {
+      "field": "shuffle",
+      "parameter": "order",
+      "remap": "quantise",
+      "note": "reorders A/B modules along a band, then sub-panels in a module, then attributes"
+    },
+    {
+      "field": "gradient",
+      "parameter": "h6",
+      "domain": [
+        "h1",
+        "h6"
+      ],
+      "remap": "quantise",
+      "note": "Gradient variant: sub-panel height steps from h1 = 305 to h6 = 3962 across the facade"
+    }
+  ],
+  "fabrication": {
+    "method": "steel-fabrication",
+    "constraints": [
+      {
+        "rule": "every module is one of two widths, w1 or w2, and the modules fill the facade length x",
+        "key": "widths",
+        "value": "w1 | w2",
+        "enforced": false
+      },
+      {
+        "rule": "sub-panel heights come from a fixed set: h1 to h4 (h1 to h6 in the Gradient variant)",
+        "key": "heights",
+        "enforced": false
+      },
+      {
+        "rule": "each sub-panel is one of four function types: transparent and fixed, transparent and operable, opaque and fixed, opaque and storage",
+        "key": "funcTypes",
+        "value": 4,
+        "enforced": false
+      },
+      {
+        "rule": "the facade height holds a whole number of floors of h + s",
+        "key": "pitch",
+        "value": "y = n (h + s)",
+        "why": "inferred: 3 x (3048 + 914) = 11887; the printed 2048 + 914 does not divide y",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "schedule-by-type",
+      "placement-list-csv",
+      "json"
+    ]
+  },
+  "process": [
+    "Define Overall Dimension For Façade's Length (x), Height (y), Panel Height (h), and Spandrel (s).",
+    "Define Sub-Areas of Façade for Functional Requirements.",
+    "Define Widths (w1, w2) of Modular Façade Panels.",
+    "Define Heights (h1, h2, h3, h4, h5) of Nested Panels. (Drawn: a w1 module whole (h), split h1 + h2, or h3 + h2 + h2; a w2 module whole, split h1 + h2, or h3 + h4 + h5.)",
+    "Define Function Types for Panel Subdivisions using various attributes such as opacity, movement, and depth. (Drawn: Transparent and Fixed; Transparent and Operable; Opaque and Fixed; Opaque and Storage.)",
+    "Apply Hierarchy to Façade for Various Program Requirements. For example, a library might get more storage modules than a meeting space."
+  ],
+  "matrix": [
+    {
+      "name": "Control Model",
+      "changes": {
+        "x": 17069,
+        "y": 11887,
+        "h": 2048,
+        "s": 914,
+        "w1": 610,
+        "w2": 1219,
+        "h1": 610,
+        "h2": 1219,
+        "h3": 1829,
+        "h4": 3048,
+        "perfTypes": "100% Opaque, 0% Opaque",
+        "funcTypes": "Storage, Operable Window",
+        "org": "Room Program"
+      },
+      "effect": "three floor bands; storage boxes stand out from opaque panels, operable windows head the glazed ones"
+    },
+    {
+      "name": "Module Width",
+      "changes": {
+        "w1": 305,
+        "w2": 1676
+      },
+      "effect": "narrow slivers beside wide panels"
+    },
+    {
+      "name": "Nesting Heights",
+      "changes": {
+        "h1": 305,
+        "h2": 914,
+        "h3": 1524
+      },
+      "effect": "shorter sub-panels, more divisions per module"
+    },
+    {
+      "name": "100% Glass",
+      "changes": {
+        "h1": 914,
+        "h2": 2134,
+        "h3": 3048,
+        "h4": 3962,
+        "perfTypes": "0% Opaque",
+        "funcTypes": "Operable Window"
+      },
+      "effect": "all glazed and operable; no storage"
+    },
+    {
+      "name": "100% Storage",
+      "changes": {
+        "funcTypes": "Storage, Swinging Window, Sliding Window",
+        "d": ".5, 1, 2"
+      },
+      "effect": "storage modules in three depths fill the bands; windows swing or slide"
+    },
+    {
+      "name": "50% Opaque",
+      "changes": {
+        "perfTypes": "100% Opaque, 50% Opaque, 0% Opaque",
+        "funcTypes": "Storage, Shading Device, Operable Window"
+      },
+      "effect": "a third, half-opaque type and shading devices over the windows"
+    },
+    {
+      "name": "Gradient",
+      "changes": {
+        "s": 0,
+        "h1": 305,
+        "h2": 914,
+        "h3": 1524,
+        "h4": 2134,
+        "h5": 3048,
+        "h6": 3962,
+        "org": "Gradient"
+      },
+      "effect": "no spandrel; six sub-panel heights grade across the facade, the tallest running floor to floor"
+    },
+    {
+      "name": "Staggered",
+      "changes": {
+        "s": 0,
+        "h1": 914,
+        "h2": 3048,
+        "h3": 3962,
+        "org": "Staggered"
+      },
+      "effect": "no spandrel; tall panels staggered from band to band (h4 not listed)"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "paver",
+    "existing": [
+      "Pavers tab, Nested modules: A and B module widths in a typed order shuffled by seed, sub-panels that fill the band exactly from the height set, a spandrel per module, four named function types by a floor-values programme field, a depth per type, standing as a wall; schedule and placement list"
+    ],
+    "missing": [
+      "operable and storage parts as moving or hollow components (the tool extrudes each type as a solid at its depth)",
+      "the Gradient organisation (sub-panel heights stepping h1 to h6 across the facade)"
+    ],
+    "notes": "It would sit in Pavers as a new layout rather than a new mode; until then it cannot load."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 88-89 (chapter 2 Modular Assemblages, Generative Analysis: Generative Logic: Nested Modularity; Generative Process and Matrix: Berlin Free University); project page p. 62 in the contents",
+    "read_from": [
+      "flux/34.jpg",
+      "flux/45.jpg",
+      "flux/46.jpg"
+    ],
+    "printed_values": [
+      "x",
+      "y",
+      "h",
+      "s",
+      "w1",
+      "w2",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6",
+      "perfTypes",
+      "funcTypes",
+      "d",
+      "org"
+    ],
+    "inferred": [
+      "designers, dates and place: general knowledge, not on the photographed pages",
+      "material and fabrication method: not printed on pp. 88-89",
+      "h: printed 2048 in every variant; 3048 fits y and h4 better, kept as printed",
+      "order: the A/B sequence is the Generative Logic diagram's example",
+      "how the Shuffle and Gradient organizations are driven (field kinds, the gradient mapping): the book names them only",
+      "the floor-pitch constraint, and the matrix effects (read from the drawings)"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

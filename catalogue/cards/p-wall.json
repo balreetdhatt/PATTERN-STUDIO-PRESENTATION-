@@ -1,0 +1,151 @@
+{
+  "id": "p-wall",
+  "version": "1.0",
+  "name": "P_Wall: plaster cast in fabric over a dowel field transcoded from an image",
+  "summary": "Matsys’ wall series (since 2006): tessellated cast tiles, each made by pouring plaster (later concrete) into spandex stretched over a field of vertical wooden dowels. The dowel positions are a fragment of a larger field made by transcoding the gradient tones of a bitmapped image into an atomised array of points, adjusted so no point meets a tile boundary; the sag of the fabric under the slurry gives the bulging surface.",
+  "project": {
+    "title": "P_Wall",
+    "designers": [
+      "Matsys (Andrew Kudless)"
+    ],
+    "built": "2006-2013",
+    "place": "San Francisco (SFMOMA 2009) and others",
+    "status": "installation"
+  },
+  "taxonomy": "emergent-surfaces",
+  "host": {
+    "surface": "plane",
+    "extent": {
+      "tiles": "10 x 3 in the printed field (figure 8)"
+    },
+    "panelisation": "uv-grid",
+    "panels": "rectangular tiles A, B, C by 1 to 10; one dowel field across all"
+  },
+  "unit": {
+    "kind": "other",
+    "generator": "imagePoints(): image tone -> point density (dither) -> cull near tile edges -> dowel height field -> fabric sag",
+    "dims": {},
+    "material": "plaster or concrete cast in lycra over dowels"
+  },
+  "parameters": [
+    {
+      "key": "density",
+      "label": "Points per tile",
+      "type": "count",
+      "default": 60
+    },
+    {
+      "key": "dowelH",
+      "label": "Dowel height",
+      "type": "length",
+      "unit": "mm",
+      "default": 100
+    },
+    {
+      "key": "margin",
+      "label": "Clear margin at tile edges",
+      "type": "length",
+      "unit": "mm",
+      "default": 20
+    },
+    {
+      "key": "tileW",
+      "label": "Tile width",
+      "type": "length",
+      "unit": "mm",
+      "default": 600
+    },
+    {
+      "key": "tileH",
+      "label": "Tile height",
+      "type": "length",
+      "unit": "mm",
+      "default": 400
+    }
+  ],
+  "fields": [
+    {
+      "key": "image",
+      "kind": "image",
+      "note": "a patterned bitmap, its tones transcoded into point density"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "image",
+      "parameter": "density",
+      "remap": "quantise",
+      "note": "dark = dense dowels = tight small bulges; light = sparse = big sags"
+    }
+  ],
+  "fabrication": {
+    "method": "precast-mould",
+    "constraints": [
+      {
+        "rule": "no dowel on a tile boundary",
+        "key": "margin",
+        "enforced": false
+      },
+      {
+        "rule": "the fabric’s weave and the plaster’s cure time bound the sag",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "point-list",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Transcode the gradient tones of a bitmapped image into an atomised array of points.",
+    "Superimpose the point field on the tile geometry; move points off the boundaries.",
+    "Set dowels at the points under stretched fabric.",
+    "Pour; the plaster’s weight and the fabric’s elasticity find the form; cure.",
+    "Tile the casts; the field runs continuously across the joints."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "the SFMOMA wall"
+    },
+    {
+      "name": "Denser",
+      "changes": {
+        "density": 120
+      },
+      "effect": "finer, tighter bulges"
+    },
+    {
+      "name": "Taller dowels",
+      "changes": {
+        "dowelH": 200
+      },
+      "effect": "deeper creases"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "perf",
+    "existing": [
+      "the perforated-image halftone is the same transcoding (tone -> point density); the Ombrae dither does the quantising"
+    ],
+    "missing": [
+      "point-field export of the halftone (dowel list)",
+      "tile-edge margin"
+    ],
+    "notes": "A point-list export from the perforated mode would be the P_Wall dowel plan."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 251-253 (Emergent Surfaces essay, figures 5-9)",
+    "read_from": [],
+    "printed_values": [],
+    "inferred": [
+      "all dimensions",
+      "the tile grid read from figure 8"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,861 @@
+{
+ "_readme": [
+  "Briefs for the Text -> pattern reader, with what each one should produce.",
+  "Run with: python qa/run-prompts.py",
+  "Only keys present in 'expect' are checked, so a case can test one thing or ten.",
+  "Keys: mode | pattern | patternIn[] | material | element | image | shape | back |",
+  "      cellMin cellMax | barMin barMax | widthMin widthMax | heightMin heightMax |",
+  "      grad | relief | invert | levelsMin | detailMin | contrastMin",
+  "This runs the KEYWORD reader, which is what a reader with no Claude access gets.",
+  "It is the floor, not the ceiling: the model should do better, not worse."
+ ],
+ "cases": [
+  {
+   "brief": "a brass jali of eight-point khatam stars for a Punjabi Market shopfront",
+   "expect": {
+    "mode": "cut",
+    "material": "brass",
+    "element": "facade",
+    "pattern": "hk_octsq"
+   },
+   "why": "a named historic form the catalogue really has"
+  },
+  {
+   "brief": "a perforated screen of twelve-point stars, 2 m square, in corten",
+   "expect": {
+    "mode": "cut",
+    "pattern": "hk_dodtri"
+   },
+   "why": "'perforated' names the technique; the motif named after it must still win"
+  },
+  {
+   "brief": "a dense lotus-flower screen in sandstone for a window, openings closing toward the base",
+   "expect": {
+    "mode": "cut",
+    "patternIn": [
+     "lotus",
+     "rosette",
+     "blossom"
+    ],
+    "material": "sandstone",
+    "element": "window",
+    "grad": "down",
+    "cellMax": 120
+   },
+   "why": "floral motif, a density word and a direction, all in one sentence"
+  },
+  {
+   "brief": "a fern-leaf pattern routed in cedar as a relief, deep carving",
+   "expect": {
+    "mode": "cut",
+    "pattern": "fern",
+    "material": "cedar",
+    "relief": "deboss"
+   },
+   "why": "'routed', 'relief' and 'carving' must reach the relief settings, not just the motif"
+  },
+  {
+   "brief": "a honeycomb aluminium screen, thin bars, very open",
+   "expect": {
+    "mode": "cut",
+    "pattern": "honey",
+    "material": "alum",
+    "barMax": 10,
+    "cellMin": 180
+   },
+   "why": "two opposite grain words in one brief"
+  },
+  {
+   "brief": "paisley teardrops cut into a blackened steel room divider",
+   "expect": {
+    "mode": "cut",
+    "pattern": "paisley",
+    "material": "black",
+    "element": "divider"
+   },
+   "why": "a motif the catalogue only gained recently"
+  },
+  {
+   "brief": "a basket-weave screen in plywood",
+   "expect": {
+    "mode": "cut",
+    "pattern": "basket",
+    "material": "ply"
+   },
+   "why": "weave is ambiguous: basket must beat the line-weave"
+  },
+  {
+   "brief": "a fish-scale perforated panel in zinc",
+   "expect": {
+    "pattern": "scallop",
+    "material": "zinc"
+   },
+   "why": "seigaiha by its English name"
+  },
+  {
+   "brief": "scattered pebbles of different sizes cut through a concrete screen wall",
+   "expect": {
+    "mode": "cut",
+    "patternIn": [
+     "pebble",
+     "circle"
+    ],
+    "material": "concrete"
+   },
+   "why": "a natural, non-lattice pattern"
+  },
+  {
+   "brief": "a sunflower-spiral pattern in a 3 m ceiling panel",
+   "expect": {
+    "patternIn": [
+     "phyllo",
+     "radial"
+    ],
+    "element": "ceiling"
+   },
+   "why": "phyllotaxis under its common name"
+  },
+  {
+   "brief": "a panel showing the Grouse Mountain gondola that shimmers and changes as the sun moves across it",
+   "expect": {
+    "mode": "tiles",
+    "image": "gondola"
+   },
+   "why": "'changes as the sun moves' is the tile panel's whole reason to exist"
+  },
+  {
+   "brief": "an aluminium facade panel with a photograph of clouds, read in low west afternoon light",
+   "expect": {
+    "mode": "tiles",
+    "image": "clouds",
+    "material": "alum"
+   },
+   "why": "a photograph OF something: the named subject must beat the word photograph"
+  },
+  {
+   "brief": "a 3 m tile panel of the Coast Mountains for a retail wall",
+   "expect": {
+    "mode": "tiles",
+    "image": "ridge"
+   },
+   "why": "landscape to the drawn ridge, not the photograph"
+  },
+  {
+   "brief": "a breaking wave in tilted aluminium tiles above a shopfront",
+   "expect": {
+    "mode": "tiles",
+    "image": "wave"
+   },
+   "why": "water"
+  },
+  {
+   "brief": "the word WELCOME set in optical tiles over an entrance",
+   "expect": {
+    "mode": "tiles",
+    "image": "text"
+   },
+   "why": "lettering"
+  },
+  {
+   "brief": "a perforated aluminium screen for a parking garage showing the north shore mountains",
+   "expect": {
+    "mode": "perf",
+    "image": "ridge",
+    "material": "alum",
+    "shape": "round"
+   },
+   "why": "'perforated' plus 'garage' is the Ocular case, not the tile case"
+  },
+  {
+   "brief": "a backlit metal panel carrying a photograph of clouds, glowing at night",
+   "expect": {
+    "mode": "perf",
+    "image": "clouds",
+    "back": "backlit"
+   },
+   "why": "a tile panel cannot work at night; the reader must know that"
+  },
+  {
+   "brief": "a halftone image of a forest punched into corten steel with a red acrylic sub-wall behind it",
+   "expect": {
+    "mode": "perf",
+    "material": "corten",
+    "back": "colour"
+   },
+   "why": "'sub-wall' and 'acrylic' are the Ocular vocabulary"
+  },
+  {
+   "brief": "a fine perforated image in stainless, small crisp holes, square",
+   "expect": {
+    "mode": "perf",
+    "material": "stainless",
+    "shape": "square"
+   },
+   "why": "hole shape and a grain word"
+  },
+  {
+   "brief": "a slotted perforated soffit in copper carrying a mountain ridge",
+   "expect": {
+    "mode": "perf",
+    "material": "copper",
+    "shape": "slot",
+    "element": "pergola"
+   },
+   "why": "slot, soffit and copper together"
+  },
+  {
+   "brief": "a privacy screen for a balcony that still shows a leafy canopy image",
+   "expect": {
+    "mode": "perf"
+   },
+   "why": "'privacy screen' plus an image is the perforated case"
+  },
+  {
+   "brief": "a terracotta breeze block with a six-point star",
+   "expect": {
+    "mode": "cut",
+    "material": "terracotta",
+    "patternIn": [
+     "star6",
+     "nstar",
+     "hk_hex"
+    ]
+   },
+   "why": "material and motif, no picture"
+  },
+  {
+   "brief": "a 1.2 m square acrylic screen of circles fading toward the top, laser cut",
+   "expect": {
+    "mode": "cut",
+    "pattern": "circle",
+    "material": "acrylic",
+    "grad": "up",
+    "widthMax": 1400,
+    "heightMax": 1400
+   },
+   "why": "a stated size must survive; acrylic is a laser material"
+  },
+  {
+   "brief": "a chevron timber screen in teak for a room divider",
+   "expect": {
+    "mode": "cut",
+    "pattern": "chevron",
+    "material": "teak",
+    "element": "divider"
+   },
+   "why": "the plain case, which must not regress"
+  },
+  {
+   "brief": "A perforated aluminium screen for a seawall café, 3 m wide by 1.2 m high: ocean waves breaking on a shore low in the panel, white foam where they meet the sand, open sky above, backlit at dusk.",
+   "expect": {
+    "mode": "perf",
+    "image": "wave",
+    "material": "alum",
+    "back": "backlit",
+    "widthMin": 2900,
+    "heightMax": 1300
+   },
+   "why": "an original scene, not the gondola or the cloud bank: the stand-in must be the wave, dusk must read as backlit, the stated size must hold"
+  },
+  {
+   "brief": "Optical tiles in brushed stainless for a lobby wall, 2.4 m by 1.6 m, carrying a picture of a single open flower seen from above, pale petals against a dark ground, light falling from the left",
+   "expect": {
+    "mode": "tiles",
+    "image": "flower",
+    "material": "stainless",
+    "element": "facade"
+   },
+   "why": "'flower' is also a motif word, but 'a picture of' makes it a scene; the open-flower built-in stands in"
+  },
+  {
+   "brief": "A cut brass screen for a restaurant divider: tall reeds, denser toward the base, with a single heron standing among them near the left edge",
+   "expect": {
+    "mode": "cut",
+    "patternIn": [
+     "reeds"
+    ],
+    "material": "brass",
+    "element": "divider"
+   },
+   "why": "a scene with a creature in it, but the brief says cut screen and names a motif the catalogue has: reeds"
+  },
+  {
+   "brief": "A perforated zinc panel for a shop door reading “OPEN” in bold letters, lit from behind at night",
+   "expect": {
+    "mode": "perf",
+    "image": "text",
+    "material": "zinc",
+    "back": "backlit",
+    "element": "door"
+   },
+   "why": "lettering in quotes, zinc, and 'lit from behind' as backlit without the word"
+  },
+  {
+   "brief": "An optical tile panel in copper for a hotel lobby: the North Shore mountains at dawn, the ridge line two thirds of the way up, a pale sky above and dark forest below",
+   "expect": {
+    "mode": "tiles",
+    "image": "ridge",
+    "material": "copper"
+   },
+   "why": "mountains, sky and forest all appear; the ridge is the subject and must win over clouds and leaf"
+  },
+  {
+   "brief": "A lobby panel of tilted tiles showing a flock of starlings turning over a field at dusk",
+   "expect": {
+    "mode": "tiles"
+   },
+   "why": "a scene none of the built-ins depict: it must still become a tile panel, with the abstract field standing in and an unsure note, not the cloud bank"
+  },
+  {
+   "brief": "A herringbone screen for a cedar soffit above an entrance, 2.4 m by 0.9 m.",
+   "expect": {
+    "mode": "cut",
+    "pattern": "chevron",
+    "material": "cedar",
+    "element": "pergola",
+    "widthMin": 2300,
+    "heightMax": 1000
+   },
+   "why": "herringbone is the catalogue's chevron by another name; soffit is an overhead element, not a wall; two stated dimensions must both land"
+  },
+  {
+   "brief": "A tumbling-block lattice screen in white oak for a stair guard, 900 mm wide.",
+   "expect": {
+    "mode": "cut",
+    "pattern": "tumbling",
+    "material": "oak",
+    "element": "panel",
+    "widthMax": 1000
+   },
+   "why": "the word 'block' inside the motif name 'tumbling block' must not be misread as the breeze-block ELEMENT"
+  },
+  {
+   "brief": "A diamond-lattice screen in corten for a Chinatown shopfront, lozenge openings, 3 m wide, fairly open.",
+   "expect": {
+    "mode": "cut",
+    "pattern": "poly",
+    "material": "corten",
+    "element": "facade",
+    "cellMin": 200
+   },
+   "why": "diamond and lozenge both name the polygon lattice, not a new motif; 'open' must push the cell wide"
+  },
+  {
+   "brief": "A corten circle screen for a facade, 2.4 m wide, the openings fading toward the right, denser along the left.",
+   "expect": {
+    "mode": "cut",
+    "pattern": "circle",
+    "material": "corten",
+    "element": "facade",
+    "grad": "right"
+   },
+   "why": "a side named in words ('right') must set the gradient direction, not just top/bottom/centre/edge"
+  },
+  {
+   "brief": "A terraced concrete relief panel of pebble shapes stepping back from the face, cast forms.",
+   "expect": {
+    "mode": "cut",
+    "pattern": "pebble",
+    "material": "concrete",
+    "relief": "terrace"
+   },
+   "why": "'terraced' and 'stepping' must read as the terrace relief style, not emboss or deboss"
+  },
+  {
+   "brief": "An anodised black aluminium tile panel for a fountain plaza wall, carrying a picture of concentric ripples spreading from a dropped stone, tuned to overhead noon sun.",
+   "expect": {
+    "mode": "tiles",
+    "image": "rings",
+    "material": "alumdark",
+    "element": "facade"
+   },
+   "why": "'ripples' and 'concentric' must stand in as the rings built-in; 'anodised black aluminium' must beat the bare word aluminium"
+  },
+  {
+   "brief": "An optical tile panel in brushed stainless over a reception desk, the picture just a plain tone fading from dark to light, no particular scene, 1.5 m square.",
+   "expect": {
+    "mode": "tiles",
+    "image": "ramp",
+    "material": "stainless",
+    "widthMin": 1400,
+    "widthMax": 1600
+   },
+   "why": "a plain gradient picture, with none of the named subjects, must stand in as the ramp built-in rather than the cloud bank"
+  },
+  {
+   "brief": "A tile panel in copper above a smokehouse entrance, carrying a picture of salmon leaping up river rapids at dusk, 2 m tall.",
+   "expect": {
+    "mode": "tiles",
+    "image": "facets",
+    "material": "copper"
+   },
+   "why": "a scene with no built-in for it (no gondola, mountain, wave, leaf, cloud, ring or ramp word) must fall back to facets, never the cloud bank"
+  },
+  {
+   "brief": "A perforated panel in bronze for a cemetery memorial wall, a portrait worked in small holes, with a deep red acrylic sub-wall mounted behind it.",
+   "expect": {
+    "mode": "perf",
+    "image": "facets",
+    "material": "brass",
+    "back": "colour",
+    "element": "facade"
+   },
+   "why": "a portrait is not one of the built-in scenes, so it must fall back to facets, never the cloud bank; the acrylic sub-wall names the coloured backing, and bronze is read as the brass family"
+  },
+  {
+   "brief": "A hex-perforated acrylic panel for a garage screen on a laneway, carrying a photograph of a cedar canopy, lit from behind.",
+   "expect": {
+    "mode": "perf",
+    "shape": "hex",
+    "material": "acrylic",
+    "image": "ridge",
+    "back": "backlit"
+   },
+   "why": "'hex' names the hole shape here, not the honeycomb motif; with no leaf built-in a cedar canopy stands in with the forested coast range; 'lit from behind' must read as backlit without the word itself"
+  },
+  {
+   "brief": "An optical tile panel in corten spelling the word “RISE” above a gallery entrance, 1.8 m wide.",
+   "expect": {
+    "mode": "tiles",
+    "image": "text",
+    "material": "corten",
+    "widthMax": 2000
+   },
+   "why": "'the word' plus quoted letters must read as lettering even though the material is an unusual choice for tiles"
+  },
+  {
+   "brief": "A perforated zinc screen for a Steveston fish-processing building, waves crashing over rocks low in the frame, open sky above, no backing, 2.4 m wide.",
+   "expect": {
+    "mode": "perf",
+    "image": "wave",
+    "material": "zinc",
+    "back": "none",
+    "widthMin": 2300
+   },
+   "why": "another original wave scene, in daylight with no backing named, so back must read as none rather than defaulting to backlit or colour"
+  },
+  {
+   "brief": "a 4 ft by 8 ft corten screen of khatam stars for a Punjabi Market shopfront",
+   "expect": {
+    "mode": "cut",
+    "material": "corten",
+    "pattern": "hk_octsq",
+    "element": "facade",
+    "widthMin": 1217,
+    "widthMax": 1221,
+    "heightMin": 2436,
+    "heightMax": 2440
+   },
+   "why": "feet: 4 ft by 8 ft is 1219 by 2438 mm; the first figure has no unit of its own"
+  },
+  {
+   "brief": "A window screen 3'-6\" wide by 5'-0\" tall in cedar, a fern-leaf pattern.",
+   "expect": {
+    "mode": "cut",
+    "pattern": "fern",
+    "material": "cedar",
+    "element": "window",
+    "widthMin": 1065,
+    "widthMax": 1069,
+    "heightMin": 1522,
+    "heightMax": 1526
+   },
+   "why": "feet-and-inches notation with the inch mark"
+  },
+  {
+   "brief": "garage screen, 10 ft wide and 5 ft high, perforated aluminium, a photograph of clouds, backlit at night",
+   "expect": {
+    "mode": "perf",
+    "material": "alum",
+    "back": "backlit",
+    "widthMin": 3046,
+    "widthMax": 3050,
+    "heightMin": 1522,
+    "heightMax": 1526
+   },
+   "why": "feet in a perforated brief; 'wide' and 'high' label the two figures"
+  },
+  {
+   "brief": "a 2.4 m tall by 1.2 m wide brass door screen of eight-point stars",
+   "expect": {
+    "mode": "cut",
+    "material": "brass",
+    "element": "door",
+    "widthMin": 1198,
+    "widthMax": 1202,
+    "heightMin": 2398,
+    "heightMax": 2402
+   },
+   "why": "tall-by-wide: the label, not the order, says which figure is the height"
+  },
+  {
+   "brief": "Studio brief:\nPanel for the Punjabi Market gateway.\nMaterial: 3 mm brass.\nSize 900 by 2100 mm.\nPattern: eight-point stars, open, thin bars.\nOpenings closing toward the top.",
+   "expect": {
+    "mode": "cut",
+    "material": "brass",
+    "pattern": "hk_octsq",
+    "widthMin": 900,
+    "widthMax": 900,
+    "heightMin": 2100,
+    "heightMax": 2100,
+    "thickMin": 3,
+    "thickMax": 3,
+    "barMax": 10,
+    "grad": "up"
+   },
+   "why": "five lines; 'A by B mm' gives the unit once; 3 mm is a thickness, not a size"
+  },
+  {
+   "brief": "a khatam star screen 1200 x 2400 mm in sandstone",
+   "expect": {
+    "mode": "cut",
+    "pattern": "hk_octsq",
+    "material": "sandstone",
+    "widthMin": 1200,
+    "widthMax": 1200,
+    "heightMin": 2400,
+    "heightMax": 2400
+   },
+   "why": "'1200' contains the characters 12; it must not make the stars twelve-point"
+  },
+  {
+   "brief": "a 2.4 x 1.2 m perforated panel carrying clouds, backlit",
+   "expect": {
+    "mode": "perf",
+    "back": "backlit",
+    "widthMin": 2400,
+    "widthMax": 2400,
+    "heightMin": 1200,
+    "heightMax": 1200
+   },
+   "why": "metres stated once after two figures"
+  },
+  {
+   "brief": "a 12 mm thick brass screen of eight-point stars",
+   "expect": {
+    "mode": "cut",
+    "material": "brass",
+    "thickMin": 12,
+    "thickMax": 12,
+    "barMax": 14
+   },
+   "why": "'thick' names the sheet, not the bars"
+  },
+  {
+   "brief": "1/4 inch corten steel screen of lotus flowers for a memorial garden gate",
+   "expect": {
+    "mode": "cut",
+    "material": "corten",
+    "patternIn": [
+     "lotus"
+    ],
+    "thickMin": 6,
+    "thickMax": 6.5
+   },
+   "why": "a fractional inch thickness"
+  },
+  {
+   "brief": "a 25 mm thick oak louvred soffit over the entrance",
+   "expect": {
+    "mode": "cut",
+    "pattern": "slats",
+    "material": "oak",
+    "element": "pergola",
+    "thickMin": 25,
+    "thickMax": 25
+   },
+   "why": "thickness beside a louvre and a soffit"
+  },
+  {
+   "brief": "a bronze anodised aluminium screen of honeycomb cells",
+   "expect": {
+    "mode": "cut",
+    "pattern": "honey",
+    "material": "alumdark"
+   },
+   "why": "'bronze' is a finish here; the metal is aluminium"
+  },
+  {
+   "brief": "a corten jali of stars, 150 mm cells and 10 mm bars",
+   "expect": {
+    "mode": "cut",
+    "material": "corten",
+    "cellMin": 150,
+    "cellMax": 150,
+    "barMin": 10,
+    "barMax": 10
+   },
+   "why": "stated cell and bar are figures the brief gave; they go in unchanged"
+  },
+  {
+   "brief": "a perforated image of clouds in stainless, holes up to 8 mm on a 12 mm pitch",
+   "expect": {
+    "mode": "perf",
+    "material": "stainless",
+    "pitch": 12,
+    "maxD": 8
+   },
+   "why": "stated hole size and pitch"
+  },
+  {
+   "brief": "a triptych of three panels, each 600 by 1800 mm, fern pattern in teak",
+   "expect": {
+    "mode": "cut",
+    "pattern": "fern",
+    "material": "teak",
+    "arr": "triptych",
+    "widthMin": 600,
+    "widthMax": 600,
+    "heightMin": 1800,
+    "heightMax": 1800
+   },
+   "why": "three panels were asked for; the panel size is the size of one"
+  },
+  {
+   "brief": "a facade of six panels, 3 across and 2 high, each 1.2 m square, brass stars",
+   "expect": {
+    "mode": "cut",
+    "material": "brass",
+    "arr": "grid",
+    "cols": 3,
+    "rows": 2,
+    "widthMin": 1200,
+    "widthMax": 1200,
+    "heightMin": 1200,
+    "heightMax": 1200
+   },
+   "why": "a stated grid of panels"
+  },
+  {
+   "brief": "two panels side by side for a pair of garage doors, each 2.4 m wide by 2.1 m high, perforated image of mountains, backlit",
+   "expect": {
+    "mode": "perf",
+    "back": "backlit",
+    "arr": "grid",
+    "cols": 2,
+    "rows": 1,
+    "widthMin": 2400,
+    "widthMax": 2400,
+    "heightMin": 2100,
+    "heightMax": 2100
+   },
+   "why": "two panels, perforated"
+  },
+  {
+   "brief": "a lotus screen in brass, no wait, make it blackened steel",
+   "expect": {
+    "mode": "cut",
+    "material": "black",
+    "patternIn": [
+     "lotus"
+    ]
+   },
+   "why": "a correction inside the brief: the later material is the one meant"
+  },
+  {
+   "brief": "an optical tile panel, actually make it perforated, of the north shore mountains",
+   "expect": {
+    "mode": "perf"
+   },
+   "why": "a correction inside the brief about the kind of panel"
+  },
+  {
+   "brief": "a screen of eight-point stars, not lotus flowers, for a courtyard window",
+   "expect": {
+    "mode": "cut",
+    "pattern": "hk_octsq",
+    "element": "window"
+   },
+   "why": "a negated motif must not be chosen"
+  },
+  {
+   "brief": "a circle screen that gets more open toward the top, in 3 mm aluminium",
+   "expect": {
+    "mode": "cut",
+    "pattern": "circle",
+    "grad": "down",
+    "thickMin": 3,
+    "thickMax": 3
+   },
+   "why": "'more open toward the top' means the openings close toward the base"
+  },
+  {
+   "brief": "a waterjet-cut stainless screen of circles, 2 m wide",
+   "expect": {
+    "mode": "cut",
+    "pattern": "circle",
+    "material": "stainless"
+   },
+   "why": "'waterjet' is a process, not water, not a picture"
+  },
+  {
+   "brief": "a perforated canopy over a bus stop, a pattern of circles in 3 mm aluminium",
+   "expect": {
+    "mode": "cut",
+    "pattern": "circle",
+    "element": "pergola"
+   },
+   "why": "a canopy is a structure; with no picture named this is a pattern"
+  },
+  {
+   "brief": "a brass jali of eight-point stars that casts long shadows across the floor",
+   "expect": {
+    "mode": "cut",
+    "pattern": "hk_octsq",
+    "material": "brass",
+    "relief": "through"
+   },
+   "why": "'casts' shadows is not casting"
+  },
+  {
+   "brief": "a corten star screen beside the entrance steps",
+   "expect": {
+    "mode": "cut",
+    "material": "corten",
+    "relief": "through"
+   },
+   "why": "steps are where it stands, not a stepped relief"
+  },
+  {
+   "brief": "a brass jali of stars for a restaurant terrace",
+   "expect": {
+    "mode": "cut",
+    "material": "brass",
+    "relief": "through"
+   },
+   "why": "a terrace is a place, not a terraced relief"
+  },
+  {
+   "brief": "a khatam star screen on the blind side wall of a shop",
+   "expect": {
+    "mode": "cut",
+    "pattern": "hk_octsq",
+    "element": "facade"
+   },
+   "why": "a blind wall is a wall without windows, not louvre blinds"
+  },
+  {
+   "brief": "an eight-point star screen for a west window to cut the afternoon sun",
+   "expect": {
+    "mode": "cut",
+    "pattern": "hk_octsq",
+    "element": "window"
+   },
+   "why": "'sun' here is the weather the screen answers, not a sunburst motif"
+  },
+  {
+   "brief": "an eight-point star ringed by small teardrops on a hexagonal grid, in 3 mm aluminium",
+   "expect": {
+    "mode": "cut",
+    "pattern": "custom",
+    "material": "alum",
+    "thickMin": 3,
+    "thickMax": 3
+   },
+   "why": "a composed motif the catalogue lacks; 'hexagonal' is the grid, not a hex star net"
+  },
+  {
+   "brief": "a cut screen in cedar with a lotus-like six-petal flower, openings closing toward the base, 2.6 m tall",
+   "expect": {
+    "mode": "cut",
+    "material": "cedar",
+    "patternIn": [
+     "lotus",
+     "rosette"
+    ],
+    "grad": "down",
+    "heightMin": 2600,
+    "heightMax": 2600,
+    "cellMin": 120,
+    "cellMax": 160
+   },
+   "why": "'openings' must not read as 'open' (a coarse cell); 2.6 m is not a petal count"
+  },
+  {
+   "brief": "a field of tilted mirror discs in aluminium that shimmers as the sun moves, 2 m wide",
+   "expect": {
+    "mode": "tiles",
+    "widthMin": 2000,
+    "widthMax": 2000
+   },
+   "why": "optical tiles described by what they are, with no picture named"
+  },
+  {
+   "brief": "an optical tile wall in aluminium for a lobby that looks different at noon and at dusk",
+   "expect": {
+    "mode": "tiles"
+   },
+   "why": "'optical tile' names the mode on its own"
+  },
+  {
+   "brief": "a perforated image of a heron in corten with a turquoise wall behind it",
+   "expect": {
+    "mode": "perf",
+    "material": "corten",
+    "back": "colour"
+   },
+   "why": "any named coloured wall behind the sheet is a coloured sub-wall"
+  },
+  {
+   "brief": "a memorial panel in bronze carrying a portrait of my grandmother, perforated, with a deep green wall behind",
+   "expect": {
+    "mode": "perf",
+    "material": "brass",
+    "back": "colour"
+   },
+   "why": "a portrait cut as holes, backed by a colour"
+  },
+  {
+   "brief": "perforated aluminium with diamond-shaped holes, a picture of clouds",
+   "expect": {
+    "mode": "perf",
+    "shape": "diamond"
+   },
+   "why": "hole shape named in words"
+  },
+  {
+   "brief": "a perforated screen spelling KINGSWAY, backlit, for a garage",
+   "expect": {
+    "mode": "perf",
+    "image": "text",
+    "back": "backlit",
+    "words": "KINGSWAY"
+   },
+   "why": "lettering named with 'spelling' and no quote marks"
+  },
+  {
+   "brief": "a perferated alumnium panel of clouds, backlt at night",
+   "expect": {
+    "mode": "perf",
+    "material": "alum",
+    "back": "backlit"
+   },
+   "why": "three typos: perforated, aluminium, backlit"
+  },
+  {
+   "brief": "a stanless steel jalli with eigth point khatam starrs",
+   "expect": {
+    "mode": "cut",
+    "material": "stainless",
+    "pattern": "hk_octsq"
+   },
+   "why": "typos in material and motif"
+  },
+  {
+   "brief": "stars",
+   "expect": {
+    "mode": "cut",
+    "pattern": "hk_octsq"
+   },
+   "why": "a one-word brief"
+  },
+  {
+   "brief": "backlit mountains",
+   "expect": {
+    "mode": "perf",
+    "back": "backlit"
+   },
+   "why": "two words: a picture and what is behind it"
+  }
+ ]
+}

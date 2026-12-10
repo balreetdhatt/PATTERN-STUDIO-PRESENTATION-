@@ -1,0 +1,279 @@
+{
+  "id": "confluence-park",
+  "version": "1.0",
+  "name": "Confluence Park: catenary petals on a Cairo pentagon tiling, three moulds for twenty-two petals",
+  "summary": "Eleven structurally independent arches, each of two half-arches or petals that shade and direct rainwater to drains at each column base. The plan is a bilaterally symmetric Cairo pentagon (four unit sides and a base of sqrt3 minus 1, 120 degrees at the apex and base corners, 90 at the shoulders); offsets G1 and G2 and the perpendicular bisectors give a central valley per petal; sectional profiles with tangency to the neighbours make a-, b- and c-petals, so only three modular forms cast the twenty-two petals. The pattern tiles the plane infinitely.",
+  "project": {
+    "title": "Confluence Park Pavilion",
+    "designers": [
+      "Lake|Flato Architects",
+      "Matsys"
+    ],
+    "built": "2018",
+    "place": "San Antonio, Texas, United States",
+    "status": "built"
+  },
+  "taxonomy": "emergent-surfaces",
+  "host": {
+    "surface": "ground-plane",
+    "extent": {},
+    "panelisation": "guide-curve-cells",
+    "panels": "a Cairo pentagon tiling (T) with angle A, inner radius R1 and offsets G1, G2; perimeter curve P selects the arches built"
+  },
+  "unit": {
+    "kind": "membrane-panel",
+    "generator": "cairo pattern in Pattern Studio for the plan; catenaryPetals() for the surfaces (planned)",
+    "dims": {
+      "R1": "7 m",
+      "R2": "1 m",
+      "H1": "8.5 m",
+      "H2": "7.6 m",
+      "G1": "0.25 m",
+      "G2": "0.50 m"
+    },
+    "material": "concrete petals cast in three reusable moulds",
+    "finite_set": 3
+  },
+  "parameters": [
+    {
+      "key": "T",
+      "label": "Tiling",
+      "type": "enum",
+      "options": [
+        "Cairo Pentagon",
+        "Squares and Triangles",
+        "Hexagon"
+      ],
+      "default": "Cairo Pentagon"
+    },
+    {
+      "key": "A",
+      "label": "Angle",
+      "type": "angle",
+      "unit": "deg",
+      "default": 60
+    },
+    {
+      "key": "R1",
+      "label": "Outer radius",
+      "type": "length",
+      "unit": "m",
+      "default": 7
+    },
+    {
+      "key": "R2",
+      "label": "Inner radius",
+      "type": "length",
+      "unit": "m",
+      "default": 1
+    },
+    {
+      "key": "H1",
+      "label": "Height 1",
+      "type": "length",
+      "unit": "m",
+      "default": 8.5
+    },
+    {
+      "key": "H2",
+      "label": "Height 2",
+      "type": "length",
+      "unit": "m",
+      "default": 7.6
+    },
+    {
+      "key": "G1",
+      "label": "Offset 1",
+      "type": "length",
+      "unit": "m",
+      "default": 0.25
+    },
+    {
+      "key": "G2",
+      "label": "Offset 2",
+      "type": "length",
+      "unit": "m",
+      "default": 0.5
+    },
+    {
+      "key": "P",
+      "label": "Perimeter",
+      "type": "enum",
+      "options": [
+        "Perimeter A",
+        "Perimeter B"
+      ],
+      "default": "Perimeter A"
+    },
+    {
+      "key": "C1",
+      "label": "Profile ratio C1",
+      "type": "percent",
+      "default": 33
+    },
+    {
+      "key": "C2",
+      "label": "Profile ratio C2",
+      "type": "percent",
+      "default": 17.3
+    }
+  ],
+  "fields": [
+    {
+      "key": "tiling",
+      "kind": "constant",
+      "note": "the Cairo tiling itself: a-, b- and c-petals in a fixed adjacency"
+    },
+    {
+      "key": "perimeter",
+      "kind": "attractor-curve",
+      "note": "which cells of the infinite tiling are built"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "tiling",
+      "parameter": "T",
+      "remap": "quantise",
+      "note": "three petal types from the tiling’s three cell positions"
+    },
+    {
+      "field": "perimeter",
+      "parameter": "P",
+      "remap": "threshold"
+    }
+  ],
+  "fabrication": {
+    "method": "precast-mould",
+    "constraints": [
+      {
+        "rule": "three moulds only: a (and its mirror b) and c",
+        "value": 3,
+        "unit": "moulds",
+        "enforced": false
+      },
+      {
+        "rule": "sectional profiles tangent to the neighbouring petals",
+        "enforced": false
+      },
+      {
+        "rule": "the arches are not true catenaries (dashed line in the section is the catenary)",
+        "enforced": false
+      },
+      {
+        "rule": "a drain at the base of every column",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "schedule-by-type",
+      "cut-file-svg",
+      "cut-file-dxf"
+    ]
+  },
+  "process": [
+    "From a central point, create two lines with radii R1. Separate the two lines by angle A. In this example, A equals 60 degrees and it forms an equilateral triangle.",
+    "Continue to add three more points with the angles and length ratios above to make what is known as a bilaterally symmetric Cairo pentagon.",
+    "Offset the pentagon by the distance G1 and radiating central lines by both G1 and G2. Create a circle at the center with radius R2. Find their intersections.",
+    "From the center point, draw the perpendicular bisector of each triangle. This will be the central valley of each petal.",
+    "This makes a total of five petals made up of two a petals, two b petals (the mirror of the a petal), and one c petal. Construct the sectional profiles of each petal such that there is tangency continuity to the surrounding petals. C1 is a percentage of H1 or H2 while C2 is a percentage of the distance from the perpendicular bisector of each triangle and the outer points.",
+    "This should produce a total of five curves: three longitudinal profiles (u1, u2, u3) and two transverse profiles (v1 and v2).",
+    "Create a networked surface between these U and V curves to produce each petal. Manipulate C1/C2 and H1/H2 to adjust the curvature.",
+    "To make the final arches, each c petal is paired with another c petal and each a petal is paired with a b petal. This pattern can tile a plane infinitely, so determine the specific number of arches needed. For Confluence Park, only one center point is completely surrounded by five petals."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "Cairo pentagons, A 60, perimeter A"
+    },
+    {
+      "name": "Cairo dual tiles",
+      "changes": {
+        "T": "Squares and Triangles"
+      },
+      "effect": "the snub-square dual"
+    },
+    {
+      "name": "Border difference",
+      "changes": {
+        "P": "Perimeter B"
+      },
+      "effect": "a different set of arches built"
+    },
+    {
+      "name": "Wider Cairo tile",
+      "changes": {
+        "A": 120
+      },
+      "effect": "flatter pentagons"
+    },
+    {
+      "name": "Tall arches",
+      "changes": {
+        "H1": 10,
+        "H2": 6
+      },
+      "effect": "steeper petals"
+    },
+    {
+      "name": "Regular hexagon",
+      "changes": {
+        "T": "Hexagon"
+      },
+      "effect": "six petals per column"
+    },
+    {
+      "name": "Large inner radius",
+      "changes": {
+        "R2": 3.5,
+        "H2": 6.8,
+        "H1": 7.5
+      },
+      "effect": "wide column heads"
+    },
+    {
+      "name": "Irregular hexagon",
+      "changes": {
+        "T": "Hexagon"
+      },
+      "effect": "an irregular hex plan"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "cut",
+    "existing": [
+      "PATTERNS.cairo: the bilaterally symmetric Cairo pentagon tiling as a cut pattern (one cut per shared edge; all copies direct)"
+    ],
+    "missing": [
+      "the a/b/c petal typing and schedule",
+      "catenary petal surfaces (Rhino)"
+    ],
+    "notes": "The first finite-set paver tiling in the tool: the seed for the Keio paver mode (five paver types in a group)."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 288-289 (Generative Logic: Catenary Curves and Surfaces; Generative Process and Matrix: Confluence Park)",
+    "read_from": [],
+    "printed_values": [
+      "T",
+      "A",
+      "R1",
+      "R2",
+      "H1",
+      "H2",
+      "G1",
+      "G2",
+      "P",
+      "C1",
+      "C2"
+    ],
+    "inferred": [
+      "designers and date",
+      "material"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

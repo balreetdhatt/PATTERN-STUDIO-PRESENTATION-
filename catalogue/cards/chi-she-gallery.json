@@ -1,0 +1,221 @@
+{
+  "id": "chi-she-gallery",
+  "version": "1.0",
+  "name": "Chi She Gallery: on-site robotic wall of salvaged bricks",
+  "summary": "An undulating brick facade laid on site by a KUKA arm from grey-green salvaged bricks. The subtle differences of each found brick were registered and used as local data for its selection and placement in the global form; the pattern is further articulated across the surface into a pixelated field of light and shadow from ground to sky.",
+  "project": {
+    "title": "Chi She Gallery",
+    "designers": [
+      "Archi-Union Architects"
+    ],
+    "built": "2016",
+    "place": "West Bund, Shanghai, China",
+    "status": "built"
+  },
+  "taxonomy": "stacked-aggregates",
+  "host": {
+    "surface": "single-curved-loft",
+    "extent": {
+      "note": "existing gabled facade retained; the new wall bulges outward at the entry and returns to the plane either side"
+    },
+    "panelisation": "staggered-courses",
+    "panels": "built in segments the robot can reach from one station; the robot moves to the next component between segments (figure 1.11b)"
+  },
+  "unit": {
+    "kind": "brick",
+    "generator": "brickCourses() on a lofted host, with a per-unit selection from a scanned stock",
+    "dims": {
+      "bL": 240,
+      "bW": 115,
+      "bH": 53,
+      "note": "Chinese standard brick; printed nowhere on the page"
+    },
+    "material": "salvaged grey-green bricks, each one measured"
+  },
+  "parameters": [
+    {
+      "key": "theta",
+      "label": "Rotation of each brick about its vertical axis",
+      "type": "angle",
+      "unit": "deg",
+      "default": 0,
+      "min": -30,
+      "max": 30
+    },
+    {
+      "key": "bulge",
+      "label": "Amplitude of the facade undulation",
+      "type": "length",
+      "unit": "mm",
+      "default": 600,
+      "min": 0,
+      "max": 1500
+    },
+    {
+      "key": "gap",
+      "label": "Open joint",
+      "type": "length",
+      "unit": "mm",
+      "default": 20,
+      "min": 0,
+      "max": 60
+    },
+    {
+      "key": "brickId",
+      "label": "Which scanned brick goes here",
+      "type": "count",
+      "note": "selected from the registered stock by fit"
+    }
+  ],
+  "fields": [
+    {
+      "key": "form",
+      "kind": "attractor-curve",
+      "params": {
+        "curve": "the entry door; the wall swells toward it"
+      }
+    },
+    {
+      "key": "lightField",
+      "kind": "linear-gradient",
+      "params": {
+        "direction": "ground to sky"
+      },
+      "note": "the brick pattern grows more open with height"
+    },
+    {
+      "key": "foundUnits",
+      "kind": "found-unit-data",
+      "params": {
+        "per_brick": [
+          "length",
+          "width",
+          "height",
+          "edge condition"
+        ]
+      },
+      "note": "the salvaged brick is more geometrically complex than a new one and carries more information to be processed"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "form",
+      "parameter": "bulge",
+      "remap": "curve"
+    },
+    {
+      "field": "lightField",
+      "parameter": "theta",
+      "domain": [
+        0,
+        30
+      ],
+      "remap": "linear"
+    },
+    {
+      "field": "foundUnits",
+      "parameter": "brickId",
+      "remap": "solve",
+      "note": "robotic selection: the brick whose measured form best fits the target position"
+    }
+  ],
+  "fabrication": {
+    "method": "robot-arm-on-site",
+    "constraints": [
+      {
+        "rule": "robot cycle: zero positioning, bricklaying, end-effector rotation (90 degrees), back to moving position, move to next component",
+        "key": "cycle",
+        "why": "the printed sequence in figure 1.11b",
+        "enforced": false,
+        "value": 90,
+        "unit": "deg"
+      },
+      {
+        "rule": "reach: one segment per robot station",
+        "key": "reach",
+        "enforced": false
+      },
+      {
+        "rule": "existing walls retained and shored; new wall bears on them",
+        "key": "bearing",
+        "enforced": false
+      },
+      {
+        "rule": "found-unit tolerance absorbed in the joint",
+        "key": "tolerance",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "placement-list-csv",
+      "course-layout",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Retain, shore and reinforce the existing exterior walls.",
+    "Scan and register every salvaged brick: its form and edges become local data.",
+    "Model the new undulating facade as a loft that swells toward the entry.",
+    "Section the loft into courses and divide them by brick length.",
+    "Assign each position a rotation from the ground-to-sky field and a brick from the stock by fit.",
+    "Run the robot on site: zero positioning, bricklaying, end-effector rotation, back to moving position, move to the next component.",
+    "Replace the roof with a lightweight tensioned timber structure, one section lifted for light."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "one bulge at the entry, pattern opening with height"
+    },
+    {
+      "name": "Flat facade",
+      "changes": {
+        "bulge": 0
+      },
+      "effect": "the texture field alone on the existing plane"
+    },
+    {
+      "name": "Uniform rotation",
+      "changes": {
+        "theta": 15
+      },
+      "effect": "even screen, no gradient"
+    },
+    {
+      "name": "New bricks",
+      "changes": {},
+      "effect": "found-unit field dropped: the same wall from a uniform stock, less information in the surface"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "brick",
+    "existing": [
+      "brickGenerate",
+      "Field: attractor points + gradient",
+      "a half-wave ruled host for the bulge (Panel size & arrangement, Host surface)"
+    ],
+    "missing": [
+      "attractor-curve field",
+      "found-unit stock"
+    ],
+    "notes": "Pairs with Gantenbein: same generator, but the field is a gradient plus an attractor rather than a picture, and the unit is not identical."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 22 (essay) and 39 (project), figures 1.11a-1.11d",
+    "read_from": [
+      "flux/7.jpg",
+      "flux/11.jpg",
+      "flux/12.jpg"
+    ],
+    "printed_values": [],
+    "inferred": [
+      "brick dimensions",
+      "rotation and bulge ranges",
+      "joint"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

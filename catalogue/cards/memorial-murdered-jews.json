@@ -1,0 +1,331 @@
+{
+  "id": "memorial-murdered-jews",
+  "version": "1.0",
+  "name": "Memorial to the Murdered Jews of Europe: a field of stelae driven by attractors",
+  "summary": "Concrete stelae on a grid whose density, height and tilt are modulated by fields and attractors. Nodes are randomly removed so density rises from the site edge to an interior threshold distance; height rises and begins to undulate as the distance from the site edge increases; each stela is randomly tilted about its X and/or Y axes.",
+  "project": {
+    "title": "Memorial to the Murdered Jews of Europe",
+    "designers": [
+      "Peter Eisenman",
+      "Buro Happold"
+    ],
+    "built": "2003-2005",
+    "place": "Berlin, Germany",
+    "status": "built"
+  },
+  "taxonomy": "pixelated-fields",
+  "host": {
+    "surface": "site-polygon",
+    "extent": {
+      "site": "the printed site boundary with topography contours"
+    },
+    "panelisation": "uv-grid",
+    "panels": "a grid of block length bX, width bY, aisles aX, aY, turned by the grid angle theta, overlaid on the site boundary"
+  },
+  "unit": {
+    "kind": "stela",
+    "generator": "stelaField(): grid -> cull by diffuse gradient -> height by distance to attractor -> tilt noise",
+    "dims": {
+      "bX": 2380,
+      "bY": 950,
+      "hMin": 200,
+      "hMax": 4700
+    },
+    "material": "precast concrete"
+  },
+  "parameters": [
+    {
+      "key": "bX",
+      "label": "Block length",
+      "type": "length",
+      "unit": "mm",
+      "default": 2380
+    },
+    {
+      "key": "bY",
+      "label": "Block width",
+      "type": "length",
+      "unit": "mm",
+      "default": 950
+    },
+    {
+      "key": "hMin",
+      "label": "Minimum height above site",
+      "type": "length",
+      "unit": "mm",
+      "default": 200
+    },
+    {
+      "key": "hMax",
+      "label": "Maximum height",
+      "type": "length",
+      "unit": "mm",
+      "default": 4700
+    },
+    {
+      "key": "aX",
+      "label": "Aisle width X",
+      "type": "length",
+      "unit": "mm",
+      "default": 950
+    },
+    {
+      "key": "aY",
+      "label": "Aisle width Y",
+      "type": "length",
+      "unit": "mm",
+      "default": 950
+    },
+    {
+      "key": "theta",
+      "label": "Grid angle",
+      "type": "angle",
+      "unit": "deg",
+      "default": 0,
+      "min": 0,
+      "max": 90
+    },
+    {
+      "key": "g",
+      "label": "Diffuse gradient (threshold distance)",
+      "type": "length",
+      "unit": "m",
+      "default": 30,
+      "min": 0,
+      "max": 200
+    },
+    {
+      "key": "attractor",
+      "label": "Attractor",
+      "type": "enum",
+      "options": [
+        "Site Border",
+        "Multiple Nodes",
+        "Curve",
+        "Image Map"
+      ],
+      "default": "Site Border"
+    },
+    {
+      "key": "n",
+      "label": "Height noise domain",
+      "type": "length",
+      "unit": "mm",
+      "default": 300
+    },
+    {
+      "key": "tX",
+      "label": "Tilt about X",
+      "type": "angle",
+      "unit": "deg",
+      "default": 5
+    },
+    {
+      "key": "tY",
+      "label": "Tilt about Y",
+      "type": "angle",
+      "unit": "deg",
+      "default": 5
+    }
+  ],
+  "fields": [
+    {
+      "key": "siteBorder",
+      "kind": "site-border",
+      "note": "distance d from each block to the site border, the control attractor"
+    },
+    {
+      "key": "nodes",
+      "kind": "attractor-points",
+      "note": "Multi Attractor variant"
+    },
+    {
+      "key": "curve",
+      "kind": "attractor-curve",
+      "note": "Curve Attractor variant"
+    },
+    {
+      "key": "image",
+      "kind": "image",
+      "note": "Image Attractor variant, a greyscale cloud"
+    },
+    {
+      "key": "noise",
+      "kind": "noise",
+      "params": {
+        "domain": "n"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "field": "siteBorder",
+      "parameter": "hMax",
+      "domain": [
+        "hMin",
+        "hMax"
+      ],
+      "remap": "linear",
+      "note": "block height bZ relative to distance d to the attractor"
+    },
+    {
+      "field": "siteBorder",
+      "parameter": "g",
+      "remap": "threshold",
+      "note": "density: nodes culled within the diffuse gradient g"
+    },
+    {
+      "field": "noise",
+      "parameter": "tX",
+      "domain": [
+        0,
+        "tX"
+      ],
+      "remap": "linear",
+      "note": "random tilt about X and Y within tX, tY"
+    },
+    {
+      "field": "noise",
+      "parameter": "n",
+      "remap": "linear",
+      "note": "height noise within domain n"
+    }
+  ],
+  "fabrication": {
+    "method": "precast-mould",
+    "constraints": [
+      {
+        "rule": "blocks share one plan (bX by bY); height and tilt are the only variables",
+        "why": "one mould family",
+        "enforced": false
+      },
+      {
+        "rule": "tilt bounded by tX, tY so blocks stand",
+        "value": 5,
+        "unit": "deg",
+        "enforced": false
+      },
+      {
+        "rule": "aisle width fixed so the field is walkable",
+        "value": 950,
+        "unit": "mm",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "placement-list-csv",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Define site boundary and topography.",
+    "Overlay grid defined by block length (bX), width (bY), aisle width (aX, aY) and grid angle (theta).",
+    "Define threshold for diffuse gradient.",
+    "Apply diffuse gradient.",
+    "Define block heights (bZ) above site borders as a domain (hMin, hMax) relative to distance (d) to attractor geometry.",
+    "Define domain of height noise (n).",
+    "Define domain of tilt along X (tX) and Y (tY) axes.",
+    "Apply block parameters to grid."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "2380 x 950 blocks, 200 to 4700 mm, 30 m gradient, site border attractor"
+    },
+    {
+      "name": "Site conditions",
+      "changes": {
+        "theta": 45
+      },
+      "effect": "the grid turned 45 degrees to a different site polygon"
+    },
+    {
+      "name": "Diffuse gradient",
+      "changes": {
+        "g": 120
+      },
+      "effect": "density thins over a wider band"
+    },
+    {
+      "name": "Block dimensions",
+      "changes": {
+        "bX": 4760,
+        "bY": 475,
+        "hMax": 40
+      },
+      "effect": "long thin blocks; printed hMax = 40 (as printed, probably a misprint for a low height in mm)"
+    },
+    {
+      "name": "Tilt / noise",
+      "changes": {
+        "n": 3000,
+        "tX": 20,
+        "tY": 20
+      },
+      "effect": "heights jump and blocks lean"
+    },
+    {
+      "name": "Multi attractor",
+      "changes": {
+        "attractor": "Multiple Nodes"
+      },
+      "effect": "height rises toward several points"
+    },
+    {
+      "name": "Curve attractor",
+      "changes": {
+        "hMax": 7620,
+        "attractor": "Curve"
+      },
+      "effect": "a ridge of tall blocks along a curve"
+    },
+    {
+      "name": "Image attractor",
+      "changes": {
+        "attractor": "Image Map"
+      },
+      "effect": "height from a greyscale image"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "paver",
+    "existing": [
+      "Pavers, Stack bond: stelae and aisles in a grid, heights in eight steps by the field, more left out toward the edge (the cull), on the ground in 3D",
+      "the four attractor kinds (points, curve, image, site border) in the Field picker",
+      "each stela tilted at random up to tX, tY about its base, in 3D and in the placement list"
+    ],
+    "missing": [
+      "the site polygon (a square stands in)",
+      "aisles of different widths across and along"
+    ],
+    "notes": "The page that names the four attractor kinds the tool now has. A ground field, not a facade; kept for the fields."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 120-121 (Generative Logic: Fields and Attractors; Generative Process and Matrix: Memorial to the Murdered Jews of Europe)",
+    "read_from": [],
+    "printed_values": [
+      "bX",
+      "bY",
+      "hMin",
+      "hMax",
+      "aX",
+      "aY",
+      "theta",
+      "g",
+      "attractor",
+      "n",
+      "tX",
+      "tY"
+    ],
+    "inferred": [
+      "designers and dates not on the page",
+      "material",
+      "photographs sent in chat on 30 Oct, not yet filed in sources/"
+    ],
+    "confidence": "mostly-printed",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

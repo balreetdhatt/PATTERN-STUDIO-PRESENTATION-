@@ -1,0 +1,204 @@
+{
+  "id": "aqua-tower",
+  "version": "1.0",
+  "name": "Aqua Tower: a slab edge per floor whose depth is the picture",
+  "summary": "An 82-storey, 876-foot tower whose balcony slab edges extend beyond a rectilinear glass curtain wall by a different amount on every floor. Read in series up the facade the slabs make a wave-like topography: a pixel field plus contour lines plus pools plus floor lines (figure 5.10c). The depth at each point is the cumulative result of views, shading, neighbours and use.",
+  "project": {
+    "title": "Aqua Tower",
+    "designers": [
+      "Studio Gang"
+    ],
+    "built": "2010",
+    "place": "Chicago, United States",
+    "status": "built"
+  },
+  "taxonomy": "serial-iterations",
+  "host": {
+    "surface": "plane",
+    "extent": {
+      "storeys": 82,
+      "height": "876 ft"
+    },
+    "panelisation": "courses",
+    "panels": "one horizontal rib per floor; the series runs the whole facade"
+  },
+  "unit": {
+    "kind": "slab-edge",
+    "generator": "serialGenerate() horizontal, op contour: one rib per floor, depth from the picture or the floor-values field",
+    "dims": {
+      "pitch": "floor height",
+      "dMax": "balcony projection"
+    },
+    "material": "cast concrete slab, formwork per floor"
+  },
+  "parameters": [
+    {
+      "key": "pitch",
+      "label": "Rib pitch (floor height)",
+      "type": "length",
+      "unit": "mm",
+      "default": 3000
+    },
+    {
+      "key": "t",
+      "label": "Slab thickness",
+      "type": "length",
+      "unit": "mm",
+      "default": 230
+    },
+    {
+      "key": "dMin",
+      "label": "Smallest projection",
+      "type": "length",
+      "unit": "mm",
+      "default": 0
+    },
+    {
+      "key": "dMax",
+      "label": "Largest projection",
+      "type": "length",
+      "unit": "mm",
+      "default": 3700,
+      "note": "about 12 ft at the widest balcony; inferred"
+    },
+    {
+      "key": "op",
+      "label": "Operation",
+      "type": "enum",
+      "options": [
+        "contour"
+      ],
+      "default": "contour"
+    }
+  ],
+  "fields": [
+    {
+      "key": "picture",
+      "kind": "image",
+      "note": "the pixel field of figure 5.10c"
+    },
+    {
+      "key": "view",
+      "kind": "view",
+      "note": "sight lines around corners and through gaps between neighbours"
+    },
+    {
+      "key": "sun",
+      "kind": "sun",
+      "note": "shading"
+    },
+    {
+      "key": "floors",
+      "kind": "floor-values",
+      "note": "a value per floor"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "picture",
+      "parameter": "dMax",
+      "domain": [
+        "dMin",
+        "dMax"
+      ],
+      "remap": "linear",
+      "note": "depth at every station along the rib"
+    },
+    {
+      "field": "floors",
+      "parameter": "dMax",
+      "domain": [
+        "dMin",
+        "dMax"
+      ],
+      "remap": "linear",
+      "note": "the floor-values field drives whole floors"
+    }
+  ],
+  "fabrication": {
+    "method": "slab-formwork",
+    "constraints": [
+      {
+        "rule": "projection bounded by the cantilever the slab can carry",
+        "value": 3700,
+        "unit": "mm",
+        "enforced": false
+      },
+      {
+        "rule": "edge smoothed: formwork follows a fair curve",
+        "key": "smooth",
+        "enforced": true
+      },
+      {
+        "rule": "glass line stays rectilinear; only the slab edge moves",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "rib-schedule",
+      "cut-file-svg",
+      "cut-file-dxf",
+      "stl"
+    ]
+  },
+  "process": [
+    "Set the floor pitch and slab thickness.",
+    "Choose the picture, or a value per floor (views, shading).",
+    "Sample the field along each floor edge at the station spacing; the depth is the projection.",
+    "Smooth the edge so the formwork is a fair curve.",
+    "Draw the stack: elevation in light, and the edge profiles.",
+    "Schedule each floor: position, length, projection range, profile."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "one rib per floor, 0 to 3.7 m"
+    },
+    {
+      "name": "Floor values",
+      "changes": {},
+      "effect": "the floor-values field: a depth per floor, flat along the floor"
+    },
+    {
+      "name": "Flat",
+      "changes": {
+        "dMax": 0
+      },
+      "effect": "the glass box"
+    },
+    {
+      "name": "Fine pitch",
+      "changes": {
+        "pitch": 300,
+        "t": 18
+      },
+      "effect": "the same picture as a plywood screen"
+    }
+  ],
+  "pattern_studio": {
+    "status": "built",
+    "mode": "serial",
+    "existing": [
+      "serialGenerate contour, horizontal",
+      "floor-values field",
+      "serialCSV, nest"
+    ],
+    "missing": [
+      "view field"
+    ],
+    "notes": "Loads as the Serial sections control model with a floor pitch."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 186-187 (Aqua Tower, Studio Gang, figures 5.10a-e)",
+    "read_from": [],
+    "printed_values": [],
+    "inferred": [
+      "pitch, slab thickness and the largest projection are inferred, not printed",
+      "the diagram 5.10c prints no values"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

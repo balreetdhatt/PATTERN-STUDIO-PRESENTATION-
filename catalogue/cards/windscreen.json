@@ -1,0 +1,103 @@
+{
+  "id": "windscreen",
+  "version": "1.0",
+  "name": "Windscreen: a field of micro-turbines that turn wind into light",
+  "summary": "A distributed field of micro-turbines. The velocity of the wind turns each turbine, and the rotation drives the intensity of its light, so the field shows the invisible air currents as a kinetic, radiant pattern; each device is calibrated in size and porosity, and their distribution is patterned across the field.",
+  "project": {
+    "title": "Windscreen",
+    "designers": [
+      "Höweler + Yoon / Studio Lab (not printed on the page)"
+    ],
+    "status": "installation"
+  },
+  "taxonomy": "multi-agent-networks",
+  "host": {
+    "surface": "plane",
+    "panelisation": "point-field",
+    "panels": "turbines distributed and patterned within the field"
+  },
+  "unit": {
+    "kind": "kinetic-unit",
+    "generator": "kin iris (existing) as a turbine disc",
+    "material": "micro-turbines with lights"
+  },
+  "parameters": [
+    {
+      "key": "size",
+      "label": "Device size",
+      "type": "length",
+      "unit": "mm",
+      "note": "calibrated per device; not valued"
+    },
+    {
+      "key": "poros",
+      "label": "Device porosity",
+      "type": "percent",
+      "unit": "%",
+      "note": "not valued"
+    },
+    {
+      "key": "spin",
+      "label": "Turbine rotation (drives light intensity)",
+      "type": "ratio",
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "fields": [
+    {
+      "key": "wind",
+      "kind": "noise",
+      "note": "wind velocity over the field; the schema has no wind kind, the tool drives units by a gusting noise"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "wind",
+      "parameter": "spin",
+      "remap": "linear",
+      "note": "rotation of each turbine sets its light"
+    }
+  ],
+  "fabrication": {
+    "method": "hand-assembly",
+    "constraints": [],
+    "outputs": [
+      "actuator-table",
+      "point-list"
+    ]
+  },
+  "process": [
+    "Distribute the turbines in a patterned field, each calibrated in size and porosity.",
+    "Let the wind turn each turbine.",
+    "Map each turbine's rotation to the intensity of its light."
+  ],
+  "matrix": [],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "kin",
+    "existing": [
+      "Kinetic units with the Wind driver: units on a hexagonal grid opened by gusting noise over time, with an actuator table"
+    ],
+    "missing": [
+      "a turbine unit and light output",
+      "size and porosity per device"
+    ],
+    "notes": "Loads as irises opened by the wind."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, p. 297 (Multi-Agent Networks essay); project page p. 314 in the contents",
+    "read_from": [
+      "flux/36.jpg",
+      "flux/91.jpg"
+    ],
+    "printed_values": [],
+    "inferred": [
+      "designers: not printed on p. 297",
+      "every dimension, the grid and the pitch in the recipe"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}

@@ -1,0 +1,42 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+
+# test working folders and reports written by the runners
+qa/_work/
+qa/_build/
+qa/report.json
+qa/report.md
+qa/prompt-report.json
+qa/prompt-report.md
+qa/last-run.txt
+*.log
+
+# backups of the tool and the pages
+*.before-*.html
+*.before-*.js
+*.before-*.css
+*.bak
+
+# large media and models
+*.mp4
+*.mov
+*.webm
+*.avi
+*.gif
+*.zip
+*.psd
+*.3dm
+*.3dmbak
+
+# catalogue source images, not for redistribution
+catalogue/sources/

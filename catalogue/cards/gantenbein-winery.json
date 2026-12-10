@@ -1,0 +1,241 @@
+{
+  "id": "gantenbein-winery",
+  "version": "1.0",
+  "name": "Gantenbein Winery: image-driven rotated brick infill",
+  "summary": "Prefabricated masonry infill panels in a concrete skeleton. 20,000 identical bricks, each laid by a robot at a programmed rotation and offset so the wall reads from a distance as a basket of grapes while admitting filtered daylight and air to the fermentation room. Each pixel of a rendered image becomes a position and angle of deflection for one brick.",
+  "project": {
+    "title": "Gantenbein Winery",
+    "designers": [
+      "Gramazio & Kohler",
+      "ETH DFAB Group",
+      "Bearth & Deplazes (building)"
+    ],
+    "built": "2006-2008",
+    "place": "Fläsch, Switzerland (panels prefabricated in Zürich)",
+    "status": "built"
+  },
+  "taxonomy": "stacked-aggregates",
+  "host": {
+    "surface": "plane",
+    "extent": {
+      "panel": "one bay of the concrete frame per prefabricated panel; whole facade about 20,000 bricks"
+    },
+    "panelisation": "staggered-courses",
+    "panels": "rectangular infill panels, one per structural bay, built flat in the factory and craned into the frame (figure 1.3f)"
+  },
+  "unit": {
+    "kind": "brick",
+    "generator": "brickCourses(): courses of a standard clay brick, each unit rotated about its vertical axis by theta and offset in plan",
+    "dims": {
+      "bL": 250,
+      "bW": 120,
+      "bH": 65,
+      "note": "standard Swiss modular brick, dimensions inferred; the book prints none"
+    },
+    "material": "clay brick on adhesive bed, laid by a 7-axis industrial robot"
+  },
+  "parameters": [
+    {
+      "key": "theta",
+      "label": "Rotation of each brick about its vertical axis",
+      "type": "angle",
+      "unit": "deg",
+      "default": 0,
+      "min": -20,
+      "max": 20,
+      "note": "the primary variable; sets how much light passes and how the face catches the sun"
+    },
+    {
+      "key": "offset",
+      "label": "Lateral shift of each brick within its course",
+      "type": "length",
+      "unit": "mm",
+      "default": 0,
+      "min": -40,
+      "max": 40
+    },
+    {
+      "key": "gap",
+      "label": "Open joint between neighbours",
+      "type": "length",
+      "unit": "mm",
+      "default": 20,
+      "min": 0,
+      "max": 60,
+      "note": "the permeability for light and air; a function of theta and offset"
+    },
+    {
+      "key": "courses",
+      "label": "Courses per panel",
+      "type": "count",
+      "default": 30,
+      "min": 4,
+      "max": 60
+    },
+    {
+      "key": "perCourse",
+      "label": "Bricks per course",
+      "type": "count",
+      "default": 20,
+      "min": 4,
+      "max": 80
+    }
+  ],
+  "fields": [
+    {
+      "key": "image",
+      "kind": "image",
+      "params": {
+        "source": "render of a simulated animation of randomly packed grapes in a basket (figures 1.3d, 1.3e)",
+        "resolution": "one pixel per brick"
+      },
+      "note": "the symbolic referent of the winery; tone and shadow in the image become real shadow and depth on the wall"
+    },
+    {
+      "key": "sun",
+      "kind": "sun",
+      "params": {},
+      "note": "the viewer's position and the angle of the sun change the read; not a design input but the reason the rotation makes tone"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "image",
+      "parameter": "theta",
+      "domain": [
+        0,
+        1
+      ],
+      "remap": "linear",
+      "note": "pixel tone -> angle of deflection; darker pixel, brick turned further so its face falls into shadow"
+    },
+    {
+      "field": "image",
+      "parameter": "offset",
+      "domain": [
+        0,
+        1
+      ],
+      "remap": "linear",
+      "note": "pixel also sets the interval (spacing) of the brick"
+    }
+  ],
+  "fabrication": {
+    "method": "robot-arm-placement",
+    "constraints": [
+      {
+        "rule": "each brick must bear on the two below it: overhang limited",
+        "key": "overhang",
+        "value": 0.33,
+        "unit": "ratio of bW",
+        "why": "adhesive bed, no mortar; stability of the stack during prefabrication",
+        "enforced": false
+      },
+      {
+        "rule": "rotation bounded so the brick does not leave the course line",
+        "key": "thetaMax",
+        "value": 20,
+        "unit": "deg",
+        "why": "gripper reach and bearing",
+        "enforced": false
+      },
+      {
+        "rule": "panel size bounded by the frame bay and the crane",
+        "key": "panelSize",
+        "why": "prefabricated flat, lifted as one piece",
+        "enforced": false
+      },
+      {
+        "rule": "robot work envelope sets the maximum panel built in one setup",
+        "key": "reach",
+        "why": "7-axis arm on a track in the factory",
+        "enforced": false
+      }
+    ],
+    "outputs": [
+      "placement-list-csv",
+      "course-layout",
+      "schedule-by-type"
+    ]
+  },
+  "process": [
+    "Model the image: simulate grapes falling into a basket and render it to the facade's proportion (1.3d, 1.3e).",
+    "Divide the facade into the frame bays; each bay is one prefabricated panel (1.3f).",
+    "Section each panel into courses by brick height and divide each course by brick length.",
+    "Sample the image at each brick position: one pixel per brick.",
+    "Translate each pixel into a rotation angle and a lateral offset for that brick.",
+    "Check bearing and overhang; clamp the angle where the stack would be unstable.",
+    "Write the placement list the robot runs: for every brick its pick, its target plane and the adhesive bead.",
+    "Lay the panels flat in the factory, cure, crane into the concrete skeleton."
+  ],
+  "matrix": [
+    {
+      "name": "Control model",
+      "changes": {},
+      "effect": "grapes image, 20,000 bricks, courses continuous across each panel"
+    },
+    {
+      "name": "Flat wall",
+      "changes": {
+        "theta": 0,
+        "offset": 0
+      },
+      "effect": "ordinary running bond, no picture, no light"
+    },
+    {
+      "name": "Larger rotation range",
+      "changes": {
+        "theta": 30
+      },
+      "effect": "deeper shadow, more light through, bearing rule binds"
+    },
+    {
+      "name": "Different image",
+      "changes": {},
+      "effect": "any greyscale picture; the wall is a 20,000 pixel display"
+    },
+    {
+      "name": "Open joint only",
+      "changes": {
+        "offset": 30
+      },
+      "effect": "permeability without rotation: a screen rather than a picture"
+    }
+  ],
+  "pattern_studio": {
+    "status": "partial",
+    "mode": "brick",
+    "existing": [
+      "brickGenerate (turn per brick from the picture)",
+      "brickCSV placement list",
+      "renderBrickOrtho course drawing",
+      "bearing clamp (maxOver)"
+    ],
+    "missing": [
+      "prefab panel split per frame bay",
+      "robot reach"
+    ],
+    "notes": "The closest existing mode is the tile panel: one unit per sample, one angle per unit, solved from the image. Replace the disc by a box and the hinge by a vertical axis."
+  },
+  "provenance": {
+    "source": "Berman & Kudless, Flux, pp. 20-21 (essay) and 28-29 (project), figures 1.3a-1.3f",
+    "read_from": [
+      "flux/5.jpg",
+      "flux/6.jpg",
+      "flux/9.jpg",
+      "flux/10.jpg"
+    ],
+    "printed_values": [],
+    "inferred": [
+      "brick dimensions",
+      "theta range",
+      "overhang ratio",
+      "courses and bricks per panel",
+      "Bearth & Deplazes as building architects",
+      "adhesive bed"
+    ],
+    "confidence": "inferred",
+    "written": "2026-10-30",
+    "author": "Claude"
+  }
+}
