@@ -96,8 +96,8 @@ The website starts at `index.html`. The pages link to each other and to the tool
 | Path | What it is |
 |---|---|
 | `pattern-studio.html` | The tool. One file, about 11 MB. |
-| `index.html` | The start page of the website, with the presentation video and photos of the laser-cut pieces. |
-| `made/` | Photos of the laser-cut test pieces shown on the start page. |
+| `index.html` | The start page of the website, with the presentation video. |
+| `made/` | Pictures of the laser-cut designs shown on the designs page. |
 | `designs.html` | The gallery of designs made in the tool. |
 | `site.html` | One block shown as a lot, a lane and a plaza. This page is an older build than the other three. |
 | `logic.html` | How the tool works, step by step, for each material. |
