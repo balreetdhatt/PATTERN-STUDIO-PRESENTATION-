@@ -35,20 +35,21 @@ This takes about ten minutes. Words in **bold** are the names of buttons and tab
 - *What drives the pattern?* **Attractor points and curves**, **A picture**, **Pictures blended** or **The site**.
 - *What is it made of?* The choices depend on your first answer.
 
-The third answer builds a first design and opens the tab for that material. Everything can be changed afterwards.
+The third answer builds a first design and opens the tab for that material. For paving it opens on step 3, **Pattern**, with a plain field of stones ready for a pattern. Everything can be changed afterwards.
 
-**3. Work through the numbered steps.** Each material has its own row of numbered steps at the top of its panel. Paving, for example, has **1 Ground**, **2 Modules**, **3 Pattern**, **4 By hand**, **5 Water** and **6 Deliver**. Go left to right. Each step says in a sentence what it is for, and a button at the bottom takes you to the next one.
+**3. Work through the numbered steps.** Each material has its own row of numbered steps at the top of its panel. Paving, for example, has **1 Ground**, **2 Modules**, **3 Pattern**, **4 By hand**, **5 Water** and **6 Deliver**. Click a number to open that step. Each step says in a sentence what it is for, and a button under it takes you to the next one.
 
 - In **Ground** you set the shape and size, and can pick one of the ready designs under *Designs to start from*.
 - In **Modules** you choose the stone, the layout and the joint.
 - In **Pattern** you choose what drives the stones: points and curves, rings, a drift from one side to the other, or a picture.
-- In **By hand** you draw your own curves and points on the plan and drag them.
+- To shape the pattern yourself, use the buttons under the plan drawing on the left: **+ Attractor curve** and **+ Attractor point**. A curve or point appears on the plan and the stones near it change. Drag a point to move it, and double click a line to add a point.
+- In **By hand** you paint, move or take out single stones on the plan.
 
 **4. Look at it.** The buttons at the top right switch between **2D + 3D**, **2D** and **3D**. In the 3D view, drag to turn the model and scroll to zoom. The bar at the bottom of the 3D view has ready views such as **Front**, **Corner**, **From above** and **Eye level**.
 
-**5. Put it on a real place (optional).** Click **Site** in the right-hand menu. You can stay on the tool's own flat ground, upload a site from your own model, or look up an address on the city map. On a real site the tool draws the lot, the buildings round it and the ground levels, and you choose the open ground or a wall to work on.
+**5. Put it on a real place (optional).** Click **Site** in the right-hand menu. You can stay on the tool's own flat ground, upload a site from your own model, or look up an address on the city map. **A site in Vancouver** also lists a test site to start from. On a real site the tool draws the lot, the streets and the buildings round it. Your design is not placed until you make a place for it on the lot: **Draw an outline**, **The whole parcel**, or **A building** for a pattern on one of its walls.
 
-**6. Take the files.** Click **Fabricate & export** in the right-hand menu. **Fabrication bundle** downloads one zip with the drawings, the parts lists and the model. **Main drawing (SVG)** saves just the main sheet, and the two **Save image** buttons save pictures of the drawing and the 3D view.
+**6. Take the files.** Click **Fabricate & export** in the right-hand menu. **Fabrication bundle** downloads one zip with the drawings, the parts lists and the model. For paving this is a set of numbered drawing sheets, starting with P-01, the paving plan. **Main drawing (SVG)** saves just the main sheet, and the two **Save image** buttons save pictures of the drawing and the 3D view.
 
 ### Other ways to begin
 
@@ -62,13 +63,14 @@ The third answer builds a first design and opens the tab for that material. Ever
 - **Panel beside it**: the controls for whichever tab you are in. A line near the top always says where you are and what comes next.
 - **Simple / All** in the top bar: **Simple** shows the main controls only. **All** shows every control.
 - **Undo** and **Redo** are in the top bar.
-- **More** in the top bar holds the light and dark theme, the **Guide** and the **Demo**.
+- **More** in the top bar holds the light and dark look, the **Guide**, the **Demo** and **Keep in the bank**.
 - The small **?** beside a tab's title opens help for that tab.
 
 ### Saving your work
 
 - **Save design (JSON)**, in **Fabricate & export**, downloads your design as a file. **Load design (JSON)** opens it again, on any computer. This is the safe way to keep work.
-- **Keep this version**, in the top bar, keeps a copy in the **Bank** tab so you can go back to it. The bank lives in this browser only, so it does not travel to another computer and is lost if the browser's site data is cleared.
+- **Keep this version**, in the top bar, keeps a numbered copy of the design as it is now. Kept versions show as small pictures in a strip at the bottom left of the screen.
+- **More**, then **Keep in the bank**, puts the design in the **Bank** tab with its picture. The bank lives in this browser only, so it does not travel to another computer and is lost if the browser's site data is cleared.
 - Nothing is sent anywhere. The design stays in your browser until you save a file.
 
 ### If something does not work
