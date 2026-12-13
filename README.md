@@ -26,7 +26,7 @@ The website starts at `index.html`. The pages link to each other and to the tool
 
 These links are private until their owner shares them. The copies in this folder are the same pages with the links between them changed to file names.
 
-GitHub Pages: <to be filled after the first push>
+GitHub Pages: https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/
 
 Presentation video: [pattern-studio-presentation.mp4](pattern-studio-presentation.mp4) (9 min 46 s, with voiceover)
 
