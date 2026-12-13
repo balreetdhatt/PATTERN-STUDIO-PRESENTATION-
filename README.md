@@ -4,31 +4,90 @@ Pattern Studio is a design tool that runs in a web browser. You pick a material 
 
 The whole tool is one HTML file. Four website pages sit beside it and explain what it does.
 
-## How to open it
+## Start here
 
-Open `pattern-studio.html` in a browser. There is no build step and nothing to install.
+You do not need to download or install anything. Open the tool in Chrome or Edge on a laptop or desktop:
 
-- The tool needs an internet connection the first time, to load one 3D library.
-- Chrome or Edge on a laptop or desktop works best.
-- To see the real buildings round a site, the folder `vancouver-bldg/` must stay beside the tool. Some browsers block this when the file is opened straight from disk. If the buildings do not show, serve the folder instead: run `python -m http.server 8000` here and open `http://localhost:8000/pattern-studio.html`.
+**https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/pattern-studio.html**
 
-The website starts at `index.html`. The pages link to each other and to the tool with plain file names, so they work from disk and from GitHub Pages.
-
-## Live links
+It is an 11 MB page, so give it a few seconds to load.
 
 | What | Link |
 |---|---|
-| Tool | https://claude.ai/artifact/A8SxzEh9iPZWbZHBs2EoqB |
-| Start page | https://claude.ai/artifact/65baVMAeHx3dRb7ctv7i3m |
-| Designs | https://claude.ai/artifact/5FaaUkmv1oofhR7u6AMWWK |
-| Site | https://claude.ai/artifact/VQ2rjdBz5dn3Lp6BMstTCy |
-| Logic | https://claude.ai/artifact/GZETno2vkqyF7uzz5fcxLJ |
+| The tool | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/pattern-studio.html |
+| Website, start page | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/ |
+| Designs made in the tool | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html |
+| How the tool works | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/logic.html |
+| One block as a lot, a lane and a plaza | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/site.html |
+| Presentation video (9 min 46 s, with voiceover) | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/pattern-studio-presentation.mp4 |
 
-These links are private until their owner shares them. The copies in this folder are the same pages with the links between them changed to file names.
+If you would rather see it used before trying it, watch the video first. The last two minutes follow one design from an empty lot to the finished drawings.
 
-GitHub Pages: https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/
+## Your first design
 
-Presentation video: [pattern-studio-presentation.mp4](pattern-studio-presentation.mp4) (9 min 46 s, with voiceover)
+This takes about ten minutes. Words in **bold** are the names of buttons and tabs as they appear on screen.
+
+**1. Read the welcome card.** When the tool opens, a card in the middle offers two shortcuts: **Take the two-minute tour** walks you round the screen, and **Start with the worked example** opens a finished design you can change. Either is a good first click. To start from nothing instead, close the card and carry on below.
+
+**2. Say what you are making.** In the menu on the far right, click **Start**. It asks three questions:
+
+- *What are you making?* **A ground** or **A wall**.
+- *What drives the pattern?* **Attractor points and curves**, **A picture**, **Pictures blended** or **The site**.
+- *What is it made of?* The choices depend on your first answer.
+
+The third answer builds a first design and opens the tab for that material. Everything can be changed afterwards.
+
+**3. Work through the numbered steps.** Each material has its own row of numbered steps at the top of its panel. Paving, for example, has **1 Ground**, **2 Modules**, **3 Pattern**, **4 By hand**, **5 Water** and **6 Deliver**. Go left to right. Each step says in a sentence what it is for, and a button at the bottom takes you to the next one.
+
+- In **Ground** you set the shape and size, and can pick one of the ready designs under *Designs to start from*.
+- In **Modules** you choose the stone, the layout and the joint.
+- In **Pattern** you choose what drives the stones: points and curves, rings, a drift from one side to the other, or a picture.
+- In **By hand** you draw your own curves and points on the plan and drag them.
+
+**4. Look at it.** The buttons at the top right switch between **2D + 3D**, **2D** and **3D**. In the 3D view, drag to turn the model and scroll to zoom. The bar at the bottom of the 3D view has ready views such as **Front**, **Corner**, **From above** and **Eye level**.
+
+**5. Put it on a real place (optional).** Click **Site** in the right-hand menu. You can stay on the tool's own flat ground, upload a site from your own model, or look up an address on the city map. On a real site the tool draws the lot, the buildings round it and the ground levels, and you choose the open ground or a wall to work on.
+
+**6. Take the files.** Click **Fabricate & export** in the right-hand menu. **Fabrication bundle** downloads one zip with the drawings, the parts lists and the model. **Main drawing (SVG)** saves just the main sheet, and the two **Save image** buttons save pictures of the drawing and the 3D view.
+
+### Other ways to begin
+
+- **Text → pattern**: describe the design in one sentence, for example "square stone pavers, 600 mm, three greys from charcoal to pale, getting smaller toward the far end, gravel between". Build the sentence with the word buttons or type it, then press **Make it**. The tab also has example sentences that are known to work.
+- **Image → pattern**: load a photograph and let the tool read a pattern from it.
+- **Start**, under *Examples*: worked designs to open and change.
+
+### Finding your way round the screen
+
+- **Right-hand menu**: the whole job in five groups, in order: **1 Site**, **2 Host**, **3 Category** (the materials), **4 Finish** (material and light) and **5 Deliver** (files, the bank of kept versions, the record).
+- **Panel beside it**: the controls for whichever tab you are in. A line near the top always says where you are and what comes next.
+- **Simple / All** in the top bar: **Simple** shows the main controls only. **All** shows every control.
+- **Undo** and **Redo** are in the top bar.
+- **More** in the top bar holds the light and dark theme, the **Guide** and the **Demo**.
+- The small **?** beside a tab's title opens help for that tab.
+
+### Saving your work
+
+- **Save design (JSON)**, in **Fabricate & export**, downloads your design as a file. **Load design (JSON)** opens it again, on any computer. This is the safe way to keep work.
+- **Keep this version**, in the top bar, keeps a copy in the **Bank** tab so you can go back to it. The bank lives in this browser only, so it does not travel to another computer and is lost if the browser's site data is cleared.
+- Nothing is sent anywhere. The design stays in your browser until you save a file.
+
+### If something does not work
+
+- **The page is blank or the 3D view is empty.** The tool loads one 3D library from the internet, so check the connection and reload. Use Chrome or Edge.
+- **It is slow.** Large paved areas and sheets with thousands of holes take a few seconds to rebuild after each change. Wait for the drawing to settle before the next click.
+- **The buildings round a site do not show.** That only happens when the tool is opened from a downloaded copy. See the next section.
+- **A phone or tablet.** The tool is laid out for a wide screen and a mouse. It opens on a phone but is hard to use there.
+
+## Running it from a downloaded copy
+
+You only need this if you want to work without the public link, or to change the tool itself.
+
+Download the repository (green **Code** button, then **Download ZIP**), unzip it, and open `pattern-studio.html` in a browser. There is no build step and nothing to install.
+
+- The tool still needs an internet connection the first time, to load one 3D library.
+- To see the real buildings round a site, the folder `vancouver-bldg/` must stay beside the tool. Some browsers block this when the file is opened straight from disk. If the buildings do not show, serve the folder instead: run `python -m http.server 8000` in the unzipped folder and open `http://localhost:8000/pattern-studio.html`.
+
+The website starts at `index.html`. The pages link to each other and to the tool with plain file names, so they work from disk and from the public link.
 
 ## What is in each folder
 
@@ -45,7 +104,7 @@ Presentation video: [pattern-studio-presentation.mp4](pattern-studio-presentatio
 | `qa/` | The test runners, the test harness and the test sentences. |
 | `tools/update-tool.py` | Copies a new build of the tool over `pattern-studio.html`. Run `python tools/update-tool.py <path-to-new-html>`. |
 
-`pattern-studio-presentation.mp4` is the presentation video, at a smaller file size than the original so that it fits here.
+`pattern-studio-presentation.mp4` is the presentation video, at a smaller file size than the original so that it fits here. `Balreet_Dhatt_thumbnail.png` is the cover picture.
 
 ## How to run the tests
 
