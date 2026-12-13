@@ -14,12 +14,34 @@ It is an 11 MB page, so give it a few seconds to load.
 
 | What | Link |
 |---|---|
+| GitHub repository | https://github.com/balreetdhatt/PATTERN-STUDIO-PRESENTATION- |
+| Presentation web page (start page, with the demo video) | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/ |
 | The tool | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/pattern-studio.html |
-| Website, start page | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/ |
 | Designs made in the tool | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html |
-| How the tool works | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/logic.html |
+| How the tool works (logic diagram) | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/logic.html |
 | One block as a lot, a lane and a plaza | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/site.html |
 | Presentation video (9 min 46 s, with voiceover) | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/pattern-studio-presentation.mp4 |
+| Thumbnail | https://github.com/balreetdhatt/PATTERN-STUDIO-PRESENTATION-/blob/main/Balreet_Dhatt_thumbnail.png |
+
+### Laser-cut panels
+
+Thirteen designs were cut on a laser in 3 mm board and plywood. Each link opens the design with its drawing, its laser file and a photo of the cut piece.
+
+| # | Panel | Link |
+|---|---|---|
+| 1 | Slots Turning Round Two Points | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-01 |
+| 2 | Pearls on Scored Threads | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-02 |
+| 3 | Hexagons That Shrink and Drop Out | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-03 |
+| 4 | Hexagon Paving, Joints Opening at a Diagonal | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-04 |
+| 5 | Three-Pointed Stars Along a Diagonal | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-05 |
+| 6 | Voronoi Cells, Joints Widening at a Curve | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-06 |
+| 7 | Triangles, Six Panels | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-07 |
+| 8 | Brick Courses, Narrowing | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-08 |
+| 9 | Brick Wall, Openings Widening to the Right | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-09 |
+| 10 | Grouse Gondola Picture, Three Equal Panels | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-10 |
+| 11 | Grouse Gondola Picture, Coarse Dots | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-11 |
+| 12 | San Francisco Bay Bridge Image, Three Panels | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-12 |
+| 13 | Portugal Coast Image, Three Panels | https://balreetdhatt.github.io/PATTERN-STUDIO-PRESENTATION-/designs.html#d=cut-13 |
 
 If you would rather see it used before trying it, watch the video first. The last two minutes follow one design from an empty lot to the finished drawings.
 
